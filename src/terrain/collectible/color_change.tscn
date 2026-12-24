@@ -1,12 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://xaaw8o5xxd88"]
 
 [ext_resource type="Material" uid="uid://bcf7irb2fkf5j" path="res://assets/resources/materials/yellow.tres" id="2_b77s3"]
+[ext_resource type="ArrayMesh" uid="uid://6xji3ygn4m0u" path="res://assets/models/smooth_cube.res" id="3_cube"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3h4qi"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_2b52s"]
-material = ExtResource("2_b77s3")
-size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="Animation" id="Animation_avxf0"]
 length = 0.001
@@ -32,7 +29,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0.75, 0)]
+"values": [Vector3(0, 0.85, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_b2x42"]
@@ -61,7 +58,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.75, 0), Vector3(0, 0.5, 0), Vector3(0, 0.75, 0), Vector3(0, 0.5, 0), Vector3(0, 0.75, 0), Vector3(0, 0.5, 0), Vector3(0, 0.75, 0)]
+"values": [Vector3(0, 0.85, 0), Vector3(0, 0.6, 0), Vector3(0, 0.85, 0), Vector3(0, 0.6, 0), Vector3(0, 0.85, 0), Vector3(0, 0.6, 0), Vector3(0, 0.85, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hdlbk"]
@@ -77,8 +74,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_3h4qi")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1618567182]
-transform = Transform3D(0.70710707, 0.49999982, 0.4999999, 2.4662974e-16, 0.7071069, -0.7071066, -0.7071068, 0.49999997, 0.5000001, 0, 0.75, 0)
-mesh = SubResource("BoxMesh_2b52s")
+transform = Transform3D(0.494975, 0.35, 0.35, 0, 0.494975, -0.494975, -0.494975, 0.35, 0.35, 0, 0.85, 0)
+instance_shader_parameters/highlight_roundness = 1.0
+material_override = ExtResource("2_b77s3")
+mesh = ExtResource("3_cube")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=568008797]
 libraries = {

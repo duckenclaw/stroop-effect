@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://my3jt2vwdc47" path="res://src/terrain/obstacles/obstacle.gd" id="1_0u85u"]
 [ext_resource type="Material" uid="uid://c514kpmegsnsd" path="res://assets/resources/materials/outline-materials/red.tres" id="2_j4cv1"]
-
-[sub_resource type="PrismMesh" id="PrismMesh_at8qy"]
+[ext_resource type="ArrayMesh" uid="uid://c70wkttpk3obk" path="res://assets/models/smooth_prism.res" id="3_prism"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5m6hq"]
 size = Vector3(1, 0.2, 1.2)
@@ -126,8 +125,9 @@ script = ExtResource("1_0u85u")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, -4.371139e-08, 1.9106855e-15, 2.08165e-12, 0.6, 2.08165e-12)
+instance_shader_parameters/highlight_roundness = 1.0
 material_override = ExtResource("2_j4cv1")
-mesh = SubResource("PrismMesh_at8qy")
+mesh = ExtResource("3_prism")
 
 [node name="Collider" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 1.1, 2.08165e-12)
