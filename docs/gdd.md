@@ -229,11 +229,27 @@ Three block pools of increasing difficulty, cumulative:
 
 | Stage | Pool size | Contents |
 |---|---|---|
-| 1 | 10 blocks | all of `stage1/` |
-| 2 | 14 blocks | 7 from `stage1/` + all 7 of `stage2/` |
-| 3 | 18 blocks | 7 from `stage1/` + 7 from `stage2/` + all 4 of `stage3/` |
+| 1 | 11 blocks | all of `stage1/` |
+| 2 | 16 blocks | 8 from `stage1/` + all 8 of `stage2/` |
+| 3 | 21 blocks | 8 from `stage1/` + 8 from `stage2/` + all 5 of `stage3/` |
 
 Stage 4 reuses the stage 3 pool — reaching it changes nothing except that no further gates spawn. Three stage-1 blocks (`terrain_18`, `terrain_19`, `terrain_20`) appear only in the stage 1 pool and vanish permanently once stage 2 begins.
+
+### Flight terrains
+
+One block per stage is built around Flight. Each starts with a guaranteed Flight pickup in every lane, followed by brick walls that can't be passed on the ground or jumped over. Matching colors can still be destroyed as usual.
+
+| Block | Stage | Length | Route |
+|---|---|---|---|
+| `terrain_21` | 1 | 30 | Fly over a field of staggered bricks, then dodge the single high obstacle at the end |
+| `terrain_22` | 2 | 40 | Fly over bricks through the one open lane, slam under a ceiling and avoid a pillar, then fly again over bricks and dodge one obstacle |
+| `terrain_23` | 3 | 50 | As above with one open lane on the ground too, then fly past a strafing obstacle, then a final gate: stay in the air on the left, or slam and run on the right |
+
+Heights that make this work:
+
+- **Brick walls** are two wide obstacles stacked at y 0 and 0.8, so they end at 1.8: above a jump (1.26), just under flight (2.0). A single layer could be jumped onto. Rows alternate between x -1 and 1, 1.5 apart, so the gaps lead nowhere.
+- **Ceilings** sit at y 2.0. They block flight and leave the ground free.
+- **Obstacles on top of bricks** end at about 3.0. The camera is at 4.0, and anything taller hides the track as it passes.
 
 **Thresholds as actually configured** in `world.tscn`, which overrides the script defaults of 500 / 1000 / 1500:
 

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://ccv6hxbjfhb4k"]
+
+[ext_resource type="Material" uid="uid://c8886jm5uh5ny" path="res://assets/resources/materials/terrain.tres" id="mat"]
+[ext_resource type="PackedScene" uid="uid://b0u8urhv7r1j0" path="res://src/terrain/collectible/collectible.tscn" id="spawn"]
+[ext_resource type="PackedScene" uid="uid://byo6qyin7nhyn" path="res://src/terrain/collectible/flight.tscn" id="flight"]
+[ext_resource type="PackedScene" uid="uid://bug0idg373q3i" path="res://src/terrain/obstacles/wide_obstacle.tscn" id="wide"]
+[ext_resource type="PackedScene" uid="uid://s3a57hylxwtw" path="res://src/terrain/obstacles/low_obstacle.tscn" id="low"]
+[ext_resource type="PackedScene" uid="uid://bfqlqvjegibge" path="res://src/terrain/obstacles/ultrawide_obstacle.tscn" id="ultra"]
+[ext_resource type="PackedScene" uid="uid://8txuom4mwvyj" path="res://src/terrain/obstacles/high_obstacle.tscn" id="high"]
+[ext_resource type="PackedScene" uid="uid://ba4lhgtmkl0qc" path="res://src/terrain/obstacles/hmoving_obstacle.tscn" id="hmove"]
+[ext_resource type="PackedScene" uid="uid://xaaw8o5xxd88" path="res://src/terrain/collectible/color_change.tscn" id="color"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_track"]
+size = Vector2(7, 50)
+
+[node name="Terrain_23" type="MeshInstance3D"]
+material_override = ExtResource("mat")
+mesh = SubResource("PlaneMesh_track")
+
+[node name="FlightLeft" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 22)
+collectible_scenes = Array[PackedScene]([ExtResource("flight")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 0.0
+
+[node name="FlightCenter" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22)
+collectible_scenes = Array[PackedScene]([ExtResource("flight")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 0.0
+
+[node name="FlightRight" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 22)
+collectible_scenes = Array[PackedScene]([ExtResource("flight")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 0.0
+
+[node name="BrickA1Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 12)
+
+[node name="BrickA1Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, 12)
+
+[node name="BrickA2Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 10.5)
+
+[node name="BrickA2Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, 10.5)
+
+[node name="AirBlockCenter" parent="." instance=ExtResource("low")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 10.5)
+
+[node name="AirBlockRight" parent="." instance=ExtResource("low")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.8, 10.5)
+
+[node name="Ceiling" parent="." instance=ExtResource("ultra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 2)
+
+[node name="GroundPillarLeft" parent="." instance=ExtResource("high")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
+
+[node name="GroundPillarCenter" parent="." instance=ExtResource("high")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="BrickB1Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -6)
+
+[node name="BrickB1Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, -6)
+
+[node name="BrickB2Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -7.5)
+
+[node name="BrickB2Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, -7.5)
+
+[node name="AirMover" parent="." instance=ExtResource("hmove")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.8, -7.5)
+
+[node name="GateCeiling" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -16)
+
+[node name="GatePillarLeft" parent="." instance=ExtResource("high")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -16)
+
+[node name="GatePillarCenter" parent="." instance=ExtResource("high")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
+[node name="ColorChange" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -16)
+collectible_scenes = Array[PackedScene]([ExtResource("color")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 1.0
