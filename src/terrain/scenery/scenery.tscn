@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/terrain/scenery/scenery.gd" id="1_script"]
+[ext_resource type="Material" path="res://assets/resources/materials/scenery-materials/plum.tres" id="2_plum"]
+[ext_resource type="Material" path="res://assets/resources/materials/scenery-materials/slate.tres" id="3_slate"]
+[ext_resource type="Material" path="res://assets/resources/materials/scenery-materials/teal.tres" id="4_teal"]
+
+[node name="Scenery" type="Node3D"]
+script = ExtResource("1_script")
+materials = Array[ShaderMaterial]([ExtResource("2_plum"), ExtResource("3_slate"), ExtResource("4_teal")])
