@@ -15,9 +15,9 @@ const NAMES: Array[String] = ["blue", "green", "red"]
 ## outline_color and get their visible color from next_pass -> toon-materials/<color>.tres
 ## (toon_cel.gdshader). Keep these in step with each toon material's base_color.
 const TINTS := {
-	"blue": Color(0.106, 0.259, 0.471),
-	"green": Color(0.184, 0.439, 0.247),
-	"red": Color(0.431, 0.031, 0.035),
+	"blue": Color(0.18, 0.42, 0.85),
+	"green": Color(0.25, 0.71, 0.35),
+	"red": Color(0.88, 0.2, 0.23),
 }
 
 static var _material_cache: Dictionary = {}
@@ -42,8 +42,8 @@ static func name_of(material: Material) -> String:
 static func random_name() -> String:
 	return NAMES.pick_random()
 
-## The color's hue at full brightness. The stored tints are averages of dark albedo textures, so
-## they read muddy as-is; normalising by the peak channel keeps the hue but restores the punch.
+## The color's hue at full brightness. The toon base colors are below full brightness;
+## normalising by the peak channel keeps the hue but gives the VFX their punch.
 static func vivid(color_name: String) -> Color:
 	var base: Color = TINTS.get(color_name, Color.WHITE)
 	var peak := maxf(base.r, maxf(base.g, base.b))

@@ -28,6 +28,11 @@ uniform float halftone_angle : hint_range(0.0, 3.1416) = 0.785;
 group_uniforms Highlight;
 uniform float highlight_strength : hint_range(0.0, 2.0) = 0.35;
 uniform float highlight_size : hint_range(0.0, 1.0) = 0.93;
+// 0 = highlight follows the real surface normal. 1 = highlight is shaped as if the mesh were a ball
+// around its origin. Flat faces share one normal, so on a spinning cube a whole face would cross
+// highlight_size in a single frame and flash white; the ball version stays a small round glint.
+// Set per node (GeometryInstance3D > Instance Shader Parameters), as the materials are shared.
+instance uniform float highlight_roundness : hint_range(0.0, 1.0) = 0.0;
 
 group_uniforms Rim;
 uniform vec4 rim_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
@@ -35,6 +40,12 @@ uniform float rim_strength : hint_range(0.0, 2.0) = 0.25;
 uniform float rim_width : hint_range(0.0, 1.0) = 0.3;
 
 group_uniforms;
+
+varying vec3 ball_dir;   // mesh origin -> surface, in view space
+
+void vertex() {
+	ball_dir = (MODELVIEW_MATRIX * vec4(VERTEX, 0.0)).xyz;
+}
 
 void fragment() {
 	vec3 col = base_color.rgb * texture(albedo_texture, UV).rgb;
@@ -70,12 +81,16 @@ void light() {
 	// Halftone: dots of light that shrink as you move deeper into shadow.
 	float t = smoothstep(shadow_threshold - halftone_range, shadow_threshold, l);
 	float dots = halftone(FRAGCOORD.xy, t) * halftone_strength * step(0.001, ATTENUATION);
-	lit = max(lit, dots * (1.0 - lit));
+	lit = max(lit, dots);
 
 	DIFFUSE_LIGHT += lit * LIGHT_COLOR / PI;
 
 	// Stepped specular highlight.
 	vec3 h = normalize(VIEW + LIGHT);
-	float spec = step(highlight_size, dot(NORMAL, h)) * step(0.5, lit);
+	vec3 spec_normal = NORMAL;
+	if (highlight_roundness > 0.0) {
+		spec_normal = normalize(mix(NORMAL, normalize(ball_dir), highlight_roundness));
+	}
+	float spec = step(highlight_size, dot(spec_normal, h)) * step(0.5, lit);
 	SPECULAR_LIGHT += spec * highlight_strength * LIGHT_COLOR / PI;
 }

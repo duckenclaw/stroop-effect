@@ -50,7 +50,7 @@ Psychedelic, and almost entirely procedural — there are very few authored text
 
 **Ground.** `assets/resources/materials/terrain.tres` is a `StandardMaterial3D` with `metallic = 1.0` and `roughness = 0.0` — a perfect mirror, tinted cyan and semi-transparent. It reflects the sky shader, so the floor is a moving rainbow too. The playfield is a rainbow sandwiched between two rainbows.
 
-**Objects.** Every colored object uses `outline.gdshader`, an inverted-hull outline: `render_mode cull_front`, `VERTEX += NORMAL * outline_thickness` in the vertex stage, flat `outline_color` in the fragment stage. The outline color is black on all materials. The *visible* color comes from `next_pass`, which points at a `StandardMaterial3D` in `obstacle-materials/` whose color lives in an albedo texture. This gives everything a hard black cel outline against the chaos behind it.
+**Objects.** Every colored object uses `outline.gdshader`, an inverted-hull outline: `render_mode cull_front`, `VERTEX += NORMAL * outline_thickness` in the vertex stage, flat `outline_color` in the fragment stage. The outline color is black on all materials. The *visible* color comes from `next_pass`, which points at a `toon_cel.gdshader` material in `toon-materials/`: hard light bands, halftone dots at the shadow edge, a stepped highlight and a rim, all driven by one `base_color`. This gives everything a hard black cel outline against the chaos behind it.
 
 **Destruction.** `dissolve.gdshader` cuts a growing sphere out of the mesh. It computes world position via `INV_VIEW_MATRIX`, measures distance to `sphere_position`, perturbs that radius with noise, and `discard`s everything inside. Within `burn_threshold` of the cut edge it runs a three-layer power-ramp stack into `EMISSION`, producing a neon burn rim that reads as bright even in `gl_compatibility`. Back faces get an extra neon pass at 1.5× intensity, so you see the object glowing from the inside as it opens up.
 
@@ -109,7 +109,7 @@ Three colors ship: **blue**, **green**, **red**. These are discovered at runtime
 The color is picked at random in `_ready()` and changes only via the Color Change pickup. Changing color:
 
 1. Sets the mesh's `material_override` to the matching outline material.
-2. Recomputes a "vivid" tint — the stored albedo averages are dark, so they are normalized by their peak channel to full brightness — and applies it to the wind puffs and the speed trail.
+2. Recomputes a "vivid" tint — the stored toon base colors are normalized by their peak channel to full brightness — and applies it to the wind puffs and the speed trail.
 3. Pushes the new color name to the HUD.
 
 **Color comparison is done by name.** Obstacles carry a `color_name` string, assigned when the terrain controller colors them, and the player compares against that directly.
@@ -307,6 +307,7 @@ One inversion of ownership remains: `ui.gd` emits `player.start_game` on the pla
 | Shader | Type | Key uniforms |
 |---|---|---|
 | `outline.gdshader` | spatial, `cull_front` | `outline_color`, `outline_thickness` (0.03–0.05) |
+| `shaders/toon_cel.gdshader` | spatial | `base_color`, `shadow_color`, `shadow_threshold`, `halftone_*`, `highlight_strength`, `highlight_size`, `rim_*`; per instance: `highlight_roundness` (1 on the spinning color-change cube and `hmoving_obstacle` prism, so their faces do not flash white) |
 | `dissolve.gdshader` | spatial, `cull_disabled` | `sphere_position`, `sphere_radius`, `burn_threshold`, `noise_texture`, `noise_strength`, `noise_scale`, `neon_base_color`, `albedo_color`, `inner_face_neon_intensity` |
 | `world.gdshader` | sky | *none* — fully procedural from `EYEDIR` and `TIME` |
 | `shaders/electric_field.gdshader` | spatial, `blend_add`, unshaded | `field_color`, `animation_speed`, `field_intensity`, `edge_brightness`, `noise_scale`, `flicker_speed` |
@@ -327,7 +328,7 @@ Color identity is a **string equal to the material's filename**. `blue.tres` is 
 
 `TerrainController` colors an obstacle through `Obstacle.set_color()`, which stores the name in `color_name` and applies the material. Everything downstream — the player's collision and slam checks, Color Clear's matching — compares that string. Collectibles are scriptless `Area3D`s, so the Color Change pickup is the one place that still reads its color back off the material via `ColorUtil.name_of()`.
 
-The outline materials themselves carry a black `outline_color`; the visible color comes from `next_pass` → `obstacle-materials/<color>.tres`, whose color is stored in an albedo *texture*. There is no `Color` value readable from the material at runtime, which is why `ColorUtil` carries a hardcoded `TINTS` table for the puffs and trail.
+The outline materials themselves carry a black `outline_color`; the visible color comes from `next_pass` → `toon-materials/<color>.tres`, in its `base_color`. `ColorUtil` keeps a copy of those values in its `TINTS` table for the puffs and trail; change both together.
 
 ## Groups
 
