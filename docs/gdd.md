@@ -46,9 +46,15 @@ There is none. The game has no narrative, no characters, and no text beyond the 
 
 Psychedelic, and almost entirely procedural — there are very few authored textures in the project.
 
-**Sky.** `assets/resources/world.gdshader` is a `shader_type sky` shader with **no uniforms at all**. It derives everything from `EYEDIR` and `TIME`. Three sine/cosine interference patterns and one rotating spiral term are averaged together into a single scalar, which then drives two RGB triples phase-offset by 2π/3 and π/3. Those are cross-faded against each other by `sin(TIME * 0.4)` and gamma-corrected with `pow(c, 0.9)` to push saturation. The result is a slowly churning rainbow swirl that fills the entire background.
+The background is a dusky dreamscape that stays darker and duller than anything the player has to react to. Saturated blue, green and red are reserved for gameplay.
 
-**Ground.** `assets/resources/materials/terrain.tres` is a `StandardMaterial3D` with `metallic = 1.0` and `roughness = 0.0` — a perfect mirror, tinted cyan and semi-transparent. It reflects the sky shader, so the floor is a moving rainbow too. The playfield is a rainbow sandwiched between two rainbows.
+**Sky.** `assets/resources/world.gdshader` is a `shader_type sky` shader: a fixed vertical gradient (indigo, plum, a dusty-rose horizon, dark teal below) with slow, ink-like bands drifting through it. The bands come from warped 3D noise sampled on `EYEDIR`, and fade out at the horizon so the vanishing point, where obstacles appear, stays clean. Colors, band strength and speed are uniforms.
+
+**Light and haze.** `environment.tres` uses a fixed ambient color rather than light from the sky, so object colors never shift. Depth fog in the horizon color runs from 45 to 130 units; nothing nearer is tinted. Its color matches the sky's `horizon_color`; change both together.
+
+**Ground.** `assets/resources/materials/terrain.tres` uses `shaders/track.gdshader`: dark, matte and unshaded, with lines between the lanes, glowing edges, and cross-stripes that make speed readable. Stripes repeat every 2.5 units from each block's center, so 15 and 20 unit blocks join without a seam.
+
+**Scenery.** `src/terrain/scenery/` keeps a fixed pool of 30 shapes (stacked slabs, pebble trails, rings) floating beside the track. They move with `Game.scroll_speed()`, slower the further out they are, and wrap to the far end. Like pickups they are round, so they stay large, muted and at least 8 units from the track's center.
 
 **Objects.** Every colored object uses `outline.gdshader`, an inverted-hull outline: `render_mode cull_front`, `VERTEX += NORMAL * outline_thickness` in the vertex stage, flat `outline_color` in the fragment stage. The outline color is black on all materials. The *visible* color comes from `next_pass`, which points at a `toon_cel.gdshader` material in `toon-materials/`: hard light bands, halftone dots at the shadow edge, a stepped highlight and a rim, all driven by one `base_color`. This gives everything a hard black cel outline against the chaos behind it.
 
@@ -151,7 +157,7 @@ Each scripted obstacle carries **two** colliders with different jobs:
 - `Collider` — a thin slab on the top face, part of the `StaticBody3D`. This is what the player lands and slams on.
 - `Hitbox/Collider` — a full-body `Area3D` trigger. This is what kills or gets destroyed on frontal contact.
 
-**`ramp` is the exception to everything.** It has no script, no `obstacle` group, no hitbox, and uses the player material rather than a color material. It is never recolored and cannot be destroyed. It exists purely to launch the player upward.
+**`ramp` is the exception to everything.** It has no script, no `obstacle` group, no hitbox, and uses its own muted `ramp.tres` rather than a color material. It is never recolored and cannot be destroyed. It exists purely to launch the player upward.
 
 Obstacles never choose their own color. Color is pushed in from `TerrainController` at spawn, and can be overwritten later by Color Match.
 
@@ -277,6 +283,7 @@ World (Node3D)
 ├── CanvasLayer
 │   └── UI                    ui.gd  →  HUD / LoseUI / StartUI / PauseUI
 ├── TerrainController         terrain_controller.gd
+├── Scenery                   scenery.gd
 ├── WorldEnvironment          sky = world.gdshader
 ├── DirectionalLight3D        energy 2.5, indirect 3.0
 ├── Camera                    camera_controller.gd, far = 150
@@ -309,7 +316,8 @@ One inversion of ownership remains: `ui.gd` emits `player.start_game` on the pla
 | `outline.gdshader` | spatial, `cull_front` | `outline_color`, `outline_thickness` (0.03–0.05) |
 | `shaders/toon_cel.gdshader` | spatial | `base_color`, `shadow_color`, `shadow_threshold`, `halftone_*`, `highlight_strength`, `highlight_size`, `rim_*`; per instance: `highlight_roundness` (1 on the spinning color-change cube and `hmoving_obstacle` prism, so their faces do not flash white) |
 | `dissolve.gdshader` | spatial, `cull_disabled` | `sphere_position`, `sphere_radius`, `burn_threshold`, `noise_texture`, `noise_strength`, `noise_scale`, `neon_base_color`, `albedo_color`, `inner_face_neon_intensity` |
-| `world.gdshader` | sky | *none* — fully procedural from `EYEDIR` and `TIME` |
+| `world.gdshader` | sky | `zenith_color`, `upper_color`, `horizon_color`, `lower_color`, `abyss_color`, `band_light`, `band_dark`, `band_strength`, `band_scale`, `band_count`, `drift_speed` |
+| `shaders/track.gdshader` | spatial, unshaded | `base_color`, `stripe_color`, `lane_color`, `edge_color`, `sheen_color`, `stripe_spacing`, `lane_offset`, `half_width` |
 | `shaders/electric_field.gdshader` | spatial, `blend_add`, unshaded | `field_color`, `animation_speed`, `field_intensity`, `edge_brightness`, `noise_scale`, `flicker_speed` |
 
 ## Color convention
@@ -340,4 +348,4 @@ Code that needs the obstacle itself prefers `node is Obstacle` over the group, w
 
 ## Rendering and export
 
-`gl_compatibility` on both desktop and mobile, chosen for web export. Viewport 1600×900. No post-processing of any kind — the environment sets a sky and nothing else. Export presets exist for macOS, Windows, Linux/X11, iOS, and Web; the web build targets `build/web/index.html` with threads disabled.
+`gl_compatibility` on both desktop and mobile, chosen for web export. Viewport 1600×900. No post-processing of any kind — the environment sets a sky, a fixed ambient color and depth fog. Export presets exist for macOS, Windows, Linux/X11, iOS, and Web; the web build targets `build/web/index.html` with threads disabled.

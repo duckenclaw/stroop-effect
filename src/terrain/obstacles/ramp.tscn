@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://5ya4w4jp3api"]
 
-[ext_resource type="Material" uid="uid://c7v88ghpfbffv" path="res://assets/resources/materials/player_material.tres" id="1_dwumk"]
+[ext_resource type="Material" path="res://assets/resources/materials/ramp.tres" id="1_dwumk"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_52jcm"]
 left_to_right = 1.0

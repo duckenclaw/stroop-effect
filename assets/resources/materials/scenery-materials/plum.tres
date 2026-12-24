@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3]
+
+[ext_resource type="Shader" uid="uid://dwax3pg33s1oa" path="res://assets/resources/outline.gdshader" id="1_outline"]
+[ext_resource type="Shader" path="res://assets/resources/shaders/toon_cel.gdshader" id="2_toon"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_toon"]
+shader = ExtResource("2_toon")
+shader_parameter/base_color = Color(0.25, 0.17, 0.3, 1)
+shader_parameter/halftone_strength = 0.0
+shader_parameter/highlight_strength = 0.0
+shader_parameter/rim_strength = 0.1
+
+[resource]
+render_priority = 0
+next_pass = SubResource("ShaderMaterial_toon")
+shader = ExtResource("1_outline")
+shader_parameter/outline_color = Color(0.05, 0.04, 0.1, 1)
+shader_parameter/outline_thickness = 0.08

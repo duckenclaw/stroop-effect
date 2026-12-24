@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://3kb35cm3l6ce"]
+[gd_scene load_steps=13 format=3 uid="uid://3kb35cm3l6ce"]
 
 [ext_resource type="PackedScene" uid="uid://bwcqe7y7c8upv" path="res://src/ui/ui.tscn" id="1_jvefd"]
 [ext_resource type="PackedScene" uid="uid://cn4cwipscakb7" path="res://src/controllers/terrain_controller.tscn" id="2_53egh"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://beqi6vc5pkth4" path="res://assets/sound/bgm01.mp3" id="9_bgm01"]
 [ext_resource type="AudioStream" uid="uid://drm40754bjlmi" path="res://assets/sound/bgm02.mp3" id="10_bgm02"]
 [ext_resource type="AudioStream" uid="uid://l01ovqi0siur" path="res://assets/sound/bgm03.mp3" id="11_bgm03"]
+[ext_resource type="PackedScene" path="res://src/terrain/scenery/scenery.tscn" id="12_scenery"]
 
 [node name="World" type="Node3D" unique_id=629089285]
 
@@ -23,6 +24,8 @@ terrain_velocity_increase = 0.002
 stage_2_distance = 250.0
 stage_3_distance = 500.0
 stage_4_distance = 1000.0
+
+[node name="Scenery" parent="." instance=ExtResource("12_scenery")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=564663090]
 environment = ExtResource("3_jvefd")
