@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ck11s5n57l78p"]
+
+[ext_resource type="Material" uid="uid://c8886jm5uh5ny" path="res://assets/resources/materials/terrain.tres" id="mat"]
+[ext_resource type="PackedScene" uid="uid://b0u8urhv7r1j0" path="res://src/terrain/collectible/collectible.tscn" id="spawn"]
+[ext_resource type="PackedScene" uid="uid://byo6qyin7nhyn" path="res://src/terrain/collectible/flight.tscn" id="flight"]
+[ext_resource type="PackedScene" uid="uid://bug0idg373q3i" path="res://src/terrain/obstacles/wide_obstacle.tscn" id="wide"]
+[ext_resource type="PackedScene" uid="uid://8txuom4mwvyj" path="res://src/terrain/obstacles/high_obstacle.tscn" id="high"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_track"]
+size = Vector2(7, 30)
+
+[node name="Terrain_21" type="MeshInstance3D"]
+material_override = ExtResource("mat")
+mesh = SubResource("PlaneMesh_track")
+
+[node name="FlightLeft" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 12)
+collectible_scenes = Array[PackedScene]([ExtResource("flight")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 0.0
+
+[node name="FlightCenter" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+collectible_scenes = Array[PackedScene]([ExtResource("flight")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 0.0
+
+[node name="FlightRight" parent="." instance=ExtResource("spawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 12)
+collectible_scenes = Array[PackedScene]([ExtResource("flight")])
+spawn_weights = Array[float]([1.0])
+nothing_weight = 0.0
+
+[node name="Brick1Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
+
+[node name="Brick1Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, 2)
+
+[node name="Brick2Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.5)
+
+[node name="Brick2Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, 0.5)
+
+[node name="Brick3Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+
+[node name="Brick3Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, -1)
+
+[node name="Brick4Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -2.5)
+
+[node name="Brick4Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, -2.5)
+
+[node name="Brick5Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
+
+[node name="Brick5Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, -4)
+
+[node name="Brick6Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5.5)
+
+[node name="Brick6Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, -5.5)
+
+[node name="Brick7Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -7)
+
+[node name="Brick7Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.8, -7)
+
+[node name="Brick8Low" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -8.5)
+
+[node name="Brick8Top" parent="." instance=ExtResource("wide")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.8, -8.5)
+
+[node name="HighObstacle" parent="." instance=ExtResource("high")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8.5)

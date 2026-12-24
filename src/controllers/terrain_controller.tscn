@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://cn4cwipscakb7"]
+[gd_scene load_steps=33 format=3 uid="uid://cn4cwipscakb7"]
 
 [ext_resource type="Script" uid="uid://di38b48wh8eod" path="res://src/controllers/terrain_controller.gd" id="1_0ulod"]
 [ext_resource type="PackedScene" uid="uid://dxodyyjk7dr3t" path="res://src/terrain/terrains/special/terrain_free.tscn" id="2_3snv8"]
@@ -29,13 +29,16 @@
 [ext_resource type="PackedScene" uid="uid://27rypyrrqu02" path="res://src/terrain/terrains/stage3/terrain_9.tscn" id="20_tcp4j"]
 [ext_resource type="PackedScene" uid="uid://yyoy81uhm818" path="res://src/terrain/terrains/stage3/terrain_10.tscn" id="21_ypey6"]
 [ext_resource type="PackedScene" uid="uid://dvgd3yicbpyeu" path="res://src/terrain/terrains/stage3/terrain_17.tscn" id="22_hydjo"]
+[ext_resource type="PackedScene" uid="uid://ck11s5n57l78p" path="res://src/terrain/terrains/stage1/terrain_21.tscn" id="23_flight1"]
+[ext_resource type="PackedScene" uid="uid://caax2ejooc213" path="res://src/terrain/terrains/stage2/terrain_22.tscn" id="24_flight2"]
+[ext_resource type="PackedScene" uid="uid://ccv6hxbjfhb4k" path="res://src/terrain/terrains/stage3/terrain_23.tscn" id="25_flight3"]
 
 [node name="TerrainController" type="Node3D" unique_id=1329525983]
 script = ExtResource("1_0ulod")
 obstacle_materials = Array[ShaderMaterial]([ExtResource("2_dkk55"), ExtResource("3_b47kf"), ExtResource("4_uyyly")])
-stage_1_blocks = Array[PackedScene]([ExtResource("5_d5q1a"), ExtResource("6_6vg0p"), ExtResource("7_jpd5j"), ExtResource("8_j1lvd"), ExtResource("9_o7jdk"), ExtResource("10_jge18"), ExtResource("11_ilyt4"), ExtResource("12_j1lvd"), ExtResource("13_o7jdk"), ExtResource("14_jge18")])
-stage_2_blocks = Array[PackedScene]([ExtResource("5_d5q1a"), ExtResource("6_6vg0p"), ExtResource("7_jpd5j"), ExtResource("8_j1lvd"), ExtResource("9_o7jdk"), ExtResource("10_jge18"), ExtResource("11_ilyt4"), ExtResource("12_87iug"), ExtResource("13_0rhei"), ExtResource("14_xgom1"), ExtResource("15_qutys"), ExtResource("16_85hp0"), ExtResource("17_8yaum"), ExtResource("18_ekvok")])
-stage_3_blocks = Array[PackedScene]([ExtResource("5_d5q1a"), ExtResource("6_6vg0p"), ExtResource("7_jpd5j"), ExtResource("8_j1lvd"), ExtResource("9_o7jdk"), ExtResource("10_jge18"), ExtResource("11_ilyt4"), ExtResource("12_87iug"), ExtResource("13_0rhei"), ExtResource("14_xgom1"), ExtResource("15_qutys"), ExtResource("16_85hp0"), ExtResource("17_8yaum"), ExtResource("18_ekvok"), ExtResource("19_x3e0g"), ExtResource("20_tcp4j"), ExtResource("21_ypey6"), ExtResource("22_hydjo")])
+stage_1_blocks = Array[PackedScene]([ExtResource("5_d5q1a"), ExtResource("6_6vg0p"), ExtResource("7_jpd5j"), ExtResource("8_j1lvd"), ExtResource("9_o7jdk"), ExtResource("10_jge18"), ExtResource("11_ilyt4"), ExtResource("12_j1lvd"), ExtResource("13_o7jdk"), ExtResource("14_jge18"), ExtResource("23_flight1")])
+stage_2_blocks = Array[PackedScene]([ExtResource("5_d5q1a"), ExtResource("6_6vg0p"), ExtResource("7_jpd5j"), ExtResource("8_j1lvd"), ExtResource("9_o7jdk"), ExtResource("10_jge18"), ExtResource("11_ilyt4"), ExtResource("12_87iug"), ExtResource("13_0rhei"), ExtResource("14_xgom1"), ExtResource("15_qutys"), ExtResource("16_85hp0"), ExtResource("17_8yaum"), ExtResource("18_ekvok"), ExtResource("23_flight1"), ExtResource("24_flight2")])
+stage_3_blocks = Array[PackedScene]([ExtResource("5_d5q1a"), ExtResource("6_6vg0p"), ExtResource("7_jpd5j"), ExtResource("8_j1lvd"), ExtResource("9_o7jdk"), ExtResource("10_jge18"), ExtResource("11_ilyt4"), ExtResource("12_87iug"), ExtResource("13_0rhei"), ExtResource("14_xgom1"), ExtResource("15_qutys"), ExtResource("16_85hp0"), ExtResource("17_8yaum"), ExtResource("18_ekvok"), ExtResource("19_x3e0g"), ExtResource("20_tcp4j"), ExtResource("21_ypey6"), ExtResource("22_hydjo"), ExtResource("23_flight1"), ExtResource("24_flight2"), ExtResource("25_flight3")])
 start_block = ExtResource("2_3snv8")
 color_change_block = ExtResource("3_cs5h4")
 stage_change_block = ExtResource("4_7snv2")
