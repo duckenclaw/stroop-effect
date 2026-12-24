@@ -58,6 +58,8 @@ The background is a dusky dreamscape that stays darker and duller than anything 
 
 **Objects.** Every colored object uses `outline.gdshader`, an inverted-hull outline: `render_mode cull_front`, `VERTEX += NORMAL * outline_thickness` in the vertex stage, flat `outline_color` in the fragment stage. The outline color is black on all materials. The *visible* color comes from `next_pass`, which points at a `toon_cel.gdshader` material in `toon-materials/`: hard light bands, halftone dots at the shadow edge, a stepped highlight and a rim, all driven by one `base_color`. This gives everything a hard black cel outline against the chaos behind it.
 
+**Pickups.** Obstacles are boxy, pickups are round: apart from the Color Change cube, which echoes the player, every pickup is built from spheres, capsules and tori. Power-ups are yellow or white (`materials/pickup-materials/`); blue, green and red appear only on pickups that act on those colors. Each looping animation acts out the pickup's effect.
+
 **Destruction.** `dissolve.gdshader` cuts a growing sphere out of the mesh. It computes world position via `INV_VIEW_MATRIX`, measures distance to `sphere_position`, perturbs that radius with noise, and `discard`s everything inside. Within `burn_threshold` of the cut edge it runs a three-layer power-ramp stack into `EMISSION`, producing a neon burn rim that reads as bright even in `gl_compatibility`. Back faces get an extra neon pass at 1.5× intensity, so you see the object glowing from the inside as it opens up.
 
 **Stage gates.** `shaders/electric_field.gdshader` — additive, unshaded, four-octave fractal noise. One noise layer is a general shimmer; a second is stretched vertically and scrolled to read as lightning bolts. A fresnel term brightens the edges and a `sin(TIME * flicker_speed)` term makes it flicker. Applied to a 7×7 quad inside the gate arch that marks each stage transition.
@@ -180,6 +182,18 @@ Detection is by global group on an `Area3D`. All five award 1 point and play the
 | **Flight** | `flight` | For **10.0 seconds**, jumping makes the player levitate at `FLIGHT_HEIGHT = 2.0` instead of arcing — effectively a fourth, vertical lane. Slamming drops back to the ground and cancels levitation. |
 
 Both timed pickups surface a radial countdown widget in the top-right of the HUD.
+
+How each one looks:
+
+| Pickup | Look | Animation |
+|---|---|---|
+| **Color Change** | Small rounded cube in the target color, with a white orbiting ring | Cube tumbles, ring wobbles around it |
+| **Color Match** | Blue, green and red balls in a triangle | One by one the balls turn into the player's current color |
+| **Color Clear** | Ball in the player's current color inside a white ring | Ball bursts into droplets while the ring expands, then re-forms |
+| **Double Jump** | Two stacked yellow chevrons | They hop one after the other |
+| **Flight** | White orb with feathered wings | Flaps and hovers |
+
+Color Match and Color Clear follow the player's color live through a `PlayerTint` node (`player_tint.gd`), which listens to `color_changed`.
 
 Color Change is the pickup the run revolves around: it is the only source of multiplier growth and the only way to make a differently-colored wall survivable. Color Clear is placed in exactly one terrain scene, so it is effectively unshipped content.
 

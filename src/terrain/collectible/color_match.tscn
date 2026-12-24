@@ -1,86 +1,330 @@
-[gd_scene load_steps=6 format=3 uid="uid://brdlaqygpuxk4"]
+[gd_scene format=3 uid="uid://brdlaqygpuxk4"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_3h4qi"]
+[ext_resource type="Script" uid="uid://cws7rwbl40uik" path="res://src/terrain/collectible/player_tint.gd" id="tint"]
+[ext_resource type="Material" uid="uid://dtk2k7j3aeqxn" path="res://assets/resources/materials/outline-materials/blue.tres" id="blue"]
+[ext_resource type="Material" uid="uid://em21olv8egqt" path="res://assets/resources/materials/outline-materials/green.tres" id="green"]
+[ext_resource type="Material" uid="uid://c514kpmegsnsd" path="res://assets/resources/materials/outline-materials/red.tres" id="red"]
+[ext_resource type="Material" path="res://assets/resources/materials/pickup-materials/white.tres" id="white"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_tkvro"]
-top_radius = 0.1
-height = 0.5
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
 
-[sub_resource type="Animation" id="Animation_avxf0"]
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
+radius = 0.21
+height = 0.42
+radial_segments = 20
+rings = 10
+
+[sub_resource type="Animation" id="Animation_reset"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Mesh:rotation")
+tracks/0/path = NodePath("Model:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0.785398, 0.785398, 3.48787e-16)]
+"values": [Vector3(0, 0.55, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Mesh:position")
+tracks/1/path = NodePath("Model/Ball1:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector3(0, 0.75, 0)]
+"values": [Vector3(1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Ball1/Own:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Ball1/Tinted:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Ball2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Ball2/Own:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Ball2/Tinted:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Ball3:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Ball3/Own:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Ball3/Tinted:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_b2x42"]
-resource_name = "rotate"
-length = 3.0
+[sub_resource type="Animation" id="Animation_loop"]
+resource_name = "match"
+length = 2.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Mesh:rotation")
+tracks/0/path = NodePath("Model:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(-2, -2, 1),
 "update": 0,
-"values": [Vector3(-6.2831855, -6.2831855, -6.2831855), Vector3(-4.1887903, -4.1887903, -4.1887903), Vector3(-2.0943952, -2.0943952, -2.0943952), Vector3(0, 0, 0), Vector3(2.0943952, 2.0943952, 2.0943952), Vector3(4.1887903, 4.1887903, 4.1887903), Vector3(6.2831855, 6.2831855, 6.2831855)]
+"values": [Vector3(0, 0.55, 0), Vector3(0, 0.65, 0), Vector3(0, 0.55, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Mesh:position")
+tracks/1/path = NodePath("Model/Ball1:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.35, 0.45, 0.57, 0.67, 2, 2.1, 2.22, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0.75, 0), Vector3(0, 0.5, 0), Vector3(0, 0.75, 0), Vector3(0, 0.5, 0), Vector3(0, 0.75, 0), Vector3(0, 0.5, 0), Vector3(0, 0.75, 0)]
+"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.3, 0.3, 0.3), Vector3(1.2, 1.2, 1.2), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.3, 0.3, 0.3), Vector3(1, 1, 1), Vector3(1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Model/Ball1/Own:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.45, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Model/Ball1/Tinted:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.45, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Model/Ball2:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.63, 0.73, 0.85, 0.95, 2, 2.1, 2.22, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.3, 0.3, 0.3), Vector3(1.2, 1.2, 1.2), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.3, 0.3, 0.3), Vector3(1, 1, 1), Vector3(1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Model/Ball2/Own:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.73, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Model/Ball2/Tinted:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.73, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Model/Ball3:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.91, 1.01, 1.13, 1.23, 2, 2.1, 2.22, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.3, 0.3, 0.3), Vector3(1.2, 1.2, 1.2), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(0.3, 0.3, 0.3), Vector3(1, 1, 1), Vector3(1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Model/Ball3/Own:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.01, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Model/Ball3/Tinted:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 1.01, 2.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_hdlbk"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pickup"]
 _data = {
-&"RESET": SubResource("Animation_avxf0"),
-&"rotate": SubResource("Animation_b2x42")
+&"RESET": SubResource("Animation_reset"),
+&"match": SubResource("Animation_loop")
 }
 
 [node name="ColorMatch" type="Area3D" unique_id=409387914 groups=["color-match"]]
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=1010577085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_3h4qi")
+shape = SubResource("BoxShape3D_pickup")
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1618567182]
-transform = Transform3D(0.70710707, 0.49999982, 0.4999999, 2.4662974e-16, 0.7071069, -0.7071066, -0.7071068, 0.49999997, 0.5000001, 0, 0.75, 0)
-mesh = SubResource("CylinderMesh_tkvro")
+[node name="Model" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0.55, 0)
+
+[node name="Ball1" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.15, 0)
+
+[node name="Own" type="MeshInstance3D" parent="Model/Ball1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("blue")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="Tinted" type="MeshInstance3D" parent="Model/Ball1"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("white")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="Ball2" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+
+[node name="Own" type="MeshInstance3D" parent="Model/Ball2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("green")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="Tinted" type="MeshInstance3D" parent="Model/Ball2"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("white")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="Ball3" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.15, 0)
+
+[node name="Own" type="MeshInstance3D" parent="Model/Ball3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("red")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="Tinted" type="MeshInstance3D" parent="Model/Ball3"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = ExtResource("white")
+mesh = SubResource("SphereMesh_ball")
+
+[node name="PlayerTint" type="Node" parent="." node_paths=PackedStringArray("meshes")]
+script = ExtResource("tint")
+meshes = [NodePath("../Model/Ball1/Tinted"), NodePath("../Model/Ball2/Tinted"), NodePath("../Model/Ball3/Tinted")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=568008797]
 libraries = {
-&"": SubResource("AnimationLibrary_hdlbk")
+&"": SubResource("AnimationLibrary_pickup")
 }
-autoplay = &"rotate"
-playback_default_blend_time = 1.0
+autoplay = &"match"
