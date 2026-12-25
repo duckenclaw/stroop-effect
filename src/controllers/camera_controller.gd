@@ -49,7 +49,12 @@ func _fit_track() -> void:
 	var needed := rad_to_deg(2.0 * atan(VISIBLE_HALF_WIDTH / PLAYER_DEPTH * size.y / size.x))
 	fov = maxf(_default_fov, needed)
 
-func transition_to_gameplay() -> void:
+func transition_to_gameplay(is_restart: bool) -> void:
+	if is_restart:
+		position = GAMEPLAY_POSITION
+		rotation_degrees = GAMEPLAY_ROTATION
+		_on_transition_finished()
+		return
 	_is_transitioning = true
 	var tween := create_tween()
 	tween.set_parallel(true)  # Animate position and rotation simultaneously

@@ -34,6 +34,10 @@ func add(amount: float) -> void:
 func boost() -> void:
 	modifier = minf(modifier + modifier_step, MAX_MODIFIER)
 
+## How much of the time to keep the multiplier is left, from 1 to 0.
+func streak_left() -> float:
+	return time_left / STREAK_DECAY if modifier > 1.0 else 0.0
+
 func _on_timeout() -> void:
 	modifier = 1.0
 	streak = 0

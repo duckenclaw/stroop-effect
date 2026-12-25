@@ -25,8 +25,12 @@ const COMPACT_SIZE := 890.0
 @onready var player: Player = Game.player
 @onready var terrain_controller: TerrainController = Game.terrain
 
-## Raised when the player presses Start. world.tscn routes it to the Player and the Camera.
-signal game_started
+## Raised when a run begins. world.tscn routes it to the player, the camera and the music. A restart
+## skips the menu, so there is nothing to fade or fly over from.
+signal game_started(is_restart: bool)
+
+## Survives the scene reload a restart does, so the menu only shows when the game is launched.
+static var _is_restarting := false
 
 var is_lost := false
 var is_started := false
@@ -42,6 +46,9 @@ func _ready():
 	touch_controls.exclusion_zones.append(hud.pause_button)
 	get_window().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
+	if _is_restarting:
+		_is_restarting = false
+		_start.call_deferred(true)  # once the rest of the scene is ready
 
 ## Sizes the interface for the window, whatever its resolution, shape and pixel density.
 func _fit_to_screen() -> void:
@@ -77,6 +84,8 @@ func _process(_delta):
 	# paused, which means the pause check has to be explicit here.
 	if is_started and not is_lost and not get_tree().paused:
 		hud.set_distance(terrain_controller.distance)
+		hud.set_stage(terrain_controller.player_stage, terrain_controller.stage_progress())
+		hud.set_streak(player.score.streak_left())
 
 func _unhandled_input(event):
 	# Handle restart key when game is lost. Physical keycode so it stays on the same physical key
@@ -91,16 +100,20 @@ func _unhandled_input(event):
 		get_viewport().set_input_as_handled()
 
 func restart():
+	_is_restarting = true
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_start_ui_game_start_requested():
+	_start(false)
+
+func _start(is_restart: bool) -> void:
 	is_started = true
 	start_ui.visible = false
 	hud.visible = true
 	# world.tscn routes this to the player (which enables its own physics and announces
 	# start_game) and to the camera's transition. Terrain begins as the camera moves.
-	game_started.emit()
+	game_started.emit(is_restart)
 
 func _on_restart_requested():
 	restart()

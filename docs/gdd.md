@@ -30,13 +30,14 @@ The player runs forward automatically. There is no speed control and no way to s
 Obstacles arrive in a continuous stream. Each one is blue, green, or red. So is the player.
 
 - **Obstacle color matches the player's** — running into it destroys it in a neon dissolve and scores a point.
-- **Obstacle color does not match** — running into it ends the run immediately.
+- **Obstacle color does not match** — running into it head-on ends the run immediately. Moving sideways into it only sends the player back to the free track.
+- **Changing track toward a matching obstacle** takes it even on the slightest touch.
 - **Slamming down onto a matching obstacle** from the air destroys it *and* bounces the player upward at 1.5× normal jump velocity, which is the only way to reach the higher pickups.
 - **Slamming down onto a mismatched obstacle** is harmless — the player simply plays a jump animation and does not die. Only the front hitbox is lethal.
 
 The player's color changes only by collecting a Color Change pickup, which also raises the score multiplier. Everything else in the run is about surviving long enough for that multiplier to matter.
 
-The run ends on a single mismatched collision. There are no lives and no checkpoints.
+The run ends on a single head-on mismatched collision. There are no lives and no checkpoints.
 
 ## Story and setting
 
@@ -64,7 +65,7 @@ The background is a dusky dreamscape that stays darker and duller than anything 
 
 **Stage gates.** `shaders/electric_field.gdshader` — additive, unshaded, four-octave fractal noise. One noise layer is a general shimmer; a second is stretched vertically and scrolled to read as lightning bolts. A fresnel term brightens the edges and a `sin(TIME * flicker_speed)` term makes it flicker. Applied to a 7×7 quad inside the gate arch that marks each stage transition.
 
-**UI.** Deliberately opposed to all of the above: stark 1-bit chrome. `PixeloidMono.ttf` throughout, pure black panels with 4px pure white borders and hard drop shadows (`main-theme.tres`). The only color in the UI is the rainbow cycling on the Stroop word and on the score multiplier.
+**UI.** Deliberately opposed to all of the above: stark 1-bit chrome. `PixeloidMono.ttf` throughout, pure black panels with 4px pure white borders and hard drop shadows (`main-theme.tres`). The only color in the UI is the rainbow cycling on the Stroop word, and the multiplier badge with its bar, which avoid the obstacle colors. Bars are drawn as square blocks (`pixel_bar.gd`) and icons are characters of the font: `?` for How to Play, `¤` for Options.
 
 ## Sound design
 
@@ -106,7 +107,16 @@ The player's Z position is smoothed back to `0.0` every frame — it never actua
 
 Lane, Z and levitation smoothing all use `1 - exp(-rate * delta)` so the feel is identical at any frame rate.
 
-Slam requires being airborne and not already slamming. On landing, a downward `RayCast3D` reports what was hit; that is what distinguishes a slam-destroy from an ordinary landing.
+Slam requires being airborne and not already slamming. On landing, everything under the whole bottom of the cube, plus `SLAM_REACH = 0.2` around it, counts as hit. A matching obstacle touched from the side during a slam bounces the player too.
+
+**Touching obstacles** is decided in `src/player/obstacle_sensor.gd`. An `Area3D` finds what is nearby, then the player's box is compared with `Obstacle.bounds()` each physics frame:
+
+- Matching color: taken. While changing track the player reaches `0.3` further sideways and `0.35` ahead and behind.
+- Other color, with less than half the cube in front of it while moving in: back to the free track beside it.
+- Other color, clipped by less than `0.25` of the cube while moving out of its way: ignored.
+- Other color, otherwise: the run ends.
+
+A strafing obstacle that reaches a waiting player from the side pushes them one track over, or slides past at the edge of the road.
 
 ### Color
 
@@ -135,7 +145,7 @@ points += amount * point_modifier
 
 Every scoring event awards a base `amount` of **1.0**: passing through a matched obstacle, slam-destroying one, clearing one with Color Clear, and picking up any collectible.
 
-The multiplier starts at `1.0` and rises by `modifier_multipier` (default `1.0`) each time a Color Change is collected, toward a ceiling of `5.0`. It resets to `1.0` after `STREAK_DECAY = 3.5` seconds without a scoring event. The HUD shows it only while it is above 1.
+The multiplier starts at `1.0` and rises by `modifier_multipier` (default `1.0`) each time a Color Change is collected, toward a ceiling of `5.0`. It resets to `1.0` after `STREAK_DECAY = 3.5` seconds without a scoring event. The HUD shows it as `x1` to `x5` on a badge that changes color with each step, above a bar that drains with the time left to keep it.
 
 ### VFX
 
@@ -162,7 +172,7 @@ The multiplier starts at `1.0` and rises by `modifier_multipier` (default `1.0`)
 Each scripted obstacle carries **two** colliders with different jobs:
 
 - `Collider` — a thin slab on the top face, part of the `StaticBody3D`. This is what the player lands and slams on.
-- `Hitbox/Collider` — a full-body `Area3D` trigger. This is what kills or gets destroyed on frontal contact.
+- `Hitbox/Collider` — a full-body `Area3D` trigger. Together with the height of the top face it forms `bounds()`, which the player's obstacle sensor checks.
 
 **`ramp` is the exception to everything.** It has no script, no `obstacle` group, no hitbox, and uses its own muted `ramp.tres` rather than a color material. It is never recolored and cannot be destroyed. It exists purely to launch the player upward.
 
@@ -272,11 +282,11 @@ Crossing a threshold spawns the gate block: an arch mesh with the electric field
 
 ## Run structure
 
-1. Boot into `world.tscn`. The start menu is a layer inside the UI, not a separate scene — the camera sits at a three-quarter angle looking at the idle player.
+1. Boot into `world.tscn`. The start menu, which only shows on launch, is a layer inside the UI, not a separate scene. Its buttons sit at the bottom center, and the camera sits at a three-quarter angle looking at the idle player.
 2. Press Start. The menu hides, the HUD appears, player physics enables, terrain begins scrolling, and the camera tweens over 0.8 s from `(-2, 2, -2)` to the gameplay position `(0, 4, 4)`. There is no scene load, so the transition is seamless.
 3. Run. Dodge, destroy, collect, chase the multiplier while the world speeds up.
 4. Touch one mismatched obstacle. Player physics halts, terrain progression stops, the death sting plays, and the results screen shows final score and distance.
-5. Restart reloads the scene.
+5. Restart reloads the scene and starts the next run at once, without the menu or the camera flight.
 
 Pressing `Esc` mid-run pauses the scene tree and shows a dedicated pause screen with Resume and Restart. Everything freezes together: physics, in-flight dissolves, camera shake, power-up timers and the HUD countdowns. The UI itself runs with `PROCESS_MODE_ALWAYS` so its buttons stay live, and it owns the pause toggle — a paused player would not receive the input to unpause itself.
 
@@ -295,7 +305,7 @@ The camera shakes on a trauma model — `0.45` trauma added on any obstacle coll
 | Move right | `D`, `→` | Swipe right |
 | Slam | `S`, `↓` | Swipe down |
 | Pause | `Esc` | Pause button (top right, touchscreens only) |
-| Restart (after death) | `R` | Restart button |
+| Restart (after death) | `R`, `Enter`, `Space` | Restart button |
 
 **Touch** is handled by `src/ui/touch_controls.gd`, which turns gestures into the same input actions the keys drive. A swipe fires as soon as it covers 6% of the screen's shorter side, and each finger makes one gesture of its own, so quick swipes can overlap. The touch index is only used to tell fingers apart: on the web it is the browser's touch identifier, and iOS Safari does not start it at 0.
 
@@ -383,7 +393,7 @@ The outline materials themselves carry a black `outline_color`; the visible colo
 
 Global groups declared in `project.godot`: `double-jump`, `color-clear`, `color-change`, `color-match`, `flight`.
 
-`obstacle` is used pervasively but is not declared globally. It is applied to **both** the obstacle's `StaticBody3D` root and its `Area3D` hitbox, so `is_in_group("obstacle")` means different things depending on which node the caller is holding. Both the slam raycast (`collide_with_bodies = false`, so it reports the hitbox) and the player's own hitbox overlap end up at the `Area3D` and reach the obstacle via `get_parent()`.
+`obstacle` is used pervasively but is not declared globally. It is applied to **both** the obstacle's `StaticBody3D` root and its `Area3D` hitbox, so `is_in_group("obstacle")` means different things depending on which node the caller is holding. The player's obstacle sensor finds the `Area3D` and reaches the obstacle via `get_parent()`.
 
 Code that needs the obstacle itself prefers `node is Obstacle` over the group, which sidesteps the ambiguity entirely.
 

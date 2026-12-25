@@ -49,35 +49,41 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuContainer" type="VBoxContainer" parent="MarginContainer" unique_id=362339684]
+[node name="MenuContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 20
-alignment = 1
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 16
 
-[node name="StartButton" type="Button" parent="MarginContainer/MenuContainer" unique_id=188873297]
-custom_minimum_size = Vector2(164, 64)
+[node name="Buttons" type="HBoxContainer" parent="MarginContainer/MenuContainer"]
 layout_mode = 2
-size_flags_horizontal = 0
-theme = SubResource("Theme_8vcao")
-theme_override_fonts/font = ExtResource("2_lvrv4")
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="HowToPlayButton" type="Button" parent="MarginContainer/MenuContainer/Buttons"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+tooltip_text = "How to play"
+theme_override_font_sizes/font_size = 44
+text = "?"
+
+[node name="StartButton" type="Button" parent="MarginContainer/MenuContainer/Buttons"]
+custom_minimum_size = Vector2(180, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Start Game"
 
-[node name="HowToPlayButton" type="Button" parent="MarginContainer/MenuContainer" unique_id=1727297959]
-custom_minimum_size = Vector2(164, 64)
+[node name="OptionsButton" type="Button" parent="MarginContainer/MenuContainer/Buttons"]
+custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-size_flags_horizontal = 0
-theme = SubResource("Theme_8vcao")
-theme_override_fonts/font = ExtResource("2_lvrv4")
-text = "How to Play"
+tooltip_text = "Options"
+theme_override_font_sizes/font_size = 56
+text = "¤"
 
-[node name="OptionsButton" type="Button" parent="MarginContainer/MenuContainer" unique_id=2072573716]
-custom_minimum_size = Vector2(164, 64)
+[node name="SignatureLabel" type="Label" parent="MarginContainer/MenuContainer"]
 layout_mode = 2
-size_flags_horizontal = 0
-theme = SubResource("Theme_8vcao")
-theme_override_fonts/font = ExtResource("2_lvrv4")
-text = "Options"
+text = "made by duckenclaw"
+horizontal_alignment = 1
 
 [node name="TutorialPanel" type="PanelContainer" parent="MarginContainer" unique_id=661548814]
 visible = false
@@ -177,16 +183,9 @@ theme = SubResource("Theme_8vcao")
 theme_override_fonts/font = ExtResource("2_lvrv4")
 text = "Back"
 
-[node name="SignatureLabel" type="Label" parent="MarginContainer" unique_id=131802662]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "made by duckenclaw"
-horizontal_alignment = 2
-
-[connection signal="pressed" from="MarginContainer/MenuContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="MarginContainer/MenuContainer/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
-[connection signal="pressed" from="MarginContainer/MenuContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MenuContainer/Buttons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MenuContainer/Buttons/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/MenuContainer/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="value_changed" from="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/MasterSlider" to="." method="_on_volume_changed" binds=[0]]
 [connection signal="value_changed" from="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/MusicSlider" to="." method="_on_volume_changed" binds=[1]]

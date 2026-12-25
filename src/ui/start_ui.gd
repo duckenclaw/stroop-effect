@@ -6,7 +6,7 @@ signal game_start_requested
 @onready var menu_container: VBoxContainer = $MarginContainer/MenuContainer
 @onready var options_panel: PanelContainer = $MarginContainer/OptionsPanel
 @onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
-@onready var signature_label: Label = $MarginContainer/SignatureLabel
+@onready var signature_label: Label = $MarginContainer/MenuContainer/SignatureLabel
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 
 # Rainbow color palette
@@ -45,7 +45,7 @@ func _ready() -> void:
 
 ## The normal margins suit a desktop window. On a phone they leave the panels no room for their text.
 func set_compact(compact: bool) -> void:
-	_set_margins($MarginContainer, [12, 8] if compact else [64, 128])
+	_set_margins($MarginContainer, [12, 8] if compact else [64, 64])
 	_set_margins(tutorial_panel.get_node(^"MarginContainer"), [24, 16] if compact else [50, 50])
 	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 16] if compact else [240, 40])
 
@@ -88,7 +88,7 @@ func _update_rainbow_text() -> void:
 ## frames -- modulate is derived from the button's own state each frame.
 func _update_button_colors() -> void:
 	var active: Color = RAINBOW_COLORS[int(_elapsed / BUTTON_SHIFT) % RAINBOW_COLORS.size()]
-	for button in menu_container.get_children():
+	for button in menu_container.get_node(^"Buttons").get_children():
 		if button is Button:
 			var lit: bool = button.is_hovered() or button.button_pressed
 			button.modulate = active if lit else Color.WHITE
@@ -112,7 +112,7 @@ func _on_options_back_pressed() -> void:
 func _show_panel(panel: PanelContainer) -> void:
 	tutorial_panel.visible = panel == tutorial_panel
 	options_panel.visible = panel == options_panel
-	for item: Control in [menu_container, title_label, signature_label]:
+	for item: Control in [menu_container, title_label]:
 		item.visible = panel == null
 
 func _on_volume_changed(value: float, bus: int) -> void:

@@ -1,5 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cwj82y7otjcu"]
 [ext_resource type="Script" path="res://src/ui/hud.gd" id="9_hud"]
+[ext_resource type="Script" path="res://src/ui/pixel_bar.gd" id="10_bar"]
 
 [sub_resource type="Animation" id="Animation_snmo6"]
 length = 0.001
@@ -39,67 +40,24 @@ _data = {
 &"flaring": SubResource("Animation_4rn03")
 }
 
-[sub_resource type="Animation" id="Animation_eqvli"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("RunStatsContainer/ScoreContainer/ModifierLabel:theme_override_colors/font_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("RunStatsContainer/ScoreContainer/ModifierLabel:theme_override_font_sizes/font_size")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [28]
-}
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
 
-[sub_resource type="Animation" id="Animation_x2l1u"]
-resource_name = "streak"
-length = 3.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("RunStatsContainer/ScoreContainer/ModifierLabel:theme_override_colors/font_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(0, 1, 1, 1), Color(0, 1, 0, 1), Color(1, 1, 0, 1), Color(1, 0, 0, 1), Color(1, 0, 1, 1), Color(0, 0, 1, 1), Color(0, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("RunStatsContainer/ScoreContainer/ModifierLabel:theme_override_font_sizes/font_size")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [28, 36, 28, 36, 28, 36, 28]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_4rn03"]
-_data = {
-&"RESET": SubResource("Animation_eqvli"),
-&"streak": SubResource("Animation_x2l1u")
-}
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
 
 [node name="HUD" type="Control" unique_id=644119042]
 script = ExtResource("9_hud")
@@ -135,60 +93,71 @@ libraries = {
 }
 autoplay = &"flaring"
 
-[node name="RunStatsContainer" type="VBoxContainer" parent="." unique_id=1356385611]
+[node name="RunStatsContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(316, 0)
 layout_mode = 0
-offset_right = 383.0
-offset_bottom = 146.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_stats")
 
-[node name="ScoreContainer" type="FlowContainer" parent="RunStatsContainer" unique_id=842237112]
+[node name="Rows" type="VBoxContainer" parent="RunStatsContainer"]
 layout_mode = 2
-theme_override_constants/h_separation = 8
+theme_override_constants/separation = 4
 
-[node name="NameLabel" type="Label" parent="RunStatsContainer/ScoreContainer" unique_id=1045809281]
+[node name="ScoreRow" type="HBoxContainer" parent="RunStatsContainer/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Score: "
+theme_override_constants/separation = 12
 
-[node name="ValueLabel" type="Label" parent="RunStatsContainer/ScoreContainer" unique_id=1887583204]
+[node name="NameLabel" type="Label" parent="RunStatsContainer/Rows/ScoreRow"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "SCORE"
+
+[node name="ValueLabel" type="Label" parent="RunStatsContainer/Rows/ScoreRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
 theme_override_font_sizes/font_size = 36
-text = "5"
+text = "0"
 
-[node name="ModifierLabel" type="Label" parent="RunStatsContainer/ScoreContainer" unique_id=1184017033]
-visible = false
+[node name="ModifierBadge" type="PanelContainer" parent="RunStatsContainer/Rows/ScoreRow"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 1
-theme_override_constants/shadow_outline_size = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="Label" type="Label" parent="RunStatsContainer/Rows/ScoreRow/ModifierBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 28
-text = "x2"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "x1"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="RunStatsContainer/ScoreContainer" unique_id=1410433672]
-root_node = NodePath("../../..")
-libraries = {
-&"": SubResource("AnimationLibrary_4rn03")
-}
-autoplay = &"streak"
-
-[node name="DistanceContainer" type="FlowContainer" parent="RunStatsContainer" unique_id=710644060]
+[node name="StreakBar" type="Control" parent="RunStatsContainer/Rows"]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
-theme_override_constants/h_separation = 8
+script = ExtResource("10_bar")
+color = Color(1, 1, 1, 1)
 
-[node name="NameLabel" type="Label" parent="RunStatsContainer/DistanceContainer" unique_id=100263906]
+[node name="DistanceRow" type="HBoxContainer" parent="RunStatsContainer/Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Distance: "
+theme_override_constants/separation = 12
 
-[node name="ValueLabel" type="Label" parent="RunStatsContainer/DistanceContainer" unique_id=1166886011]
+[node name="NameLabel" type="Label" parent="RunStatsContainer/Rows/DistanceRow"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "10"
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "STAGE 1"
+
+[node name="ValueLabel" type="Label" parent="RunStatsContainer/Rows/DistanceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 28
+text = "0m"
+
+[node name="StageBar" type="Control" parent="RunStatsContainer/Rows"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+script = ExtResource("10_bar")
+color = Color(1, 1, 1, 1)
 
 [node name="ModifiersContainer" type="VBoxContainer" parent="." unique_id=1078700620]
 custom_minimum_size = Vector2(220, 512)

@@ -15,6 +15,7 @@ const MOVE_SPEED := 7.5 # Rate of exponential smoothing between tracks
 const DOUBLE_JUMP_DURATION := 5.0
 const FLIGHT_DURATION := 10.0
 const FLIGHT_HEIGHT := 2.0
+const TRACK_REACHED := 0.1  # closer than this to the track, the player is no longer changing it
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var is_slamming: bool = false
@@ -22,11 +23,12 @@ var is_levitating: bool = false  # currently hovering; flight.active means the p
 var air_jump_used: bool = false  # reset on landing, so double jump grants one jump per airtime
 var current_track = 1  # Start at the center track (0 = left, 1 = center, 2 = right)
 var is_paused: bool = false
+var _sliding_past: Obstacle  # a strafing obstacle with nowhere to push the player to
 
 @onready var sfx: PlayerSfx = $Sfx
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var mesh: MeshInstance3D = $Mesh
-@onready var slam_raycast: RayCast3D = $SlamRaycast
+@onready var sensor: ObstacleSensor = $ObstacleSensor
 @onready var score: ScoreKeeper = $Score
 @onready var puff: PuffEmitter = $PuffParticles
 @onready var trail: PlayerTrail = $Trail
@@ -80,7 +82,7 @@ func _ready():
 	}
 
 ## The UI owns the start button, but the player owns the decision to start moving.
-func _on_game_started() -> void:
+func _on_game_started(_is_restart: bool) -> void:
 	set_physics_process(true)
 	start_game.emit()
 
@@ -112,7 +114,8 @@ func _physics_process(delta):
 		if is_slamming:
 			_land_slam()
 
-		if Input.is_action_just_pressed("jump"):
+		# Not while bouncing off a slam: a plain jump would replace the higher bounce.
+		if Input.is_action_just_pressed("jump") and velocity.y <= 0.0:
 			animation_player.play("jump")
 			puff.emit_preset(&"jump")
 			sfx.play(&"jump")
@@ -145,27 +148,87 @@ func _physics_process(delta):
 	global_transform.origin.x = _smooth(global_transform.origin.x, TRACK_POSITIONS[current_track], MOVE_SPEED, delta)
 	global_transform.origin.z = _smooth(global_transform.origin.z, 0.0, MOVE_SPEED, delta)
 
+	if not _touch_obstacles():
+		return
 	move_and_slide()
 
 	trail.advance(delta)
 
+## Direction of the track change in progress, or 0 when on a track.
+func _heading() -> int:
+	var left: float = TRACK_POSITIONS[current_track] - global_position.x
+	return 0 if absf(left) < TRACK_REACHED else int(signf(left))
+
+## Smashes, bounces off or crashes into whatever the player touches. False once the run is over.
+func _touch_obstacles() -> bool:
+	var heading := _heading()
+	var blocking: Obstacle = null
+	var fatal: Obstacle = null
+	for obstacle in sensor.nearby():
+		if obstacle == _sliding_past:
+			continue
+		match sensor.contact_with(obstacle, current_color, heading):
+			ObstacleSensor.Contact.TAKE:
+				_take(obstacle)
+			ObstacleSensor.Contact.BLOCK:
+				blocking = obstacle
+			ObstacleSensor.Contact.CRASH:
+				fatal = obstacle
+	if fatal:
+		collision_with_obstacle.emit()
+		lose.emit()
+		set_physics_process(false)
+		return false
+	if blocking:
+		_bounce_off(blocking)
+	return true
+
+func _take(obstacle: Obstacle) -> void:
+	collision_with_obstacle.emit()
+	# Slamming into its side instead of its top still counts as a slam.
+	var slammed := is_slamming
+	if slammed:
+		_end_slam()
+	_destroy_obstacle(obstacle, slammed)
+
+## Sends the player back to the track beside an obstacle of the wrong color. With no track to go to,
+## when a strafing obstacle reaches the edge of the road, it just slides past.
+func _bounce_off(obstacle: Obstacle) -> void:
+	var side := signf(global_position.x - obstacle.bounds().get_center().x)
+	var free_track := -1
+	for track in TRACK_POSITIONS.size():
+		var gap: float = (TRACK_POSITIONS[track] - global_position.x) * side
+		if gap < TRACK_REACHED:
+			continue  # under the obstacle, or behind it
+		if free_track == -1 or gap < (TRACK_POSITIONS[free_track] - global_position.x) * side:
+			free_track = track
+	if free_track == -1:
+		_sliding_past = obstacle
+		add_collision_exception_with(obstacle)
+		obstacle.tree_exiting.connect(remove_collision_exception_with.bind(obstacle))
+		return
+	current_track = free_track
+	collision_with_obstacle.emit()
+	animation_player.play("right" if side > 0.0 else "left", 0.01)
+	puff.emit_preset(&"lane_right" if side > 0.0 else &"lane_left")
+	sfx.play(&"lane_change")
+
 func _land_slam() -> void:
+	_end_slam()
+	var landed_on := sensor.under_feet()
+	var matching := landed_on.filter(func(obstacle: Obstacle) -> bool:
+		return obstacle.color_name == current_color)
+	for obstacle: Obstacle in matching:
+		_destroy_obstacle(obstacle, true)
+	if matching.is_empty() and not landed_on.is_empty():
+		animation_player.play("jump", 0.1)
+
+func _end_slam() -> void:
 	animation_player.play("slam")
 	puff.emit_preset(&"slam_land")
 	sfx.play(&"slam")
 	is_slamming = false
 	slam_ended.emit()
-	# The raycast collides with areas only, so the hit is an obstacle's Hitbox, not its body.
-	var slammed_hitbox = slam_raycast.get_collider()
-	if slammed_hitbox == null:
-		return
-	var slammed_obstacle := slammed_hitbox.get_parent() as Obstacle
-	if slammed_obstacle == null:
-		return
-	if slammed_obstacle.color_name != current_color:
-		animation_player.play("jump", 0.1)
-	else:
-		_destroy_obstacle(slammed_obstacle, true)
 
 ## Frame-rate independent exponential smoothing. Plain lerp(a, b, rate * delta) converges faster
 ## the higher the frame rate, so lane changes felt different at 30fps and 144fps.
@@ -186,23 +249,12 @@ func set_paused(value: bool) -> void:
 		unpause.emit()
 
 func _on_hitbox_area_entered(area):
-	if area.is_in_group("obstacle"):
-		_on_obstacle_hit(area.get_parent() as Obstacle)
-		return
 	for group in _pickup_handlers:
 		if area.is_in_group(group):
 			_collect(area, _pickup_handlers[group])
 			return
 
-func _on_obstacle_hit(obstacle: Obstacle) -> void:
-	collision_with_obstacle.emit()
-	if obstacle.color_name != current_color:
-		lose.emit()
-		set_physics_process(false)
-	else:
-		_destroy_obstacle(obstacle, false)
-
-## Shared by the frontal-collision and the slam-from-above paths.
+## Shared by running into an obstacle and slamming onto it.
 func _destroy_obstacle(obstacle: Obstacle, bounce: bool) -> void:
 	obstacle.start_dissolve(global_position)
 	if bounce:
