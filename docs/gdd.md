@@ -49,9 +49,11 @@ Psychedelic, and almost entirely procedural — there are very few authored text
 
 The background is a dusky dreamscape that stays darker and duller than anything the player has to react to. Saturated blue, green and red are reserved for gameplay.
 
-**Sky.** `assets/resources/world.gdshader` is a `shader_type sky` shader: a fixed vertical gradient (indigo, plum, a dusty-rose horizon, dark teal below) with slow, ink-like bands drifting through it. The bands come from warped 3D noise sampled on `EYEDIR`, and fade out at the horizon so the vanishing point, where obstacles appear, stays clean. Colors, band strength and speed are uniforms.
+**Sky.** `assets/resources/world.gdshader` is a `shader_type sky` shader: a fixed vertical gradient (indigo, plum, a dusty-rose horizon, dark teal below) with slow, ink-like bands drifting through it. The bands come from warped 3D noise sampled on `EYEDIR`, and fade out at the horizon so the vanishing point, where obstacles appear, stays clean. Band strength and speed are uniforms; the colors are set in `environment.tres`.
 
-**Light and haze.** `environment.tres` uses a fixed ambient color rather than light from the sky, so object colors never shift. Depth fog in the horizon color runs from 45 to 130 units; nothing nearer is tinted. Its color matches the sky's `horizon_color`; change both together.
+**Light and haze.** `environment.tres` uses a fixed ambient color rather than light from the sky, so object colors never shift. Depth fog in the horizon color runs from 45 to 130 units; nothing nearer is tinted. Its color follows the sky's `horizon_color`.
+
+**World tint.** `src/controllers/world_tint.gd` fades the sky, haze, track and scenery into the player's false color over 1.2 s whenever it changes. Only the hue moves: each color keeps its own lightness and stays at 60% saturation or less, so the obstacles still stand out. The colors in the material files are the untinted palette. A new color uniform there has to be set in the file and listed in the script to be tinted.
 
 **Ground.** `assets/resources/materials/terrain.tres` uses `shaders/track.gdshader`: dark, matte and unshaded, with lines between the lanes, glowing edges, and cross-stripes that make speed readable. Stripes repeat every 2.5 units from each block's center, so 15 and 20 unit blocks join without a seam.
 
@@ -59,7 +61,7 @@ The background is a dusky dreamscape that stays darker and duller than anything 
 
 **Objects.** Every colored object uses `outline.gdshader`, an inverted-hull outline: `render_mode cull_front`, `VERTEX += NORMAL * outline_thickness` in the vertex stage, flat `outline_color` in the fragment stage. The outline color is black on all materials. The *visible* color comes from `next_pass`, which points at a `toon_cel.gdshader` material in `toon-materials/`: hard light bands, halftone dots at the shadow edge, a stepped highlight and a rim, all driven by one `base_color`. This gives everything a hard black cel outline against the chaos behind it.
 
-**Pickups.** Obstacles are boxy, pickups are round: apart from the Color Change cube, which echoes the player, every pickup is built from spheres, capsules and tori. Power-ups are yellow or white (`materials/pickup-materials/`); blue, green and red appear only on pickups that act on those colors. Each looping animation acts out the pickup's effect.
+**Pickups.** Obstacles are boxy, pickups are round: apart from the Color Change cube, which echoes the player, every pickup is built from spheres, capsules and tori. Power-ups are yellow or white (`materials/pickup-materials/`); blue, green and red appear only on pickups that act on those colors, and in passing on the Color Change cube. Each looping animation acts out the pickup's effect.
 
 **Destruction.** `dissolve.gdshader` cuts a growing sphere out of the mesh. It computes world position via `INV_VIEW_MATRIX`, measures distance to `sphere_position`, perturbs that radius with noise, and `discard`s everything inside. Within `burn_threshold` of the cut edge it runs a three-layer power-ramp stack into `EMISSION`, producing a neon burn rim that reads as bright even in `gl_compatibility`. Back faces get an extra neon pass at 1.5× intensity, so you see the object glowing from the inside as it opens up.
 
@@ -133,7 +135,7 @@ The color is picked at random in `_ready()` and changes only via the Color Chang
 
 ### True and false color
 
-`current_color` is the true color: the one the player can smash, and the one the word names. `src/player/player_skin.gd` picks a false color with every change, never the true one. The cube, the word's own color, the trail, puffs, color burst, Color Match and Color Clear all show the false color, so only reading the word tells the truth.
+`current_color` is the true color: the one the player can smash, and the one the word names. `src/player/player_skin.gd` picks a false color with every change, never the true one. The cube, the word's own color, the trail, puffs, color burst, Color Match, Color Clear and the world around the track all show the false color, so only reading the word tells the truth.
 
 ### Avoiding freezes
 
@@ -206,7 +208,7 @@ How each one looks:
 
 | Pickup | Look | Animation |
 |---|---|---|
-| **Color Change** | Small white rounded cube, since the new color is a surprise, with a white orbiting ring | Cube tumbles, ring wobbles around it |
+| **Color Change** | Small rounded cube running through the rainbow (`color_cycle.gd`), since the new color is a surprise, with a white orbiting ring | Cube changes color all the time and tumbles, ring wobbles around it |
 | **Color Match** | Blue, green and red balls in a triangle | One by one the balls turn into the player's current color |
 | **Color Clear** | Ball in the player's current color inside a white ring | Ball bursts into droplets while the ring expands, then re-forms |
 | **Double Jump** | Two stacked yellow chevrons | They hop one after the other |
