@@ -4,10 +4,24 @@ extends Control
 
 const MODIFIER_STATUS_SCENE := preload("res://src/ui/modifier_status.tscn")
 
+## The screen the interface is designed for. Held upright, its sides swap.
+const DESIGN_SIZE := Vector2(1600, 900)
+## Phones shrink that design until its buttons are too small to tap, so touchscreens enlarge it.
+const TOUCH_UI_SCALE := 1.6
+## Never smaller than this per point of screen, so 16 px text stays readable in a small window and
+## 64 px buttons stay big enough for a finger.
+const MIN_UI_SCALE := 0.7
+## Never so large that less than this fits on the screen; every layout needs that much room.
+const MIN_LAYOUT_SIZE := 440.0
+## Below this much room on the shorter side, margins shrink to leave it to the content.
+const COMPACT_SIZE := 890.0
+
+@onready var margins: MarginContainer = $MarginContainer
 @onready var hud: Hud = $MarginContainer/HUD
 @onready var lose_ui: LoseUI = $MarginContainer/LoseUI
 @onready var start_ui: Control = $MarginContainer/StartUI
 @onready var pause_ui: Control = $MarginContainer/PauseUI
+@onready var touch_controls: TouchControls = $TouchControls
 @onready var player: Player = Game.player
 @onready var terrain_controller: TerrainController = Game.terrain
 
@@ -25,6 +39,38 @@ func _ready():
 	hud.set_points(0.0, 1.0)
 	hud.visible = false
 	start_ui.visible = true
+	touch_controls.exclusion_zones.append(hud.pause_button)
+	get_window().size_changed.connect(_fit_to_screen)
+	_fit_to_screen()
+
+## Sizes the interface for the window, whatever its resolution, shape and pixel density.
+func _fit_to_screen() -> void:
+	var window := get_window()
+	var screen := Vector2(window.size)
+	var design := DESIGN_SIZE if screen.x >= screen.y else Vector2(DESIGN_SIZE.y, DESIGN_SIZE.x)
+	var fit := minf(screen.x / design.x, screen.y / design.y)
+	var ui_scale := _ui_scale(screen, fit)
+	# Setting either one can raise size_changed again, so only write real changes. The engine applies
+	# `fit` by itself, and the factor comes on top.
+	if window.content_scale_size != Vector2i(design):
+		window.content_scale_size = Vector2i(design)
+	if not is_equal_approx(window.content_scale_factor, ui_scale / fit):
+		window.content_scale_factor = ui_scale / fit
+
+	var compact := minf(screen.x, screen.y) / ui_scale < COMPACT_SIZE
+	for side in ["left", "right"]:
+		margins.add_theme_constant_override("margin_" + side, 32 if compact else 60)
+	for side in ["top", "bottom"]:
+		margins.add_theme_constant_override("margin_" + side, 16 if compact else 40)
+	start_ui.set_compact(compact)
+
+## Window pixels per interface pixel.
+func _ui_scale(screen: Vector2, fit: float) -> float:
+	var wanted := fit * (TOUCH_UI_SCALE if DisplayServer.is_touchscreen_available() else 1.0)
+	# A phone packs two or three pixels into each point.
+	var readable := MIN_UI_SCALE * DisplayServer.screen_get_scale(get_window().current_screen)
+	var largest := minf(screen.x, screen.y) / MIN_LAYOUT_SIZE
+	return minf(maxf(wanted, readable), largest)
 
 func _process(_delta):
 	# This node runs with process_mode = ALWAYS so its buttons stay clickable while the tree is
@@ -58,6 +104,9 @@ func _on_start_ui_game_start_requested():
 
 func _on_restart_requested():
 	restart()
+
+func _on_hud_pause_requested():
+	player.set_paused(true)
 
 func _on_pause_ui_resume():
 	player.set_paused(false)

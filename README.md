@@ -123,7 +123,7 @@ Operates on a **3-lane system**:
 - Fixed X positions: `[-2.0, 0.0, 2.0]` (left, center, right)
 - Player lerps smoothly between lanes at `MOVE_SPEED = 7.5`
 - Z position is locked to 0.0
-- Controls: A/D or Arrow Keys for lane switching, Space/W/Up for jump, S/Down for slam
+- Controls: A/D or Arrow Keys for lane switching, Space/W/Up for jump, S/Down for slam. On touchscreens: swipe left/right/up/down, or tap to jump
 
 ### Collectible System
 

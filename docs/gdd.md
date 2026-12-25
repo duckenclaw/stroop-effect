@@ -283,14 +283,20 @@ The camera shakes on a trauma model — `0.45` trauma added on any obstacle coll
 
 ---
 
-| Action | Keys |
-|---|---|
-| Jump / levitate | `Space`, `W`, `↑` |
-| Move left | `A`, `←` |
-| Move right | `D`, `→` |
-| Slam | `S`, `↓` |
-| Pause | `Esc` |
-| Restart (after death) | `R` |
+| Action | Keys | Touch |
+|---|---|---|
+| Jump / levitate | `Space`, `W`, `↑` | Swipe up or tap |
+| Move left | `A`, `←` | Swipe left |
+| Move right | `D`, `→` | Swipe right |
+| Slam | `S`, `↓` | Swipe down |
+| Pause | `Esc` | Pause button (top right, touchscreens only) |
+| Restart (after death) | `R` | Restart button |
+
+**Touch** is handled by `src/ui/touch_controls.gd`, which turns gestures into the same input actions the keys drive. A swipe fires as soon as it covers 6% of the screen's shorter side, and each finger makes one gesture of its own, so quick swipes can overlap. The touch index is only used to tell fingers apart: on the web it is the browser's touch identifier, and iOS Safari does not start it at 0.
+
+In portrait the camera widens so that all three lanes stay visible.
+
+**Interface size** is set in `src/ui/ui.gd` for any resolution, shape and pixel density. The interface is designed for 1600×900 (900×1600 upright) and scales with the window, 1.6 times larger on touchscreens. It never drops below 0.7 of its designed size per point of screen, so text stays readable in a small window, and never grows past what fits on the shorter side. With little room, margins shrink, the power-up chips get smaller, and in portrait the color word moves below the score.
 
 Lane switching is clamped at both ends — there is no wraparound. Jump, slam, and lane switching are all read as `just_pressed`, so holding a key does nothing.
 
@@ -378,4 +384,4 @@ Code that needs the obstacle itself prefers `node is Obstacle` over the group, w
 
 ## Rendering and export
 
-`gl_compatibility` on both desktop and mobile, chosen for web export. Viewport 1600×900. No post-processing of any kind — the environment sets a sky, a fixed ambient color and depth fog. Export presets exist for macOS, Windows, Linux/X11, iOS, and Web; the web build targets `build/web/index.html` with threads disabled.
+`gl_compatibility` on both desktop and mobile, chosen for web export. Viewport 1600×900, scaled to the window (`canvas_items`, `expand`). No post-processing of any kind — the environment sets a sky, a fixed ambient color and depth fog. Export presets exist for macOS, Windows, Linux/X11, iOS, and Web; the web build targets `build/web/index.html` with threads disabled.

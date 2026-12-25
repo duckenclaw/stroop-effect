@@ -6,6 +6,8 @@ signal game_start_requested
 @onready var menu_container: VBoxContainer = $MarginContainer/MenuContainer
 @onready var options_panel: PanelContainer = $MarginContainer/OptionsPanel
 @onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
+@onready var signature_label: Label = $MarginContainer/SignatureLabel
+@onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 
 # Rainbow color palette
 const RAINBOW_COLORS = [
@@ -22,6 +24,9 @@ const TITLE_TEXT = "STROOP EFFECT"
 const TITLE_SHIFT := 0.15  # Seconds per color shift on the title
 const BUTTON_SHIFT := 0.08  # Buttons cycle faster than the title
 
+const TUTORIAL_FONT_MAX := 24
+const TUTORIAL_FONT_MIN := 14
+
 ## Slider node name -> the audio bus it drives. Used to seed the sliders from the current bus
 ## volumes; the value_changed connections in start_ui.tscn carry the same index as a bind.
 const SLIDER_BUSES := {"MasterSlider": 0, "MusicSlider": 1, "SFXSlider": 2}
@@ -36,6 +41,26 @@ func _ready() -> void:
 		var bus: int = SLIDER_BUSES[slider_name]
 		# Convert the bus volume from decibels to the sliders' 0-100 range.
 		sliders.get_node(slider_name).value = db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0
+	tutorial_label.resized.connect(_fit_tutorial_text)
+
+## The normal margins suit a desktop window. On a phone they leave the panels no room for their text.
+func set_compact(compact: bool) -> void:
+	_set_margins($MarginContainer, [12, 8] if compact else [64, 128])
+	_set_margins(tutorial_panel.get_node(^"MarginContainer"), [24, 16] if compact else [50, 50])
+	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 16] if compact else [240, 40])
+
+func _set_margins(container: MarginContainer, amounts: Array) -> void:
+	for side in ["left", "right"]:
+		container.add_theme_constant_override("margin_" + side, amounts[0])
+	for side in ["top", "bottom"]:
+		container.add_theme_constant_override("margin_" + side, amounts[1])
+
+## The largest text that fits its panel without scrolling.
+func _fit_tutorial_text() -> void:
+	for font_size in range(TUTORIAL_FONT_MAX, TUTORIAL_FONT_MIN - 1, -1):
+		tutorial_label.add_theme_font_size_override("normal_font_size", font_size)
+		if tutorial_label.get_content_height() <= tutorial_label.size.y:
+			return
 
 func _process(delta: float) -> void:
 	_elapsed += delta
@@ -72,20 +97,23 @@ func _on_start_button_pressed() -> void:
 	game_start_requested.emit()
 
 func _on_how_to_play_button_pressed() -> void:
-	menu_container.visible = false
-	tutorial_panel.visible = true
+	_show_panel(tutorial_panel)
 
 func _on_close_button_pressed() -> void:
-	tutorial_panel.visible = false
-	menu_container.visible = true
+	_show_panel(null)
 
 func _on_options_button_pressed() -> void:
-	menu_container.visible = false
-	options_panel.visible = true
+	_show_panel(options_panel)
 
 func _on_options_back_pressed() -> void:
-	options_panel.visible = false
-	menu_container.visible = true
+	_show_panel(null)
+
+## Opens one panel over the menu, or goes back to the menu with null.
+func _show_panel(panel: PanelContainer) -> void:
+	tutorial_panel.visible = panel == tutorial_panel
+	options_panel.visible = panel == options_panel
+	for item: Control in [menu_container, title_label, signature_label]:
+		item.visible = panel == null
 
 func _on_volume_changed(value: float, bus: int) -> void:
 	AudioServer.set_bus_volume_db(bus, linear_to_db(value / 100.0))
