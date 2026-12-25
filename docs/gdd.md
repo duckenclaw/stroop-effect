@@ -173,14 +173,14 @@ The multiplier starts at `1.0` and rises by `modifier_multipier` (default `1.0`)
 | `ultrawide_obstacle` | 7 × 0.8 × 1 | Covers all three lanes — must be destroyed or jumped |
 | `hmoving_obstacle` | 1 × 0.8 × 1 | Strafes X from 0 → 4 → 0 on a 5 s loop |
 | `vmoving_obstacle` | 1 × 0.8 × 1 | Rises and falls Y 0.6 → 3.6 → 0.6 on a 3 s loop |
-| `ramp` | *(none)* | Pure geometry |
+| `ramp` | `ramp.gd` | Knows the height of its slope |
 
 Each scripted obstacle carries **two** colliders with different jobs:
 
 - `Collider` — a thin slab on the top face, part of the `StaticBody3D`. This is what the player lands and slams on.
 - `Hitbox/Collider` — a full-body `Area3D` trigger. Together with the height of the top face it forms `bounds()`, which the player's obstacle sensor checks.
 
-**`ramp` is the exception to everything.** It has no script, no `obstacle` group, no hitbox, and uses its own muted `ramp.tres` rather than a color material. It is never recolored and cannot be destroyed. It exists purely to launch the player upward.
+**`ramp` is the exception to everything.** It is no `Obstacle` and has no `obstacle` group, no hitbox, and uses its own muted `ramp.tres` rather than a color material. It is never recolored and cannot be destroyed. It exists purely to bring the player up. `src/player/ramp_rider.gd` lifts the player along the slope at any speed and tilts the cube to match; the collision box stays upright.
 
 Obstacles never choose their own color. Color is pushed in from `TerrainController` at spawn, and can be overwritten later by Color Match.
 

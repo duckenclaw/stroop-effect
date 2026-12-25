@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://src/player/color_burst.tscn" id="14_burst"]
 [ext_resource type="Script" path="res://src/player/obstacle_sensor.gd" id="15_sensor"]
 [ext_resource type="Script" path="res://src/player/player_skin.gd" id="15_skin"]
+[ext_resource type="Script" path="res://src/player/ramp_rider.gd" id="16_rider"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sensor"]
 size = Vector3(2.5, 3, 4)
@@ -233,7 +234,10 @@ _data = {
 [node name="Player" type="CharacterBody3D" unique_id=978713656]
 script = ExtResource("1_kqdvt")
 
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1075244860]
+[node name="Tilt" type="Node3D" parent="."]
+script = ExtResource("16_rider")
+
+[node name="Mesh" type="MeshInstance3D" parent="Tilt" unique_id=1075244860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 material_override = ExtResource("4_244u8")
 mesh = ExtResource("5_5f2sf")
@@ -299,6 +303,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 libraries = {
 &"": SubResource("AnimationLibrary_tuyoq")
 }
+root_node = NodePath("../Tilt")
 autoplay = &"idle"
 
 [node name="ObstacleSensor" type="Area3D" parent="."]
