@@ -1,0 +1,34 @@
+# Obsidian Bases view of docs/gdd/obstacles. Nested frontmatter is read through
+# formulas, so numbers stay in one place.
+filters:
+  and:
+    - file.inFolder("docs/gdd/obstacles")
+    - type == "obstacle"
+formulas:
+  width: note.stats.width
+  length: note.stats.length
+  top: note.stats.top
+  cycle: note.stats.cycle
+properties:
+  formula.width:
+    displayName: Width (m)
+  formula.length:
+    displayName: Length (m)
+  formula.top:
+    displayName: Top (m)
+  formula.cycle:
+    displayName: Cycle (s)
+views:
+  - type: table
+    name: Obstacles
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - category
+      - formula.width
+      - formula.length
+      - formula.top
+      - formula.cycle
+      - status

@@ -1,0 +1,85 @@
+---
+id: architecture
+name: Architecture
+type: tech
+tags: [gdd/tech]
+aliases: [Code structure, Folder layout]
+category: code
+status: prototype
+updated: 2026-12-25
+---
+
+# Architecture
+
+How the design maps onto the Godot project. Read this before adding an obstacle, pickup or stage.
+
+## Design → code map
+
+```mermaid
+flowchart LR
+  UI["UI<br/>ui.gd"] -- game_started --> P["Player<br/>player.gd"]
+  UI -- game_started --> CAM["Camera"]
+  UI -- game_started --> MUS["MusicController"]
+  P -- "start_game · lose · pause" --> T["TerrainController"]
+  P -- "match_color · color_clear" --> T
+  T -- points_awarded --> P
+  T -- stage_changed --> MUS
+  P -- "points · color · tint · effects · lose" --> UI
+  P -- "points_changed" --> T
+  P -- tint_changed --> WT["WorldTint"]
+  P -- "contact · slam_ended" --> CAM
+```
+
+Signals are connected in `src/world.tscn`.
+
+| GDD page | Numbers | Behavior |
+|---|---|---|
+| [Mechanics](../mechanics/README.md) | Constants at the top of each script; stage and speed values on `TerrainController` in `world.tscn` | `src/player/`, `src/controllers/` |
+| [Obstacles](../obstacles/README.md) | Shapes and animations in each scene | `src/terrain/obstacles/obstacle.gd`, `ramp.gd` |
+| [Pickups](../pickups/README.md) | Durations in `player.gd`, ranges on `TerrainController`, chances on each spawner | `src/player/player.gd`, `src/terrain/collectible/` |
+| [Stages](../stages/README.md) | Distances in `world.tscn`, pools in `terrain_controller.tscn` | `src/controllers/terrain_controller.gd` |
+| [Look & feel](../feel/README.md) | Constants, materials, shader uniforms | `src/player/`, `src/ui/`, `assets/resources/` |
+
+**Where a number lives:** every page lists it under `source:`. The game is right, the GDD follows; `tools/gdd_check.gd` compares the two.
+
+**Watch out:** a value set in `world.tscn` wins over the default in the script. The stage distances and the speed increase are set there.
+
+## Folders
+
+| Path | Contents |
+|---|---|
+| `src/world.tscn` | The one main scene |
+| `src/globals/` | `Game` autoload, `ColorUtil` |
+| `src/player/` | Player and its parts: sensor, score, skin, sounds, trail, puffs, burst, ramp rider |
+| `src/controllers/` | Terrain, camera, music, world tint, warm-up |
+| `src/terrain/terrains/` | Blocks by stage, plus `special/` |
+| `src/terrain/obstacles/`, `collectible/`, `scenery/` | What blocks are made of |
+| `src/ui/` | HUD, menus, touch controls |
+| `assets/` | Models, sounds, materials, shaders, font |
+| `docs/`, `tools/` | This GDD and its tools (ignored by Godot) |
+
+## Autoload
+`Game` finds the player, terrain, UI and camera for everyone else. It holds no game state: the score belongs to the player, the stage to the terrain.
+
+## Groups
+`color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.
+
+## Warm-up
+A shader is built the first time it is drawn, which freezes web builds for a moment. `warmup.gd` draws every effect once, too small to see, while the menu loads. **Anything with a new shader or particles that first appears during a run belongs in its `scenes` list in `world.tscn`.**
+
+## Recipes
+**New pickup:** make a scene in `src/terrain/collectible/` with an `Area3D` in a new global group. Add a line to `_pickup_handlers` in `player.gd` and a handler. For a timed one use `TimedEffect.attach()`; the HUD chip comes for free. Put it in spawners and in the warm-up list. Then a page from the pickup template.
+
+**New obstacle:** copy one from `src/terrain/obstacles/`, keep the `Mesh`, `Collider` and `Hitbox/Collider` names, change the sizes. Place it in blocks. Then a page from the obstacle template.
+
+**New color:** add an outline and a toon material with the same file name, add the name and tint to `ColorUtil`, and the material to `obstacle_materials` in `terrain_controller.tscn`.
+
+**New block:** see [Stages](../stages/README.md#add-a-block).
+
+## Commands
+
+```bash
+godot --path .                                                      # play
+godot --headless --path . --script tools/gdd_check.gd               # GDD vs game
+godot --headless --path . --script tools/gdd_check.gd -- --write    # update the GDD's numbers and tables
+```
