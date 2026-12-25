@@ -23,6 +23,13 @@ var base_rotation := Vector3.ZERO
 # straight to the gameplay pose.
 var _is_transitioning := false
 
+## Half the track plus a margin, and the camera's distance to the player along its view direction.
+## On a narrow (portrait) screen the view widens until this much track fits.
+const VISIBLE_HALF_WIDTH := 3.2
+const PLAYER_DEPTH := 5.1
+
+@onready var _default_fov := fov
+
 signal transition_complete
 
 func _ready():
@@ -31,8 +38,16 @@ func _ready():
 	rotation_degrees = MENU_ROTATION
 	base_position = position
 	base_rotation = rotation_degrees
+	get_viewport().size_changed.connect(_fit_track)
+	_fit_track()
 	# Nothing to shake yet; add_trauma() turns processing back on when there is.
 	set_process(false)
+
+## fov is vertical, so a portrait screen would cut off the outer lanes. Landscape is unaffected.
+func _fit_track() -> void:
+	var size := get_viewport().get_visible_rect().size
+	var needed := rad_to_deg(2.0 * atan(VISIBLE_HALF_WIDTH / PLAYER_DEPTH * size.y / size.x))
+	fov = maxf(_default_fov, needed)
 
 func transition_to_gameplay() -> void:
 	_is_transitioning = true

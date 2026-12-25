@@ -36,6 +36,15 @@ func _ready() -> void:
 		var bus: int = SLIDER_BUSES[slider_name]
 		# Convert the bus volume from decibels to the sliders' 0-100 range.
 		sliders.get_node(slider_name).value = db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0
+	if DisplayServer.is_touchscreen_available():
+		_shrink_margins()
+
+## The scene's margins suit a desktop window. On a phone they leave the panels no room for their text.
+func _shrink_margins() -> void:
+	var margins := {$MarginContainer: 12, tutorial_panel.get_node(^"MarginContainer"): 24, options_panel.get_node(^"MarginContainer"): 24}
+	for container: MarginContainer in margins:
+		for side in ["left", "top", "right", "bottom"]:
+			container.add_theme_constant_override("margin_" + side, margins[container])
 
 func _process(delta: float) -> void:
 	_elapsed += delta

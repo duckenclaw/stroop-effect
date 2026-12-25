@@ -3,11 +3,13 @@ extends Control
 ## lose_ui.gd and modifier_status.gd -- so this file routes rather than formats.
 
 const MODIFIER_STATUS_SCENE := preload("res://src/ui/modifier_status.tscn")
+const TOUCH_UI_SCALE := 1.6
 
 @onready var hud: Hud = $MarginContainer/HUD
 @onready var lose_ui: LoseUI = $MarginContainer/LoseUI
 @onready var start_ui: Control = $MarginContainer/StartUI
 @onready var pause_ui: Control = $MarginContainer/PauseUI
+@onready var touch_controls: TouchControls = $TouchControls
 @onready var player: Player = Game.player
 @onready var terrain_controller: TerrainController = Game.terrain
 
@@ -25,6 +27,23 @@ func _ready():
 	hud.set_points(0.0, 1.0)
 	hud.visible = false
 	start_ui.visible = true
+	touch_controls.exclusion_zones.append(hud.pause_button)
+	if DisplayServer.is_touchscreen_available():
+		get_window().size_changed.connect(_fit_to_touchscreen)
+		_fit_to_touchscreen()
+
+## Phones shrink the 1600x900 layout until its buttons are too small to tap. Enlarge the interface,
+## and lay it out upright when the phone is.
+func _fit_to_touchscreen() -> void:
+	var window := get_window()
+	var base := Vector2i(1600, 900)
+	if window.size.y > window.size.x:
+		base = Vector2i(900, 1600)
+	# Setting either one can raise size_changed again, so only write real changes.
+	if window.content_scale_size != base:
+		window.content_scale_size = base
+	if not is_equal_approx(window.content_scale_factor, TOUCH_UI_SCALE):
+		window.content_scale_factor = TOUCH_UI_SCALE
 
 func _process(_delta):
 	# This node runs with process_mode = ALWAYS so its buttons stay clickable while the tree is
@@ -58,6 +77,9 @@ func _on_start_ui_game_start_requested():
 
 func _on_restart_requested():
 	restart()
+
+func _on_hud_pause_requested():
+	player.set_paused(true)
 
 func _on_pause_ui_resume():
 	player.set_paused(false)
