@@ -8,6 +8,8 @@ signal game_start_requested
 @onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
 @onready var signature_label: Label = $MarginContainer/MenuContainer/SignatureLabel
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
+@onready var easier_colors_button: Button = $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow/Button
+@onready var _shared_rules: String = tutorial_label.text
 
 # Rainbow color palette
 const RAINBOW_COLORS = [
@@ -27,6 +29,9 @@ const BUTTON_SHIFT := 0.08  # Buttons cycle faster than the title
 const TUTORIAL_FONT_MAX := 24
 const TUTORIAL_FONT_MIN := 14
 
+## The last rule of How to Play, which easier colors do not have.
+const FALSE_COLOR_RULE := "\n5. Only the word counts! The color of the word and of your cube is there to trick you"
+
 ## Slider node name -> the audio bus it drives. Used to seed the sliders from the current bus
 ## volumes; the value_changed connections in start_ui.tscn carry the same index as a bind.
 const SLIDER_BUSES := {"MasterSlider": 0, "MusicSlider": 1, "SFXSlider": 2}
@@ -42,12 +47,22 @@ func _ready() -> void:
 		# Convert the bus volume from decibels to the sliders' 0-100 range.
 		sliders.get_node(slider_name).value = db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0
 	tutorial_label.resized.connect(_fit_tutorial_text)
+	easier_colors_button.button_pressed = Settings.easier_colors
+	easier_colors_button.toggled.connect(func(on: bool) -> void: Settings.easier_colors = on)
+	Settings.easier_colors_changed.connect(_show_game_mode)
+	_show_game_mode()
+
+func _show_game_mode() -> void:
+	easier_colors_button.text = "On" if Settings.easier_colors else "Off"
+	tutorial_label.text = _shared_rules + ("" if Settings.easier_colors else FALSE_COLOR_RULE)
+	_fit_tutorial_text()
 
 ## The normal margins suit a desktop window. On a phone they leave the panels no room for their text.
 func set_compact(compact: bool) -> void:
 	_set_margins($MarginContainer, [12, 8] if compact else [64, 64])
 	_set_margins(tutorial_panel.get_node(^"MarginContainer"), [24, 16] if compact else [50, 50])
-	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 16] if compact else [240, 40])
+	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 6] if compact else [240, 40])
+	options_panel.get_node(^"MarginContainer/VBoxContainer").add_theme_constant_override("separation", 8 if compact else 20)
 
 func _set_margins(container: MarginContainer, amounts: Array) -> void:
 	for side in ["left", "right"]:

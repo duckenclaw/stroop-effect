@@ -12,6 +12,7 @@ updated: 2026-12-25
 |---|---|---|
 | **True color** | The color the word names; decides what can be smashed. `current_color` in code | [True & false color](mechanics/true-and-false-color.md) |
 | **False color** | The color the cube and the ink of the word show; never the true one. `pseudo_color` in code | [True & false color](mechanics/true-and-false-color.md) |
+| **Easier colors** | The first version of the game: no false color | [True & false color](mechanics/true-and-false-color.md#easier-colors) |
 | **The word** | The color name at the top of the screen | [HUD](feel/hud-and-menus.md) |
 | **Lane** | One of three paths. `track` in code | [Lane movement](mechanics/lane-movement.md) |
 | **Take** | Touching the right color: it is smashed | [Obstacle contact](mechanics/obstacle-contact.md) |

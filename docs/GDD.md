@@ -78,6 +78,8 @@ Details: [Touch controls](gdd/mechanics/touch-controls.md), [Input map](gdd/tech
 | True and false color | The word names the true color; the cube and the word's ink wear a false one | [true-and-false-color.md](gdd/mechanics/true-and-false-color.md) |
 | Contact | Right color: smashed. Wrong color: blocked from the side, deadly head-on | [obstacle-contact.md](gdd/mechanics/obstacle-contact.md) |
 
+**Easier colors**, a switch in Options, is the first version of the game: the cube shows its true color. See [Easier colors](gdd/mechanics/true-and-false-color.md#easier-colors).
+
 Blue, green and red ship today. More, and stranger, "colors" such as iron or cheese are an [idea](tasks/more-textures.md).
 
 ---
@@ -144,7 +146,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 
 **Playable:** everything on this page, from menu to restart, on keyboard and touch.
 
-**Not there yet:** content for stage 4, saving, gamepad, a tutorial for power-ups.
+**Not there yet:** content for stage 4, saving scores, gamepad, a tutorial for power-ups.
 
 **Out of scope:** story, multiplayer.
 

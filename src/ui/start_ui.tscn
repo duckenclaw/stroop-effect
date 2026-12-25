@@ -113,8 +113,7 @@ Instructions:
 1. Survive as long as possible!
 2. Destroy obstacles that have the same color that is written on the top to gain points
 3. Collect rotating Color Change Blocks to gain points and change the destructible color
-4. Slam down on obstacles with your current color to bounce on them
-5. Only the word counts! The color of the word and of your cube is there to trick you"
+4. Slam down on obstacles with your current color to bounce on them"
 
 [node name="CloseButton" type="Button" parent="MarginContainer/TutorialPanel/MarginContainer/VBoxContainer" unique_id=903726079]
 custom_minimum_size = Vector2(164, 64)
@@ -174,6 +173,23 @@ text = "SFX Volume"
 [node name="SFXSlider" type="HSlider" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer" unique_id=678901234]
 layout_mode = 2
 value = 100.0
+
+[node name="EasierColorsRow" type="HBoxContainer" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_lvrv4")
+theme_override_font_sizes/font_size = 20
+text = "Easier Colors"
+
+[node name="Button" type="Button" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow"]
+custom_minimum_size = Vector2(96, 64)
+layout_mode = 2
+tooltip_text = "Your cube shows its true color"
+toggle_mode = true
+text = "Off"
 
 [node name="BackButton" type="Button" parent="MarginContainer/OptionsPanel/MarginContainer" unique_id=789012345]
 custom_minimum_size = Vector2(164, 64)

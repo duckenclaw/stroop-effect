@@ -40,7 +40,7 @@ stateDiagram-v2
 
 ## Rules
 - Restart works with the button, `R`, or `Enter` / `Space`. The button takes keyboard focus after `focus_delay`, so a jump pressed at the moment of a crash doesn't restart by accident.
-- Nothing is saved: no best score, and volume resets on launch ([Q4](../decisions.md)).
+- Only the [easier colors](true-and-false-color.md#easier-colors) switch is saved. There is no best score, and volume resets on launch ([Q4](../decisions.md)).
 
 ## Tuning
 

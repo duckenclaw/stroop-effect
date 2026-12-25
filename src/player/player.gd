@@ -68,6 +68,7 @@ func _ready():
 	skin.material_changed.connect(_on_skin_material_changed)
 	skin.tint_changed.connect(_on_skin_tint_changed)
 	change_color(ColorUtil.random_name())
+	Settings.easier_colors_changed.connect(func() -> void: change_color(current_color))
 	set_physics_process(false)  # Disable player processing until game starts
 
 	score.changed.connect(points_changed.emit)
@@ -290,9 +291,12 @@ func _collect(area: Area3D, effect: Callable) -> void:
 func _streak_step() -> int:
 	return score.streak if score.modifier > 1.0 else 0
 
-func _pickup_color_change(_area: Area3D) -> void:
-	# Always a new color, or collecting one could change nothing.
-	change_color(ColorUtil.random_name_except(current_color))
+func _pickup_color_change(area: Area3D) -> void:
+	if Settings.easier_colors:
+		change_color((area as ColorChange).color_name)
+	else:
+		# Always a new color, or collecting one could change nothing.
+		change_color(ColorUtil.random_name_except(current_color))
 	burst.play(skin.tint, mesh)
 	score.boost()
 

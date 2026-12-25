@@ -49,7 +49,7 @@ Signals are connected in `src/world.tscn`.
 | Path | Contents |
 |---|---|
 | `src/world.tscn` | The one main scene |
-| `src/globals/` | `Game` autoload, `ColorUtil` |
+| `src/globals/` | `Game` and `Settings` autoloads, `ColorUtil` |
 | `src/player/` | Player and its parts: sensor, score, skin, sounds, trail, puffs, burst, ramp rider |
 | `src/controllers/` | Terrain, camera, music, world tint, warm-up |
 | `src/terrain/terrains/` | Blocks by stage, plus `special/` |
@@ -58,8 +58,10 @@ Signals are connected in `src/world.tscn`.
 | `assets/` | Models, sounds, materials, shaders, font |
 | `docs/`, `tools/` | This GDD and its tools (ignored by Godot) |
 
-## Autoload
+## Autoloads
 `Game` finds the player, terrain, UI and camera for everyone else. It holds no game state: the score belongs to the player, the stage to the terrain.
+
+`Settings` holds the player's choices and saves them to `user://settings.cfg`.
 
 ## Groups
 `color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.

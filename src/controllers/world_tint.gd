@@ -4,6 +4,7 @@ extends Node
 ##
 ## Only the hue changes: every color keeps its own lightness, so the world stays dark and dull behind
 ## the obstacles. A little of the dusk palette stays too, or everything would be a single color.
+## Easier colors keep the plain dusk palette.
 
 const FADE_TIME := 1.2
 const STRENGTH := 0.85
@@ -28,6 +29,7 @@ const HAZE_COLOR := &"horizon_color"
 static var _palette: Dictionary = {}
 
 var _tint := Color.TRANSPARENT
+var _strength := 0.0
 var _fade: Tween
 
 func _ready() -> void:
@@ -48,22 +50,27 @@ func _remember(material: ShaderMaterial, names: Array[StringName]) -> void:
 func _on_player_tint_changed(tint: Color) -> void:
 	if _fade:
 		_fade.kill()
+	var strength := 0.0 if Settings.easier_colors else STRENGTH
 	if _tint == Color.TRANSPARENT:
-		_apply(tint)  # a run starts in its color
+		_apply(tint, strength)  # a run starts in its color
 		return
 	_fade = create_tween()
-	_fade.tween_method(_apply, _tint, tint, FADE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_fade.tween_method(_blend.bind(_tint, tint, _strength, strength), 0.0, 1.0, FADE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-func _apply(tint: Color) -> void:
+func _blend(weight: float, from: Color, to: Color, from_strength: float, to_strength: float) -> void:
+	_apply(from.lerp(to, weight), lerpf(from_strength, to_strength, weight))
+
+func _apply(tint: Color, strength: float) -> void:
 	_tint = tint
+	_strength = strength
 	for material: ShaderMaterial in _palette:
 		var colors: Dictionary = _palette[material]
 		for color_name: StringName in colors:
-			var color := _tinted(colors[color_name], tint)
+			var color := _tinted(colors[color_name], tint, strength)
 			material.set_shader_parameter(color_name, color)
 			if color_name == HAZE_COLOR:
 				environment.fog_light_color = color
 
-func _tinted(color: Color, tint: Color) -> Color:
+func _tinted(color: Color, tint: Color, strength: float) -> Color:
 	var saturation := clampf(color.ok_hsl_s, MIN_SATURATION, MAX_SATURATION)
-	return color.lerp(Color.from_ok_hsl(tint.ok_hsl_h, saturation, color.ok_hsl_l), STRENGTH)
+	return color.lerp(Color.from_ok_hsl(tint.ok_hsl_h, saturation, color.ok_hsl_l), strength)
