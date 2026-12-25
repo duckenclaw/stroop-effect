@@ -5,3 +5,8 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_track")
+shader_parameter/base_color = Color(0.13, 0.12, 0.22, 1)
+shader_parameter/stripe_color = Color(0.19, 0.17, 0.3, 1)
+shader_parameter/lane_color = Color(0.42, 0.37, 0.56, 1)
+shader_parameter/edge_color = Color(0.86, 0.68, 0.74, 1)
+shader_parameter/sheen_color = Color(0.62, 0.41, 0.49, 1)
