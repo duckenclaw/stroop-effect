@@ -1,0 +1,16 @@
+{
+  "types": {
+    "aliases": "aliases",
+    "tags": "tags",
+    "updated": "date",
+    "status": "text",
+    "type": "text",
+    "id": "text",
+    "name": "text",
+    "code": "multitext",
+    "scene": "text",
+    "group": "text",
+    "category": "text",
+    "stage": "number"
+  }
+}

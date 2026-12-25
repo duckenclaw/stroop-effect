@@ -1,0 +1,153 @@
+{
+  "nodes": [
+    {
+      "id": "color",
+      "type": "file",
+      "file": "docs/gdd/mechanics/true-and-false-color.md",
+      "x": -160,
+      "y": -90,
+      "width": 320,
+      "height": 180,
+      "color": "6"
+    },
+    {
+      "id": "contact",
+      "type": "file",
+      "file": "docs/gdd/mechanics/obstacle-contact.md",
+      "x": 340,
+      "y": -90,
+      "width": 320,
+      "height": 180,
+      "color": "1"
+    },
+    {
+      "id": "score",
+      "type": "file",
+      "file": "docs/gdd/mechanics/scoring-and-streak.md",
+      "x": 840,
+      "y": -90,
+      "width": 320,
+      "height": 180,
+      "color": "4"
+    },
+    {
+      "id": "speed",
+      "type": "file",
+      "file": "docs/gdd/mechanics/speed-ramp.md",
+      "x": 840,
+      "y": 230,
+      "width": 320,
+      "height": 180,
+      "color": "2"
+    },
+    {
+      "id": "belt",
+      "type": "file",
+      "file": "docs/gdd/mechanics/terrain-belt.md",
+      "x": 340,
+      "y": 230,
+      "width": 320,
+      "height": 180,
+      "color": "5"
+    },
+    {
+      "id": "change",
+      "type": "file",
+      "file": "docs/gdd/pickups/color-change.md",
+      "x": 340,
+      "y": -410,
+      "width": 320,
+      "height": 180,
+      "color": "3"
+    },
+    {
+      "id": "stages",
+      "type": "file",
+      "file": "docs/gdd/stages/README.md",
+      "x": -160,
+      "y": 230,
+      "width": 320,
+      "height": 180
+    },
+    {
+      "id": "run",
+      "type": "file",
+      "file": "docs/gdd/mechanics/run-flow.md",
+      "x": 840,
+      "y": -410,
+      "width": 320,
+      "height": 180
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "text": "## Run map\nHow the systems feed each other during a run. Playing well raises the score, and the score raises the speed.\n\nSketch new ideas here as text cards.",
+      "x": -660,
+      "y": -90,
+      "width": 360,
+      "height": 220
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "fromNode": "color",
+      "toNode": "contact",
+      "label": "decides"
+    },
+    {
+      "id": "e1",
+      "fromNode": "contact",
+      "toNode": "score",
+      "label": "smash: points"
+    },
+    {
+      "id": "e2",
+      "fromNode": "contact",
+      "toNode": "run",
+      "label": "crash: run ends"
+    },
+    {
+      "id": "e3",
+      "fromNode": "score",
+      "toNode": "speed",
+      "label": "makes faster"
+    },
+    {
+      "id": "e4",
+      "fromNode": "speed",
+      "toNode": "belt",
+      "label": "scrolls"
+    },
+    {
+      "id": "e5",
+      "fromNode": "stages",
+      "toNode": "belt",
+      "label": "block pool"
+    },
+    {
+      "id": "e6",
+      "fromNode": "belt",
+      "toNode": "contact",
+      "label": "obstacles"
+    },
+    {
+      "id": "e7",
+      "fromNode": "belt",
+      "toNode": "change",
+      "label": "spawns"
+    },
+    {
+      "id": "e8",
+      "fromNode": "change",
+      "toNode": "color",
+      "label": "new colors"
+    },
+    {
+      "id": "e9",
+      "fromNode": "change",
+      "toNode": "score",
+      "label": "multiplier up"
+    }
+  ]
+}
