@@ -15,6 +15,10 @@ const BORDER_RADIUS := 10.0
 ## the name from the material's resource path on every collision.
 var color_name := ""
 
+## Set once it starts dissolving; from then on nothing can touch it.
+var is_destroyed: bool:
+	get: return _dissolve_material != null
+
 # Own copy of the dissolve material, created on demand. The preloaded resource is shared by every
 # obstacle, so writing sphere_radius/sphere_position straight to it would make simultaneous
 # dissolves (which color-clear triggers by design) fight over one set of parameters.
@@ -29,6 +33,18 @@ func _ready() -> void:
 func set_color(new_color: String) -> void:
 	color_name = new_color
 	mesh.material_override = ColorUtil.material_for(new_color)
+
+## The box the player can touch: the hitbox, plus the solid top the player stands on. Only the top's
+## height counts, because it also sticks out a little in front and behind.
+func bounds() -> AABB:
+	var box := _box(hitbox_collider)
+	var top := _box(top_collider)
+	var center := box.get_center()
+	return box.expand(Vector3(center.x, top.end.y, center.z)).expand(Vector3(center.x, top.position.y, center.z))
+
+func _box(collider: CollisionShape3D) -> AABB:
+	var size: Vector3 = collider.shape.size
+	return collider.global_transform * AABB(-size / 2.0, size)
 
 func start_dissolve(collision_point: Vector3) -> void:
 	if _dissolve_material:

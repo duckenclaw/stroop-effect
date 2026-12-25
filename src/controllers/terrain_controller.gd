@@ -20,6 +20,8 @@ var terrains_count: int = 0
 ## Metres of terrain that have scrolled past the player since the run started.
 var distance: float = 0.0
 var current_stage: int = 1
+## The stage of the last gate the player went through. current_stage runs ahead of this.
+var player_stage: int = 1
 var is_progressing: bool = false
 ## Mirrored from the player's points_changed signal; only used to ramp difficulty.
 var score: float = 0.0
@@ -118,6 +120,7 @@ func _announce_passed_gates() -> void:
 		if is_instance_valid(gate) and gate.position.z + gate.mesh.size.y/2 < 0.0:
 			return  # still ahead; later gates are further ahead still
 		var stage: int = _stage_gates.pop_front()[1]
+		player_stage = stage
 		stage_changed.emit(stage)
 
 ## z of the block's edge furthest from the player.
@@ -193,6 +196,13 @@ func _calculate_stage_from_distance(dist: float) -> int:
 		return 2
 	else:
 		return 1
+
+## How far through its stage the player is, from 0 to 1. The last stage has no end, so it stays at 1.
+func stage_progress() -> float:
+	var bounds := [0.0, stage_2_distance, stage_3_distance, stage_4_distance]
+	if player_stage >= bounds.size():
+		return 1.0
+	return clampf(inverse_lerp(bounds[player_stage - 1], bounds[player_stage], distance), 0.0, 1.0)
 
 # Change obstacles in 5 terrains to match the player's color
 func _on_match_color(color_name: String):

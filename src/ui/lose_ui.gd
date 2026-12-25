@@ -3,7 +3,10 @@ extends Control
 
 signal restart()
 
+const FOCUS_DELAY := 0.4
+
 @onready var _points_label: Label = $ResultsContainer/ScoreContainer/Number
+@onready var _restart_button: Button = $Buttons/RestartButton
 @onready var _distance_label: Label = $ResultsContainer/DistanceContainer/Number
 
 ## Fills in the results and reveals the panel. Called once when the run stops, rather than writing
@@ -12,6 +15,9 @@ func show_results(points: String, distance: String) -> void:
 	_points_label.text = points
 	_distance_label.text = distance
 	visible = true
+	# Enter or Space restarts too, but not a jump pressed just as the run ended.
+	await get_tree().create_timer(FOCUS_DELAY).timeout
+	_restart_button.grab_focus()
 
 func _on_restart_button_pressed():
 	restart.emit()

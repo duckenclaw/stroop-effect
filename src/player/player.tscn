@@ -14,6 +14,10 @@
 [ext_resource type="AudioStream" uid="uid://dt1kyc10njxne" path="res://assets/sound/slam_jump.wav" id="12_sjump"]
 [ext_resource type="AudioStream" uid="uid://cawrscq5qw756" path="res://assets/sound/change_lane.wav" id="13_lane"]
 [ext_resource type="PackedScene" path="res://src/player/color_burst.tscn" id="14_burst"]
+[ext_resource type="Script" path="res://src/player/obstacle_sensor.gd" id="15_sensor"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sensor"]
+size = Vector3(2.5, 3, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qlg0r"]
 
@@ -293,9 +297,13 @@ libraries = {
 }
 autoplay = &"idle"
 
-[node name="SlamRaycast" type="RayCast3D" parent="." unique_id=912113010]
-collide_with_areas = true
-collide_with_bodies = false
+[node name="ObstacleSensor" type="Area3D" parent="."]
+monitorable = false
+script = ExtResource("15_sensor")
+
+[node name="Collider" type="CollisionShape3D" parent="ObstacleSensor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_sensor")
 
 [node name="Score" type="Timer" parent="." unique_id=730767639]
 script = ExtResource("8_score")

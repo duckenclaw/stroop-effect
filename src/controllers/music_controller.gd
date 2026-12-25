@@ -5,7 +5,7 @@ extends Node
 ##
 ## Two decks, A and B, take turns: the incoming track starts silent on the idle deck and fades up
 ## while the outgoing one fades down. Lives in world.tscn rather than an autoload, so restarting
-## (a scene reload back to the menu) brings the intro back without any extra code.
+## (a scene reload) brings the first stage's track back without any extra code.
 
 const SILENT_DB := -60.0  # effectively inaudible; tweening to -inf dB would jump rather than fade
 const LOSE_FADE := 0.3
@@ -73,8 +73,8 @@ func _track_for_stage(stage: int) -> AudioStream:
 		return null
 	return stage_tracks[clampi(stage - 1, 0, stage_tracks.size() - 1)]
 
-func _on_game_started() -> void:
-	play_track(_track_for_stage(1))
+func _on_game_started(is_restart: bool) -> void:
+	play_track(_track_for_stage(1), 0.0 if is_restart else crossfade_time)
 
 func _on_stage_changed(stage: int) -> void:
 	play_track(_track_for_stage(stage))

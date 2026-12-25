@@ -240,4 +240,4 @@ Custom gravity: `12.0` (higher than Godot's default 9.8 for faster gameplay)
 - Player physics is disabled until game start (`set_physics_process(false)` in `_ready()`)
 - TerrainController progression starts only after `player.start_game` signal
 - Use `push_warning()` for non-critical issues (see material loading in TerrainController)
-- Slam detection uses a RayCast3D node on the player
+- Obstacle contact and slam detection live in `src/player/obstacle_sensor.gd`
