@@ -19,7 +19,7 @@ player-perspective: 3rd person
 
 **Stroop Effect** is a 3D endless runner built in Godot 4.6 for the web. The player is a cube that runs forward down a three-lane track while the world scrolls past it. The player always *has* a color; so does every obstacle. Matching colors destroy each other. Mismatched colors kill.
 
-The twist the game is named for lives in the HUD: the player's current color is shown as a **word** at the top of the screen, rendered in a font color that cycles continuously through a rainbow and is almost never the color the word names. Reading "RED" printed in flashing cyan while a green wall closes in is the cognitive load the whole design is built around.
+The twist the game is named for lives in the HUD: the player's current color is shown as a **word** at the top of the screen, rendered in a false color that the player's cube wears too, and that is never the color the word names. Reading "RED" printed in blue above a blue cube while a green wall closes in is the cognitive load the whole design is built around.
 
 > This document describes the game **as it is currently built**. Values are taken from the source, not from intent.
 
@@ -65,7 +65,7 @@ The background is a dusky dreamscape that stays darker and duller than anything 
 
 **Stage gates.** `shaders/electric_field.gdshader` — additive, unshaded, four-octave fractal noise. One noise layer is a general shimmer; a second is stretched vertically and scrolled to read as lightning bolts. A fresnel term brightens the edges and a `sin(TIME * flicker_speed)` term makes it flicker. Applied to a 7×7 quad inside the gate arch that marks each stage transition.
 
-**UI.** Deliberately opposed to all of the above: stark 1-bit chrome. `PixeloidMono.ttf` throughout, pure black panels with 4px pure white borders and hard drop shadows (`main-theme.tres`). The only color in the UI is the rainbow cycling on the Stroop word, and the multiplier badge with its bar, which avoid the obstacle colors. Bars are drawn as square blocks (`pixel_bar.gd`) and icons are characters of the font: `?` for How to Play, `¤` for Options.
+**UI.** Deliberately opposed to all of the above: stark 1-bit chrome. `PixeloidMono.ttf` throughout, pure black panels with 4px pure white borders and hard drop shadows (`main-theme.tres`). The only color in the UI is the false color of the Stroop word, and the multiplier badge with its bar, which avoid the obstacle colors. Bars are drawn as square blocks (`pixel_bar.gd`) and icons are characters of the font: `?` for How to Play, `¤` for Options.
 
 ## Sound design
 
@@ -131,6 +131,10 @@ The color is picked at random in `_ready()` and changes only via the Color Chang
 3. Pushes the new color name to the HUD.
 4. When it comes from a pickup, sets off the color burst (`src/player/color_burst.tscn`): a glow flash with rays, a ghost of the cube blowing outwards, sparks, a wave of the new color down the track and a glow at the screen edges. It is over in 0.8 s and leaves the obstacles ahead visible.
 
+### True and false color
+
+`current_color` is the true color: the one the player can smash, and the one the word names. `src/player/player_skin.gd` picks a false color with every change, never the true one. The cube, the word's own color, the trail, puffs, color burst, Color Match and Color Clear all show the false color, so only reading the word tells the truth.
+
 ### Avoiding freezes
 
 A shader is built the first time something uses it, which stalls web builds. `src/controllers/warmup.gd`, under the camera in `world.tscn`, draws every effect once, far below pixel size, while the menu loads. **A new shader, particle effect or pickup that first appears mid-run belongs in its `scenes` list.** Music streams instead of being decoded whole, and the player's sounds are prepared at load.
@@ -190,7 +194,7 @@ Detection is by global group on an `Area3D`. All five award 1 point and play the
 
 | Pickup | Group | Effect |
 |---|---|---|
-| **Color Change** | `color-change` | Sets the player's color to the pickup's own color, and raises the score multiplier one step toward 5.0. This is the only way to change color. |
+| **Color Change** | `color-change` | Gives the player a random new color, true and false, and raises the score multiplier one step toward 5.0. This is the only way to change color. |
 | **Color Match** | `color-match` | Recolors every obstacle across the next 5 terrain blocks ahead to the player's current color, making them all destructible. |
 | **Color Clear** | `color-clear` | Immediately dissolves every obstacle matching the player's color across the next 3 terrain blocks ahead, scoring a point for each. |
 | **Double Jump** | `double-jump` | For **5.0 seconds**, grants one extra mid-air jump per airborne stretch, refreshed each time the player lands. |
@@ -202,13 +206,13 @@ How each one looks:
 
 | Pickup | Look | Animation |
 |---|---|---|
-| **Color Change** | Small rounded cube in the target color, with a white orbiting ring | Cube tumbles, ring wobbles around it |
+| **Color Change** | Small white rounded cube, since the new color is a surprise, with a white orbiting ring | Cube tumbles, ring wobbles around it |
 | **Color Match** | Blue, green and red balls in a triangle | One by one the balls turn into the player's current color |
 | **Color Clear** | Ball in the player's current color inside a white ring | Ball bursts into droplets while the ring expands, then re-forms |
 | **Double Jump** | Two stacked yellow chevrons | They hop one after the other |
 | **Flight** | White orb with feathered wings | Flaps and hovers |
 
-Color Match and Color Clear follow the player's color live through a `PlayerTint` node (`player_tint.gd`), which listens to `color_changed`.
+Color Match and Color Clear follow the player's apparent color live through a `PlayerTint` node (`player_tint.gd`), which listens to the `PlayerSkin`.
 
 Color Change is the pickup the run revolves around: it is the only source of multiplier growth and the only way to make a differently-colored wall survivable. Color Clear is placed in exactly one terrain scene, so it is effectively unshipped content.
 
@@ -385,7 +389,7 @@ Color identity is a **string equal to the material's filename**. `blue.tres` is 
 | `ColorUtil.random_name()` | |
 | `ColorUtil.vivid(name)` | the hue at full brightness, for VFX tinting |
 
-`TerrainController` colors an obstacle through `Obstacle.set_color()`, which stores the name in `color_name` and applies the material. Everything downstream — the player's collision and slam checks, Color Clear's matching — compares that string. Collectibles are scriptless `Area3D`s, so the Color Change pickup is the one place that still reads its color back off the material via `ColorUtil.name_of()`.
+`TerrainController` colors an obstacle through `Obstacle.set_color()`, which stores the name in `color_name` and applies the material. Everything downstream — the player's collision and slam checks, Color Clear's matching — compares that string. Color Change pickups carry no color of their own.
 
 The outline materials themselves carry a black `outline_color`; the visible color comes from `next_pass` → `toon-materials/<color>.tres`, in its `base_color`. `ColorUtil` keeps a copy of those values in its `TINTS` table for the puffs and trail; change both together.
 

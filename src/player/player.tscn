@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://dguvbimxk8r80"]
+[gd_scene load_steps=30 format=3 uid="uid://dguvbimxk8r80"]
 
 [ext_resource type="Script" uid="uid://dm18ngbeufinn" path="res://src/player/player.gd" id="1_kqdvt"]
 [ext_resource type="AudioStream" uid="uid://dvsiu4o2d7lh6" path="res://assets/sound/score.wav" id="2_x42xx"]
@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://cawrscq5qw756" path="res://assets/sound/change_lane.wav" id="13_lane"]
 [ext_resource type="PackedScene" path="res://src/player/color_burst.tscn" id="14_burst"]
 [ext_resource type="Script" path="res://src/player/obstacle_sensor.gd" id="15_sensor"]
+[ext_resource type="Script" path="res://src/player/player_skin.gd" id="15_skin"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sensor"]
 size = Vector3(2.5, 3, 4)
@@ -287,6 +288,9 @@ top_level = true
 material_override = SubResource("StandardMaterial3D_trail")
 cast_shadow = 0
 script = ExtResource("7_trail")
+
+[node name="Skin" type="Node" parent="."]
+script = ExtResource("15_skin")
 
 [node name="ColorBurst" parent="." instance=ExtResource("14_burst")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

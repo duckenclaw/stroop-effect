@@ -130,6 +130,9 @@ func _on_player_points_changed(total: float, modifier: float):
 func _on_player_color_changed(color_name: String):
 	hud.set_color_word(color_name)
 
+func _on_player_tint_changed(tint: Color):
+	hud.set_color_tint(tint)
+
 func _on_player_lose():
 	is_lost = true
 	hud.visible = false

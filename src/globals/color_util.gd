@@ -42,6 +42,9 @@ static func name_of(material: Material) -> String:
 static func random_name() -> String:
 	return NAMES.pick_random()
 
+static func random_name_except(excluded: String) -> String:
+	return NAMES.filter(func(color_name: String) -> bool: return color_name != excluded).pick_random()
+
 ## The color's hue at full brightness. The toon base colors are below full brightness;
 ## normalising by the peak channel keeps the hue but gives the VFX their punch.
 static func vivid(color_name: String) -> Color:

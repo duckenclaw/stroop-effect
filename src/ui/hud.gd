@@ -115,6 +115,10 @@ func set_distance(metres: float) -> void:
 func set_color_word(color_name: String) -> void:
 	_color_label.text = color_name
 
+## The word shows the player's false color, so what it says and how it looks always disagree.
+func set_color_tint(tint: Color) -> void:
+	_color_label.add_theme_color_override("font_color", tint)
+
 func add_modifier_chip(chip: Control) -> void:
 	_modifiers_container.add_child(chip)
 
