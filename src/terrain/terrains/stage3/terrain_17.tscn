@@ -37,5 +37,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 
 [node name="Collectible" parent="." unique_id=450236818 instance=ExtResource("4_s6d3i")]
 collectible_scenes = Array[PackedScene]([ExtResource("5_yhjtm"), ExtResource("6_cifsk")])
-spawn_weights = Array[float]([3.0, 1.0])
-nothing_weight = 1.0
+spawn_weights = Array[float]([3.0, 0.3])
+nothing_weight = 1.7

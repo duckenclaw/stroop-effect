@@ -33,17 +33,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, -1)
 [node name="Collectible" parent="." unique_id=450236818 instance=ExtResource("6_yr60v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 3)
 collectible_scenes = Array[PackedScene]([ExtResource("3_u7bk6"), ExtResource("7_4vwhp")])
-spawn_weights = Array[float]([1.0, 1.0])
-nothing_weight = 2.0
+spawn_weights = Array[float]([1.0, 0.3])
+nothing_weight = 2.7
 
 [node name="Collectible2" parent="." unique_id=1887187400 instance=ExtResource("6_yr60v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, -3)
 collectible_scenes = Array[PackedScene]([ExtResource("3_u7bk6"), ExtResource("7_4vwhp")])
-spawn_weights = Array[float]([1.0, 1.0])
-nothing_weight = 2.0
+spawn_weights = Array[float]([1.0, 0.3])
+nothing_weight = 2.7
 
 [node name="Collectible3" parent="." unique_id=37368994 instance=ExtResource("6_yr60v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2, -1)
 collectible_scenes = Array[PackedScene]([ExtResource("3_u7bk6"), ExtResource("7_4vwhp")])
-spawn_weights = Array[float]([1.0, 1.0])
-nothing_weight = 2.0
+spawn_weights = Array[float]([1.0, 0.3])
+nothing_weight = 2.7
