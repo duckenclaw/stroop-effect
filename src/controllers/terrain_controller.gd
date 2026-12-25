@@ -135,24 +135,14 @@ func _assign_random_materials(block: Node) -> void:
 	if obstacle_materials.is_empty():
 		return
 	for child in block.get_children():
-		if child.is_in_group("obstacle") or child.is_in_group("color-change"):
-			apply_color(child, random_color_name())
+		if child is Obstacle:
+			child.set_color(random_color_name())
 
 ## Picks from the editor-configured material list so the palette stays controllable per project.
 func random_color_name() -> String:
 	if obstacle_materials.is_empty():
 		return ColorUtil.random_name()
 	return ColorUtil.name_of(obstacle_materials.pick_random())
-
-## Recolors an obstacle or a color-change collectible. Obstacles remember their color name;
-## collectibles are scriptless, so they only get the material.
-func apply_color(node: Node, color_name: String) -> void:
-	if node is Obstacle:
-		node.set_color(color_name)
-		return
-	var mesh_instance := node.get_node_or_null(^"Mesh") as MeshInstance3D
-	if mesh_instance:
-		mesh_instance.material_override = ColorUtil.material_for(color_name)
 
 func _on_player_lose():
 	# Zeroing terrain_velocity alone left get_scroll_speed() returning terrains_count/100, so the

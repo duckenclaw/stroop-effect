@@ -33,6 +33,7 @@ var _sliding_past: Obstacle  # a strafing obstacle with nowhere to push the play
 @onready var puff: PuffEmitter = $PuffParticles
 @onready var trail: PlayerTrail = $Trail
 @onready var burst: ColorBurst = $ColorBurst
+@onready var skin: PlayerSkin = $Skin
 
 var double_jump: TimedEffect
 var flight: TimedEffect
@@ -41,6 +42,7 @@ var flight: TimedEffect
 # an entry and a one-line handler rather than another branch in an if/elif chain.
 var _pickup_handlers: Dictionary = {}
 
+## The color of obstacles the player can smash. What the player looks like is up to its skin.
 var current_color = ""
 
 ## The run's score. Owned by the ScoreKeeper; forwarded because other systems ask the player.
@@ -59,8 +61,11 @@ signal collision_with_obstacle()
 signal slam_ended()
 signal points_changed(total: float, modifier: float)
 signal color_changed(color_name: String)
+signal tint_changed(tint: Color)
 
 func _ready():
+	skin.material_changed.connect(_on_skin_material_changed)
+	skin.tint_changed.connect(_on_skin_tint_changed)
 	change_color(ColorUtil.random_name())
 	set_physics_process(false)  # Disable player processing until game starts
 
@@ -88,13 +93,16 @@ func _on_game_started(_is_restart: bool) -> void:
 
 func change_color(target_color: String):
 	current_color = target_color
-
-	var vivid := ColorUtil.vivid(current_color)
-	puff.set_tint(vivid)
-	trail.set_tint(vivid)
-	mesh.material_override = ColorUtil.material_for(current_color)
-
+	skin.show_for(current_color)
 	color_changed.emit(current_color)
+
+func _on_skin_material_changed(material: ShaderMaterial) -> void:
+	mesh.material_override = material
+
+func _on_skin_tint_changed(tint: Color) -> void:
+	puff.set_tint(tint)
+	trail.set_tint(tint)
+	tint_changed.emit(tint)
 
 func _physics_process(delta):
 	if is_levitating:
@@ -276,10 +284,10 @@ func _collect(area: Area3D, effect: Callable) -> void:
 func _streak_step() -> int:
 	return score.streak if score.modifier > 1.0 else 0
 
-func _pickup_color_change(area: Area3D) -> void:
-	# Collectibles are scriptless Area3Ds, so the name still comes off the material here.
-	change_color(ColorUtil.name_of(area.get_node("Mesh").get_active_material(0)))
-	burst.play(ColorUtil.vivid(current_color), mesh)
+func _pickup_color_change(_area: Area3D) -> void:
+	# Always a new color, or collecting one could change nothing.
+	change_color(ColorUtil.random_name_except(current_color))
+	burst.play(skin.tint, mesh)
 	score.boost()
 
 func _pickup_color_match(_area: Area3D) -> void:

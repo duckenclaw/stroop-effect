@@ -113,7 +113,8 @@ Instructions:
 1. Survive as long as possible!
 2. Destroy obstacles that have the same color that is written on the top to gain points
 3. Collect rotating Color Change Blocks to gain points and change the destructible color
-4. Slam down on obstacles with your current color to bounce on them"
+4. Slam down on obstacles with your current color to bounce on them
+5. Only the word counts! The color of the word and of your cube is there to trick you"
 
 [node name="CloseButton" type="Button" parent="MarginContainer/TutorialPanel/MarginContainer/VBoxContainer" unique_id=903726079]
 custom_minimum_size = Vector2(164, 64)

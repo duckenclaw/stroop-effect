@@ -38,20 +38,6 @@ func _spawn_collectible() -> void:
 		# Add as child of this spawner node
 		add_child(collectible_instance)
 
-		# Assign random material if applicable (color-change collectibles)
-		_assign_material_to_spawned_collectible(collectible_instance)
-
-
-func _assign_material_to_spawned_collectible(collectible_instance: Node) -> void:
-	# Only color-change collectibles display a color.
-	if not collectible_instance.is_in_group("color-change"):
-		return
-	var terrain_controller := Game.terrain
-	if terrain_controller == null:
-		push_warning("TerrainController not found - cannot assign material to color-change collectible")
-		return
-	terrain_controller.apply_color(collectible_instance, terrain_controller.random_color_name())
-
 
 func _weighted_random_selection() -> PackedScene:
 	# Calculate total weight
