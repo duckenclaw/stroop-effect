@@ -16,6 +16,7 @@ params:
   min_layout: 440
   compact_size: 890
   narrow_width: 800
+  word_cycle: 3
 source:
   badge_1: src/ui/hud.gd#MODIFIER_COLORS.0
   badge_2: src/ui/hud.gd#MODIFIER_COLORS.1
@@ -27,6 +28,7 @@ source:
   min_layout: src/ui/ui.gd#MIN_LAYOUT_SIZE
   compact_size: src/ui/ui.gd#COMPACT_SIZE
   narrow_width: src/ui/hud.gd#NARROW_WIDTH
+  word_cycle: src/ui/hud.gd#WORD_CYCLE_TIME
 code: [src/ui/ui.gd, src/ui/hud.gd, src/ui/start_ui.gd]
 status: prototype
 updated: 2026-12-25
@@ -40,7 +42,7 @@ Stark black and white in a pixel font, the opposite of the world behind it. The 
 
 | Place | What |
 |---|---|
-| Top center | **The color word**: names the [true color](../mechanics/true-and-false-color.md), written in the false one |
+| Top center | **The color word**: names the [true color](../mechanics/true-and-false-color.md), written in the false one, or in a rainbow with [easier colors](../mechanics/true-and-false-color.md#easier-colors) |
 | Top left | Score with the multiplier badge, bar with the time left to keep it, stage and distance, bar with progress through the stage |
 | Right | A chip for each running power-up, with a countdown |
 | Top right | Pause button, only on touchscreens |
@@ -55,13 +57,17 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 | `badge_4` | #FF80BF | Badge at ×4 | [hud.gd](../../../src/ui/hud.gd) `MODIFIER_COLORS.3` |
 | `badge_5` | #D999FF | Badge at ×5 | [hud.gd](../../../src/ui/hud.gd) `MODIFIER_COLORS.4` |
 
+| Number | Value | What it does | Where it lives |
+|---|---|---|---|
+| `word_cycle` | 3 | The word's trip through the rainbow with easier colors (s) | [hud.gd](../../../src/ui/hud.gd) `WORD_CYCLE_TIME` |
+
 ## Menus
 
 | Screen | Content |
 |---|---|
 | Start | Rainbow title, `?` How to play, Start Game, `¤` Options |
-| How to play | Controls and five rules. Power-ups aren't explained ([Q5](../decisions.md)). |
-| Options | Master, Music and SFX volume |
+| How to play | Controls and five rules; easier colors leave out the fifth, "Only the word counts!". Power-ups aren't explained ([Q5](../decisions.md)). |
+| Options | Master, Music and SFX volume, [easier colors](../mechanics/true-and-false-color.md#easier-colors) on or off |
 | Pause | Resume, Restart |
 | Results | Score, distance, Restart |
 

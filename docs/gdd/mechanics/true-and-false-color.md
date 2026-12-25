@@ -19,7 +19,7 @@ source:
   blue_tint: src/globals/color_util.gd#TINTS.blue
   green_tint: src/globals/color_util.gd#TINTS.green
   red_tint: src/globals/color_util.gd#TINTS.red
-code: [src/player/player_skin.gd, src/globals/color_util.gd]
+code: [src/player/player_skin.gd, src/globals/color_util.gd, src/globals/settings.gd]
 status: prototype
 updated: 2026-12-25
 ---
@@ -55,6 +55,18 @@ Three colors ship. A color's name is the file name of its material.
 | `red_tint` | #E0333B | Source of the red trail, puffs and word | [color_util.gd](../../../src/globals/color_util.gd) `TINTS.red` |
 
 `*_tint` is a copy of the material's color used for effects, brightened to full strength. Change both together.
+
+## Easier colors
+The first version of the game, switched on in [Options](../feel/hud-and-menus.md#menus). It is off by default. Only the colors differ; everything else is shared.
+
+| | Normal | Easier colors |
+|---|---|---|
+| **Cube, trail, puffs, burst, Match, Clear** | False color | True color |
+| **Ink of the word** | False color | Runs through the rainbow |
+| **[Color Change](../pickups/color-change.md)** | Rainbow; gives a surprise | Shows the color it gives, which can be the current one |
+| **[The world](../feel/world-look.md)** | Fades to the false color | Stays dusk |
+
+In code it is `Settings.easier_colors`.
 
 ## Why it works
 Reading a word is automatic, and so is seeing a color. When they disagree the player has to hold one back, while the track [speeds up](speed-ramp.md).

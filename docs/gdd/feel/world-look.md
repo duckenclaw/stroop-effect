@@ -51,6 +51,8 @@ A dusky dreamscape that stays darker and duller than anything the player has to 
 ## World tint
 When the [false color](../mechanics/true-and-false-color.md) changes, the sky, haze, track and scenery fade to its hue. Lightness stays, and the colors stay muted, so obstacles still stand out. The whole world joins in the lie.
 
+With [easier colors](../mechanics/true-and-false-color.md#easier-colors) there is no lie, and the world keeps its dusk colors.
+
 ## Tuning
 
 | Number | Value | What it does | Where it lives |

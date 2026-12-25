@@ -38,10 +38,13 @@ const MODIFIER_COLORS: Array[Color] = [
 	Color(1.0, 0.5, 0.75),
 	Color(0.85, 0.6, 1.0),
 ]
+## Seconds for the word's trip through the rainbow, with easier colors.
+const WORD_CYCLE_TIME := 3.0
 const BADGE_POP := 1.5
 const BADGE_POP_TIME := 0.25
 
 func _ready() -> void:
+	set_process(false)
 	pause_button.visible = DisplayServer.is_touchscreen_available()
 	resized.connect(_fit_width)
 	_run_stats.minimum_size_changed.connect(_fit_width)
@@ -67,6 +70,7 @@ func _fit_width() -> void:
 var _shown_distance := -1
 var _shown_modifier := 0
 var _badge_pop: Tween
+var _word_cycle := 0.0
 
 ## What the results panel reads when the run ends.
 var points_text: String:
@@ -117,7 +121,16 @@ func set_color_word(color_name: String) -> void:
 
 ## The word shows the player's false color, so what it says and how it looks always disagree.
 func set_color_tint(tint: Color) -> void:
+	set_process(false)
 	_color_label.add_theme_color_override("font_color", tint)
+
+## Lets the word run through the rainbow instead.
+func cycle_color_tint() -> void:
+	set_process(true)
+
+func _process(delta: float) -> void:
+	_word_cycle = fmod(_word_cycle + delta / WORD_CYCLE_TIME, 1.0)
+	_color_label.add_theme_color_override("font_color", ColorUtil.rainbow(_word_cycle))
 
 func add_modifier_chip(chip: Control) -> void:
 	_modifiers_container.add_child(chip)

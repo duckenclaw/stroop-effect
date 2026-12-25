@@ -2,7 +2,7 @@
 
 [ext_resource type="ArrayMesh" uid="uid://6xji3ygn4m0u" path="res://assets/models/smooth_cube.res" id="3_cube"]
 [ext_resource type="Material" path="res://assets/resources/materials/pickup-materials/white.tres" id="4_white"]
-[ext_resource type="Script" path="res://src/terrain/collectible/color_cycle.gd" id="5_cycle"]
+[ext_resource type="Script" path="res://src/terrain/collectible/color_change.gd" id="5_script"]
 
 [sub_resource type="TorusMesh" id="TorusMesh_ring"]
 inner_radius = 0.58
@@ -123,6 +123,7 @@ _data = {
 }
 
 [node name="ColorChange" type="Area3D" unique_id=409387914 groups=["color-change"]]
+script = ExtResource("5_script")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=1010577085]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -133,10 +134,6 @@ transform = Transform3D(0.494975, 0.35, 0.35, 0, 0.494975, -0.494975, -0.494975,
 instance_shader_parameters/highlight_roundness = 1.0
 material_override = ExtResource("4_white")
 mesh = ExtResource("3_cube")
-
-[node name="ColorCycle" type="Node" parent="." node_paths=PackedStringArray("mesh")]
-script = ExtResource("5_cycle")
-mesh = NodePath("../Mesh")
 
 [node name="RingPivot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)

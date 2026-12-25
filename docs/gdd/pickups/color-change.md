@@ -9,10 +9,12 @@ scene: src/terrain/collectible/color_change.tscn
 stats:
   modifier_step: 1
   loop: 3
+  cycle_time: 2
 source:
   modifier_step: src/player/player.tscn#Score:modifier_step
   loop: src/terrain/collectible/color_change.tscn#anim:rotate
-code: [src/player/player.gd]
+  cycle_time: src/terrain/collectible/color_change.gd#CYCLE_TIME
+code: [src/player/player.gd, src/terrain/collectible/color_change.gd]
 status: prototype
 updated: 2026-12-25
 ---
@@ -25,12 +27,13 @@ The pickup the whole run turns on. It is the only way to change color and the on
 - Gives a new [true color](../mechanics/true-and-false-color.md), never the current one, and a new false color.
 - Raises the [multiplier](../mechanics/scoring-and-streak.md) by one step, before its own point is counted.
 - Sets off the [color burst](../feel/player-effects.md#color-burst), and [the world](../feel/world-look.md) fades to the new false color.
+- With [easier colors](../mechanics/true-and-false-color.md#easier-colors) it gives the color it shows, so the player can choose.
 
 ## The choice
 It makes the obstacles ahead safe or deadly at random. Skipping it lets the multiplier run out.
 
 ## Look
-A small tumbling cube, like the player, that runs through the rainbow because the new color is a surprise. A white ring wobbles around it.
+A small tumbling cube, like the player, that runs through the rainbow because the new color is a surprise. A white ring wobbles around it. With easier colors it has the color of an obstacle instead.
 
 ## Tuning
 
@@ -38,6 +41,7 @@ A small tumbling cube, like the player, that runs through the rainbow because th
 |---|---|---|---|
 | `modifier_step` | 1 | Added to the multiplier | [player.tscn](../../../src/player/player.tscn) `Score:modifier_step` |
 | `loop` | 3 | One round of its animation (s) | [color_change.tscn](../../../src/terrain/collectible/color_change.tscn) `anim:rotate` |
+| `cycle_time` | 2 | One trip through the rainbow (s) | [color_change.gd](../../../src/terrain/collectible/color_change.gd) `CYCLE_TIME` |
 
 ## Where it appears
 

@@ -25,6 +25,7 @@ driver/output_latency.web=120
 [autoload]
 
 Game="*res://src/globals/game.gd"
+Settings="*res://src/globals/settings.gd"
 
 [display]
 

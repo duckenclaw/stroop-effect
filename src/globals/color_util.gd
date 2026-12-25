@@ -20,6 +20,8 @@ const TINTS := {
 	"red": Color(0.88, 0.2, 0.23),
 }
 
+const RAINBOW: Array[Color] = [Color.CYAN, Color.GREEN, Color.YELLOW, Color.RED, Color.MAGENTA, Color.BLUE]
+
 static var _material_cache: Dictionary = {}
 
 ## The outline material for a color, or null if there isn't one.
@@ -53,3 +55,9 @@ static func vivid(color_name: String) -> Color:
 	if peak <= 0.0:
 		return base
 	return Color(base.r / peak, base.g / peak, base.b / peak)
+
+## The rainbow's color at `position`, from 0 to 1 for one full round.
+static func rainbow(position: float) -> Color:
+	var stop := position * RAINBOW.size()
+	var from := int(stop) % RAINBOW.size()
+	return RAINBOW[from].lerp(RAINBOW[(from + 1) % RAINBOW.size()], fmod(stop, 1.0))
