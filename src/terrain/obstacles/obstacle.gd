@@ -24,6 +24,8 @@ var is_destroyed: bool:
 # dissolves (which color-clear triggers by design) fight over one set of parameters.
 var _dissolve_material: ShaderMaterial
 var _radius := START_RADIUS
+var _dissolve_center := Vector3.ZERO  # relative to the obstacle, only used by dissolve_from_center()
+var _dissolve_follows := false
 
 func _ready() -> void:
 	# Nothing to advance until start_dissolve() is called, and there are dozens of live obstacles.
@@ -58,8 +60,20 @@ func start_dissolve(collision_point: Vector3) -> void:
 	mesh.material_override = _dissolve_material
 	set_process(true)
 
+## Dissolves from the inside out, wherever the obstacle is. The hole moves along with it: one that
+## stays put is left behind as the obstacle scrolls on, and nothing seems to happen.
+func dissolve_from_center() -> void:
+	if _dissolve_material:
+		return
+	var center := bounds().get_center()
+	_dissolve_center = center - global_position
+	_dissolve_follows = true
+	start_dissolve(center)
+
 func _process(delta: float) -> void:
 	_radius += DISSOLVE_SPEED * delta
+	if _dissolve_follows:
+		_dissolve_material.set("shader_parameter/sphere_position", global_position + _dissolve_center)
 	_dissolve_material.set("shader_parameter/sphere_radius", _radius)
 	if _radius > BORDER_RADIUS:
 		queue_free()

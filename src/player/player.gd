@@ -27,7 +27,8 @@ var _sliding_past: Obstacle  # a strafing obstacle with nowhere to push the play
 
 @onready var sfx: PlayerSfx = $Sfx
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var mesh: MeshInstance3D = $Mesh
+@onready var mesh: MeshInstance3D = $Tilt/Mesh
+@onready var ramp_rider: RampRider = $Tilt
 @onready var sensor: ObstacleSensor = $ObstacleSensor
 @onready var score: ScoreKeeper = $Score
 @onready var puff: PuffEmitter = $PuffParticles
@@ -107,17 +108,17 @@ func _on_skin_tint_changed(tint: Color) -> void:
 func _physics_process(delta):
 	if is_levitating:
 		global_transform.origin.y = _smooth(global_transform.origin.y, FLIGHT_HEIGHT, MOVE_SPEED, delta)
-	elif not is_on_floor():
+	elif not _is_grounded():
 		# Add gravity.
 		velocity.y -= gravity * delta
-	if Input.is_action_just_pressed("slam") and !is_slamming and not is_on_floor():
+	if Input.is_action_just_pressed("slam") and !is_slamming and not _is_grounded():
 		is_slamming = true
 		is_levitating = false
 		velocity.y -= SLAM_IMPULSE
 		puff.emit_preset(&"slam_start")
 
 	# Handle jump.
-	if is_on_floor():
+	if _is_grounded():
 		air_jump_used = false
 		if is_slamming:
 			_land_slam()
@@ -156,11 +157,16 @@ func _physics_process(delta):
 	global_transform.origin.x = _smooth(global_transform.origin.x, TRACK_POSITIONS[current_track], MOVE_SPEED, delta)
 	global_transform.origin.z = _smooth(global_transform.origin.z, 0.0, MOVE_SPEED, delta)
 
+	ramp_rider.climb()
 	if not _touch_obstacles():
 		return
 	move_and_slide()
+	ramp_rider.tilt(delta)
 
 	trail.advance(delta)
+
+func _is_grounded() -> bool:
+	return is_on_floor() or ramp_rider.is_riding
 
 ## Direction of the track change in progress, or 0 when on a track.
 func _heading() -> int:

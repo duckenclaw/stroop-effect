@@ -173,14 +173,14 @@ The multiplier starts at `1.0` and rises by `modifier_multipier` (default `1.0`)
 | `ultrawide_obstacle` | 7 × 0.8 × 1 | Covers all three lanes — must be destroyed or jumped |
 | `hmoving_obstacle` | 1 × 0.8 × 1 | Strafes X from 0 → 4 → 0 on a 5 s loop |
 | `vmoving_obstacle` | 1 × 0.8 × 1 | Rises and falls Y 0.6 → 3.6 → 0.6 on a 3 s loop |
-| `ramp` | *(none)* | Pure geometry |
+| `ramp` | `ramp.gd` | Knows the height of its slope |
 
 Each scripted obstacle carries **two** colliders with different jobs:
 
 - `Collider` — a thin slab on the top face, part of the `StaticBody3D`. This is what the player lands and slams on.
 - `Hitbox/Collider` — a full-body `Area3D` trigger. Together with the height of the top face it forms `bounds()`, which the player's obstacle sensor checks.
 
-**`ramp` is the exception to everything.** It has no script, no `obstacle` group, no hitbox, and uses its own muted `ramp.tres` rather than a color material. It is never recolored and cannot be destroyed. It exists purely to launch the player upward.
+**`ramp` is the exception to everything.** It is no `Obstacle` and has no `obstacle` group, no hitbox, and uses its own muted `ramp.tres` rather than a color material. It is never recolored and cannot be destroyed. It exists purely to bring the player up. `src/player/ramp_rider.gd` lifts the player along the slope at any speed and tilts the cube to match; the collision box stays upright.
 
 Obstacles never choose their own color. Color is pushed in from `TerrainController` at spawn, and can be overwritten later by Color Match.
 
@@ -197,8 +197,8 @@ Detection is by global group on an `Area3D`. All five award 1 point and play the
 | Pickup | Group | Effect |
 |---|---|---|
 | **Color Change** | `color-change` | Gives the player a random new color, true and false, and raises the score multiplier one step toward 5.0. This is the only way to change color. |
-| **Color Match** | `color-match` | Recolors every obstacle across the next 5 terrain blocks ahead to the player's current color, making them all destructible. |
-| **Color Clear** | `color-clear` | Immediately dissolves every obstacle matching the player's color across the next 3 terrain blocks ahead, scoring a point for each. |
+| **Color Match** | `color-match` | Recolors every obstacle in the next 30 m (`color_match_range`) to the player's current color, making them all destructible. Strong, so it is rare: spawners give it 6–15%. |
+| **Color Clear** | `color-clear` | Immediately dissolves every obstacle of the player's true color in the next 60 m (`color_clear_range`), scoring a point for each. |
 | **Double Jump** | `double-jump` | For **5.0 seconds**, grants one extra mid-air jump per airborne stretch, refreshed each time the player lands. |
 | **Flight** | `flight` | For **10.0 seconds**, jumping makes the player levitate at `FLIGHT_HEIGHT = 2.0` instead of arcing — effectively a fourth, vertical lane. Slamming drops back to the ground and cancels levitation. |
 

@@ -38,6 +38,9 @@ var _stage_gates: Array = []
 @export var stage_2_distance: float = 500.0  # Distance to reach stage 2
 @export var stage_3_distance: float = 1000.0  # Distance to reach stage 3
 @export var stage_4_distance: float = 1500.0  # Distance to reach stage 4
+## How far ahead the color pickups reach, in metres.
+@export var color_match_range: float = 30.0
+@export var color_clear_range: float = 60.0
 
 func _ready() -> void:
 	if obstacle_materials.is_empty():
@@ -194,33 +197,25 @@ func stage_progress() -> float:
 		return 1.0
 	return clampf(inverse_lerp(bounds[player_stage - 1], bounds[player_stage], distance), 0.0, 1.0)
 
-# Change obstacles in 5 terrains to match the player's color
+## Paints the obstacles just ahead in the player's color.
 func _on_match_color(color_name: String):
-	for obstacle in _obstacles_in_terrains(5):
+	for obstacle in _obstacles_ahead(color_match_range):
 		obstacle.set_color(color_name)
 
-# Dissolve all obstacles with matching color in 3 terrains
+## Dissolves the obstacles ahead that have the player's color, scoring each.
 func _on_color_clear(color_name: String):
-	for obstacle in _obstacles_in_terrains(3):
+	for obstacle in _obstacles_ahead(color_clear_range):
 		if obstacle.color_name == color_name:
-			obstacle.start_dissolve(obstacle.position)
+			obstacle.dissolve_from_center()
 			points_awarded.emit(1.0)
 
-## Obstacles in the next `terrain_count` blocks the player has yet to reach.
-##
-## terrain_belt is ordered by descending z: index 0 is the block behind the player, about to be
-## recycled. Slicing from the head therefore affected terrain that had already gone past, which
-## is why color-match and color-clear appeared to do nothing.
-func _obstacles_in_terrains(terrain_count: int) -> Array[Obstacle]:
+## Obstacles up to `reach` metres in front of the player, who is always at z = 0. Measured from the
+## player rather than in whole blocks, so the rest of the current block counts too.
+func _obstacles_ahead(reach: float) -> Array[Obstacle]:
 	var obstacles: Array[Obstacle] = []
-	var affected := 0
 	for block in terrain_belt:
-		if block.position.z >= 0.0:
-			continue  # the player is at z = 0; anything at or past it is behind them
-		if affected >= terrain_count:
-			break
-		affected += 1
 		for child in block.get_children():
-			if child is Obstacle:
+			if child is Obstacle and not child.is_destroyed \
+					and child.global_position.z < 0.0 and child.global_position.z > -reach:
 				obstacles.append(child)
 	return obstacles
