@@ -119,6 +119,11 @@ The color is picked at random in `_ready()` and changes only via the Color Chang
 1. Sets the mesh's `material_override` to the matching outline material.
 2. Recomputes a "vivid" tint — the stored toon base colors are normalized by their peak channel to full brightness — and applies it to the wind puffs and the speed trail.
 3. Pushes the new color name to the HUD.
+4. When it comes from a pickup, sets off the color burst (`src/player/color_burst.tscn`): a glow flash with rays, a ghost of the cube blowing outwards, sparks, a wave of the new color down the track and a glow at the screen edges. It is over in 0.8 s and leaves the obstacles ahead visible.
+
+### Avoiding freezes
+
+A shader is built the first time something uses it, which stalls web builds. `src/controllers/warmup.gd`, under the camera in `world.tscn`, draws every effect once, far below pixel size, while the menu loads. **A new shader, particle effect or pickup that first appears mid-run belongs in its `scenes` list.** Music streams instead of being decoded whole, and the player's sounds are prepared at load.
 
 **Color comparison is done by name.** Obstacles carry a `color_name` string, assigned when the terrain controller colors them, and the player compares against that directly.
 

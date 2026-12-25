@@ -31,6 +31,9 @@ func _ready() -> void:
 func _make_player() -> AudioStreamPlayer:
 	var player := AudioStreamPlayer.new()
 	player.bus = &"Music"
+	# Web builds decode a whole sound before playing it. For a five minute track that froze the game
+	# for over half a second at every track change, so music is decoded as it plays instead.
+	player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	add_child(player)
 	return player
 

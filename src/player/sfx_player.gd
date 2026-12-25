@@ -39,6 +39,11 @@ func _ready() -> void:
 		&"score": score_sfx,
 		&"color_change": color_change_sfx,
 	}
+	# Web builds convert a sound the first time it plays; do that while loading instead of mid-run.
+	if OS.has_feature("web"):
+		for stream: AudioStream in _streams.values():
+			if stream and not AudioServer.is_stream_registered_as_sample(stream):
+				AudioServer.register_stream_as_sample(stream)
 	for _i in VOICES:
 		var voice := AudioStreamPlayer3D.new()
 		voice.bus = &"SFX"
