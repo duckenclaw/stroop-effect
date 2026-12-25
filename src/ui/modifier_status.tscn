@@ -7,7 +7,7 @@
 
 [node name="ModifierStatus" type="Control" unique_id=1641593130]
 script = ExtResource("9_chip")
-custom_minimum_size = Vector2(256, 128)
+custom_minimum_size = Vector2(220, 128)
 layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 4
@@ -18,13 +18,14 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -17.0
-offset_right = 40.0
-offset_bottom = 17.0
+offset_top = -30.0
+offset_right = 82.0
+offset_bottom = 30.0
 grow_vertical = 2
 theme_override_font_sizes/font_size = 20
 text = "EffectName"
-horizontal_alignment = 1
+autowrap_mode = 2
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="TimeProgress" type="Control" parent="." unique_id=855138912]
@@ -34,8 +35,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -40.0
+offset_left = -84.0
 offset_top = -20.0
+offset_right = -44.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2

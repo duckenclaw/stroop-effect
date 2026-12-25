@@ -191,7 +191,7 @@ theme_override_font_sizes/font_size = 36
 text = "10"
 
 [node name="ModifiersContainer" type="VBoxContainer" parent="." unique_id=1078700620]
-custom_minimum_size = Vector2(256, 512)
+custom_minimum_size = Vector2(220, 512)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
