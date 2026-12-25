@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://3kb35cm3l6ce"]
+[gd_scene load_steps=24 format=3 uid="uid://3kb35cm3l6ce"]
 
 [ext_resource type="PackedScene" uid="uid://bwcqe7y7c8upv" path="res://src/ui/ui.tscn" id="1_jvefd"]
 [ext_resource type="PackedScene" uid="uid://cn4cwipscakb7" path="res://src/controllers/terrain_controller.tscn" id="2_53egh"]
@@ -12,6 +12,17 @@
 [ext_resource type="AudioStream" uid="uid://drm40754bjlmi" path="res://assets/sound/bgm02.mp3" id="10_bgm02"]
 [ext_resource type="AudioStream" uid="uid://l01ovqi0siur" path="res://assets/sound/bgm03.mp3" id="11_bgm03"]
 [ext_resource type="PackedScene" path="res://src/terrain/scenery/scenery.tscn" id="12_scenery"]
+[ext_resource type="Script" path="res://src/controllers/warmup.gd" id="13_warm"]
+[ext_resource type="Material" uid="uid://dat4i1o5e7me7" path="res://assets/resources/materials/dissolve_material.tres" id="14_dissolve"]
+[ext_resource type="PackedScene" path="res://src/terrain/collectible/color_change.tscn" id="20_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/collectible/color_match.tscn" id="21_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/collectible/color_clear.tscn" id="22_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/collectible/double_jump.tscn" id="23_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/collectible/flight.tscn" id="24_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/terrains/special/terrain_stage_change.tscn" id="25_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/obstacles/ramp.tscn" id="26_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/obstacles/hmoving_obstacle.tscn" id="27_warm"]
+[ext_resource type="PackedScene" path="res://src/terrain/obstacles/long_high_obstacle.tscn" id="28_warm"]
 
 [node name="World" type="Node3D" unique_id=629089285]
 
@@ -39,6 +50,12 @@ light_indirect_energy = 3.0
 environment = ExtResource("3_jvefd")
 far = 150.0
 script = ExtResource("5_camera")
+
+[node name="Warmup" type="Node3D" parent="Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+script = ExtResource("13_warm")
+scenes = Array[PackedScene]([ExtResource("4_tnjnu"), ExtResource("20_warm"), ExtResource("21_warm"), ExtResource("22_warm"), ExtResource("23_warm"), ExtResource("24_warm"), ExtResource("25_warm"), ExtResource("26_warm"), ExtResource("27_warm"), ExtResource("28_warm")])
+materials = Array[Material]([ExtResource("14_dissolve")])
 
 [node name="Player" parent="." unique_id=908379222 instance=ExtResource("4_tnjnu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 2.08165e-12, 2.08165e-12)

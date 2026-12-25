@@ -30,6 +30,7 @@ var is_paused: bool = false
 @onready var score: ScoreKeeper = $Score
 @onready var puff: PuffEmitter = $PuffParticles
 @onready var trail: PlayerTrail = $Trail
+@onready var burst: ColorBurst = $ColorBurst
 
 var double_jump: TimedEffect
 var flight: TimedEffect
@@ -226,6 +227,7 @@ func _streak_step() -> int:
 func _pickup_color_change(area: Area3D) -> void:
 	# Collectibles are scriptless Area3Ds, so the name still comes off the material here.
 	change_color(ColorUtil.name_of(area.get_node("Mesh").get_active_material(0)))
+	burst.play(ColorUtil.vivid(current_color), mesh)
 	score.boost()
 
 func _pickup_color_match(_area: Area3D) -> void:

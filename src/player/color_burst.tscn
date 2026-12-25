@@ -1,0 +1,105 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://src/player/color_burst.gd" id="1_burst"]
+[ext_resource type="Shader" path="res://assets/resources/shaders/color_burst.gdshader" id="2_flash"]
+[ext_resource type="Shader" path="res://assets/resources/shaders/color_wave.gdshader" id="3_wave"]
+[ext_resource type="Shader" path="res://assets/resources/shaders/edge_glow.gdshader" id="4_edge"]
+[ext_resource type="ArrayMesh" uid="uid://6xji3ygn4m0u" path="res://assets/models/smooth_cube.res" id="5_cube"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+render_priority = 3
+shader = ExtResource("2_flash")
+
+[sub_resource type="QuadMesh" id="QuadMesh_flash"]
+size = Vector2(7, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghost"]
+render_priority = 2
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wave"]
+render_priority = 1
+shader = ExtResource("3_wave")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wave"]
+size = Vector2(7, 26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+render_priority = 2
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+size = Vector3(0.12, 0.12, 0.12)
+
+[sub_resource type="Curve" id="Curve_spark"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edge"]
+shader = ExtResource("4_edge")
+
+[node name="ColorBurst" type="Node3D"]
+script = ExtResource("1_burst")
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_flash")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_flash")
+
+[node name="Ghost" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ghost")
+cast_shadow = 0
+mesh = ExtResource("5_cube")
+
+[node name="Wave" type="MeshInstance3D" parent="."]
+top_level = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -9)
+material_override = SubResource("ShaderMaterial_wave")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_wave")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 32
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.4
+mesh = SubResource("BoxMesh_spark")
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -5, 5.5)
+initial_velocity_min = 3.5
+initial_velocity_max = 7.0
+damping_min = 2.0
+damping_max = 5.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_spark")
+color_ramp = SubResource("Gradient_spark")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Edges" type="ColorRect" parent="Screen"]
+material = SubResource("ShaderMaterial_edge")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
