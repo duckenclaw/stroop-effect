@@ -1,6 +1,6 @@
 class_name ColorBurst
 extends Node3D
-## The glow explosion that accents a color change: a flash with rays, a ghost of the player's cube
+## The glow explosion that accents a color change: a flash with rays, a ghost of the player's shape
 ## blowing outwards, sparks, a wave of the new color down the track and a glow at the screen edges.
 ##
 ## Everything is hidden while idle, so it costs nothing between pickups. It avoids lights on purpose:
@@ -36,7 +36,7 @@ func _ready() -> void:
 	set_process(false)
 
 ## `body` is the player's mesh, which gets a short scale punch.
-func play(vivid: Color, body: Node3D) -> void:
+func play(vivid: Color, body: MeshInstance3D) -> void:
 	if _tween:
 		_tween.kill()
 	for material: ShaderMaterial in [_flash_material, _wave_material, _edge_material]:
@@ -46,6 +46,7 @@ func play(vivid: Color, body: Node3D) -> void:
 
 	_wave_origin = Vector2(global_position.x, global_position.z)
 	_wave.global_position = Vector3(0.0, WAVE_HEIGHT, _wave.global_position.z)
+	_ghost.mesh = body.mesh
 	_ghost.scale = Vector3.ONE
 	body.scale = Vector3.ONE * PUNCH_SCALE
 	_set_shown(true)

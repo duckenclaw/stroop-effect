@@ -29,7 +29,7 @@ Everything a player earns belongs to a profile, so several people can share one 
 
 | Belongs to the profile | Shared by everyone |
 |---|---|
-| Name, points to spend, best scores, [skins and trails](../feel/cosmetics.md) | The three volumes, [easier colors](true-and-false-color.md#easier-colors) |
+| Name, points to spend, best scores, [skins, shapes and trails](../feel/cosmetics.md) | The three volumes, [easier colors](true-and-false-color.md#easier-colors) |
 
 - The first launch creates "Player 1", so nobody has to set anything up before playing.
 - The button with the player's name in the menu opens the list. A free slot starts a new profile.

@@ -105,13 +105,16 @@ func wear_equipped() -> void:
 	for kind: String in Cosmetics.DEFAULTS:
 		wear(Profiles.active.equipped(kind))
 
-## Shows a skin or trail without equipping it, for the shop's preview too.
+## Shows an item without equipping it, for the shop's preview too.
 func wear(id: String) -> void:
 	var item: Dictionary = Cosmetics.ITEMS[id]
-	if item.kind == Cosmetics.SKIN:
-		skin.skin_id = id
-	else:
-		trail.shape = item.shape
+	match item.kind:
+		Cosmetics.SKIN:
+			skin.skin_id = id
+		Cosmetics.SHAPE:
+			mesh.mesh = Cosmetics.shape_mesh(id)
+		Cosmetics.TRAIL:
+			trail.shape = item.ribbon
 
 func _on_skin_material_changed(material: ShaderMaterial) -> void:
 	mesh.material_override = material

@@ -10,7 +10,7 @@ updated: 2026-12-26
 | Page | Category | In short |
 |---|---|---|
 | [World look](world-look.md) | Visual | Dusk sky, track, scenery, world tint |
-| [Skins & trails](cosmetics.md) | Visual | Looks for the cube that never change its hue |
+| [Skins, shapes & trails](cosmetics.md) | Visual | Looks for the cube that never change its hue |
 | [Player effects](player-effects.md) | Visual | Trail, puffs, color burst |
 | [Dissolve](dissolve.md) | Visual | How obstacles burn away |
 | [Camera](camera.md) | Camera | Framing and shake |

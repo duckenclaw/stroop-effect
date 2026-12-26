@@ -135,7 +135,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | Topic | Summary | File |
 |---|---|---|
 | World | Muted dusk sky and haze, tinted by the false color | [world-look.md](gdd/feel/world-look.md) |
-| Skins, trails, shop | Looks bought with points; they never change the hue | [cosmetics.md](gdd/feel/cosmetics.md) |
+| Skins, shapes, trails, shop | Looks bought with points; they never change the hue | [cosmetics.md](gdd/feel/cosmetics.md) |
 | Player effects | Trail, puffs, color burst | [player-effects.md](gdd/feel/player-effects.md) |
 | Dissolve | Smashed obstacles burn away with a neon rim | [dissolve.md](gdd/feel/dissolve.md) |
 | Camera | Fixed behind the cube, trauma-based shake | [camera.md](gdd/feel/camera.md) |
