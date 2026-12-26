@@ -7,7 +7,8 @@
 - [ ] more textures to turn into (maybe stuff like iron, bacon, cheese and more weird ones)
 - [ ] screenshots for itch
 - [ ] gameplay video for itch
-- [ ] player profiles, leaderboard
+- [x] player profiles
+- [ ] leaderboard
 - [ ] tutorial on first launch
 - [ ] custom trails for player
 - [ ] custom shaders for player

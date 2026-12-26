@@ -27,6 +27,7 @@ driver/output_latency.web=120
 
 Game="*res://src/globals/game.gd"
 Settings="*res://src/globals/settings.gd"
+Profiles="*res://src/globals/profiles.gd"
 
 [display]
 

@@ -2,7 +2,7 @@
 type: index
 tags: [gdd/index]
 category: mechanics
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Mechanics
@@ -17,6 +17,7 @@ updated: 2026-12-25
 | [Slam](slam.md) | Movement | Dive that bounces off the right color |
 | [Scoring & streak](scoring-and-streak.md) | Progression | One point each, times a multiplier that runs out |
 | [Speed ramp](speed-ramp.md) | Progression | Faster with distance and with score |
+| [Profiles & points](profiles-and-points.md) | Progression | Who is playing, and what they earned |
 | [Terrain belt](terrain-belt.md) | World | How the endless track is put together |
 | [Touch controls](touch-controls.md) | Input | Swipes and taps |
 

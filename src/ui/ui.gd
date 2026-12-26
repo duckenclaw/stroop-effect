@@ -38,6 +38,7 @@ static var _is_restarting := false
 
 var is_lost := false
 var is_started := false
+var _is_paid_out := false
 var _safe_area := Rect2i()
 
 ## TimedEffect -> its on-screen chip, so re-activating a running effect does not stack a second
@@ -141,11 +142,13 @@ func _notification(what: int) -> void:
 				player.set_paused(true)
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			_go_back()
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			_pay_out()
 
 ## Android's back button or gesture: one step back from wherever the player is.
 func _go_back() -> void:
 	if is_lost:
-		get_tree().reload_current_scene()  # to the menu
+		go_to_menu()
 	elif is_started:
 		player.set_paused(not player.is_paused)
 	elif not start_ui.close_panel():
@@ -153,8 +156,22 @@ func _go_back() -> void:
 
 func restart():
 	_is_restarting = true
+	_leave_run()
+
+func go_to_menu() -> void:
+	_leave_run()
+
+func _leave_run() -> void:
+	_pay_out()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+## Adds the run's score to the profile, once, also when the run is given up. True for a new best.
+func _pay_out() -> bool:
+	if not is_started or _is_paid_out:
+		return false
+	_is_paid_out = true
+	return Profiles.finish_run(int(player.points))
 
 func _on_start_ui_game_start_requested():
 	_start(false)
@@ -191,8 +208,8 @@ func _on_player_tint_changed(tint: Color):
 func _on_player_lose():
 	is_lost = true
 	hud.visible = false
-	var is_new_best := Settings.record_score(int(player.points))
-	lose_ui.show_results(hud.points_text, hud.distance_text, Settings.best_score, is_new_best)
+	var is_new_best := _pay_out()
+	lose_ui.show_results(hud.points_text, hud.distance_text, is_new_best)
 
 func _on_player_pause():
 	hud.visible = false

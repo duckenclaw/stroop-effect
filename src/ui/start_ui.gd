@@ -5,10 +5,13 @@ signal game_start_requested
 @onready var tutorial_panel: PanelContainer = $MarginContainer/TutorialPanel
 @onready var menu_container: VBoxContainer = $MarginContainer/MenuContainer
 @onready var options_panel: PanelContainer = $MarginContainer/OptionsPanel
+@onready var profiles_panel: ProfilesPanel = $MarginContainer/ProfilesPanel
+@onready var profile_button: Button = $MarginContainer/MenuContainer/MoreButtons/ProfileButton
 @onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
 @onready var signature_label: Label = $MarginContainer/MenuContainer/SignatureLabel
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 @onready var easier_colors_button: Button = $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow/Button
+@onready var _panels: Array[PanelContainer] = [tutorial_panel, options_panel, profiles_panel]
 @onready var _shared_rules: String = tutorial_label.text
 
 # Rainbow color palette
@@ -51,6 +54,11 @@ func _ready() -> void:
 	easier_colors_button.toggled.connect(func(on: bool) -> void: Settings.easier_colors = on)
 	Settings.easier_colors_changed.connect(_show_game_mode)
 	_show_game_mode()
+	Profiles.changed.connect(_show_profile)
+	_show_profile()
+
+func _show_profile() -> void:
+	profile_button.text = Profiles.active.name
 
 func _show_game_mode() -> void:
 	easier_colors_button.text = "On" if Settings.easier_colors else "Off"
@@ -62,6 +70,7 @@ func set_compact(compact: bool) -> void:
 	_set_margins($MarginContainer, [12, 8] if compact else [64, 64])
 	_set_margins(tutorial_panel.get_node(^"MarginContainer"), [24, 16] if compact else [50, 50])
 	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 6] if compact else [240, 40])
+	_set_margins(profiles_panel.get_node(^"MarginContainer"), [24, 16] if compact else [240, 40])
 	options_panel.get_node(^"MarginContainer/VBoxContainer").add_theme_constant_override("separation", 8 if compact else 20)
 
 func _set_margins(container: MarginContainer, amounts: Array) -> void:
@@ -103,10 +112,9 @@ func _update_rainbow_text() -> void:
 ## frames -- modulate is derived from the button's own state each frame.
 func _update_button_colors() -> void:
 	var active: Color = RAINBOW_COLORS[int(_elapsed / BUTTON_SHIFT) % RAINBOW_COLORS.size()]
-	for button in menu_container.get_node(^"Buttons").get_children():
-		if button is Button:
-			var lit: bool = button.is_hovered() or button.button_pressed
-			button.modulate = active if lit else Color.WHITE
+	for button: Button in menu_container.find_children("*", "Button"):
+		var lit := button.is_hovered() or button.button_pressed
+		button.modulate = active if lit else Color.WHITE
 
 func _on_start_button_pressed() -> void:
 	game_start_requested.emit()
@@ -120,19 +128,22 @@ func _on_close_button_pressed() -> void:
 func _on_options_button_pressed() -> void:
 	_show_panel(options_panel)
 
+func _on_profile_button_pressed() -> void:
+	_show_panel(profiles_panel)
+
 func _on_options_back_pressed() -> void:
 	_show_panel(null)
 
 ## Goes back to the menu. False if no panel was open.
 func close_panel() -> bool:
-	var was_open := tutorial_panel.visible or options_panel.visible
+	var was_open := _panels.any(func(panel: PanelContainer) -> bool: return panel.visible)
 	_show_panel(null)
 	return was_open
 
 ## Opens one panel over the menu, or goes back to the menu with null.
 func _show_panel(panel: PanelContainer) -> void:
-	tutorial_panel.visible = panel == tutorial_panel
-	options_panel.visible = panel == options_panel
+	for each in _panels:
+		each.visible = each == panel
 	for item: Control in [menu_container, title_label]:
 		item.visible = panel == null
 

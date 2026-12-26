@@ -125,6 +125,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | Speed | Grows with distance and with score, no limit | [speed-ramp.md](gdd/mechanics/speed-ramp.md) |
 | Track | Endless belt of hand-made blocks in random order | [terrain-belt.md](gdd/mechanics/terrain-belt.md) |
 | Stages | Four, each adding blocks and music (the fourth has nothing new yet) | [stages](gdd/stages/README.md) |
+| Profiles | Who is playing, their best scores and points to spend | [profiles-and-points.md](gdd/mechanics/profiles-and-points.md) |
 | A run | Menu → run → crash → instant restart | [run-flow.md](gdd/mechanics/run-flow.md) |
 
 ---

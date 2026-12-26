@@ -1,5 +1,6 @@
 extends Node
-## What outlasts a run: the player's choices and best scores. Saved to disk, in the browser too.
+## Choices shared by every profile. Saved to disk, in the browser too. What a player earns is in
+## their profile; see profiles.gd.
 
 signal easier_colors_changed
 
@@ -21,9 +22,13 @@ var easier_colors := false:
 		_save()
 		easier_colors_changed.emit()
 
-## The best score with the current colors. Easier colors have their own, as the scores don't compare.
-var best_score: int:
-	get: return int(_file.get_value("scores", _score_key(), 0))
+## The profile that was played last.
+var profile_slot: int:
+	get: return int(_file.get_value("game", "profile", 1))
+	set(value):
+		if value != profile_slot:
+			_file.set_value("game", "profile", value)
+			_save()
 
 func _init() -> void:
 	if _file.load(PATH) == OK:
@@ -45,17 +50,6 @@ func set_volume(bus: int, volume: float) -> void:
 	AudioServer.set_bus_volume_db(bus, linear_to_db(volume))
 	_file.set_value("volume", AudioServer.get_bus_name(bus), volume)
 	_volume_timer.start()
-
-## Keeps `score` if it beats the best one. True if it did.
-func record_score(score: int) -> bool:
-	if score <= best_score:
-		return false
-	_file.set_value("scores", _score_key(), score)
-	_save()
-	return true
-
-func _score_key() -> String:
-	return "best_easier" if easier_colors else "best"
 
 func _save() -> void:
 	_file.save(PATH)
