@@ -54,6 +54,7 @@ func _ready():
 	_fit_to_screen()
 	if OS.has_feature("mobile"):
 		_watch_safe_area()
+	Input.joy_connection_changed.connect(_on_gamepad_changed)
 	if _is_restarting:
 		_is_restarting = false
 		_start.call_deferred(true)  # once the rest of the scene is ready
@@ -122,6 +123,9 @@ func _process(_delta):
 		hud.set_stage(terrain_controller.player_stage, terrain_controller.stage_progress())
 		hud.set_streak(player.score.streak_left())
 
+func _input(event: InputEvent) -> void:
+	UiFocus.watch(event)
+
 func _unhandled_input(event):
 	# Handle restart key when game is lost. Physical keycode so it stays on the same physical key
 	# regardless of layout.
@@ -130,9 +134,20 @@ func _unhandled_input(event):
 		return
 	# Pause lives here rather than on the player: pausing the tree stops the player from
 	# receiving input, so it could never unpause itself.
-	if event.is_action_pressed("ui_cancel") and is_started and not is_lost:
+	if event.is_action_pressed("pause") and is_started and not is_lost:
 		player.set_paused(not player.is_paused)
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
+		if player.is_paused:
+			player.set_paused(false)
+		elif not is_started:
+			start_ui.close_panel()
+		get_viewport().set_input_as_handled()
+
+## An empty battery shouldn't cost a run.
+func _on_gamepad_changed(_device: int, connected: bool) -> void:
+	if not connected and is_started and not is_lost:
+		player.set_paused(true)
 
 func _notification(what: int) -> void:
 	match what:

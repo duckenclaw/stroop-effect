@@ -13,6 +13,14 @@ signal game_start_requested
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 @onready var easier_colors_button: Button = $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow/Button
 @onready var _panels: Array[PanelContainer] = [tutorial_panel, options_panel, profiles_panel, shop_panel]
+## Panel -> the button that opens it, which is selected again when the panel closes.
+@onready var _openers: Dictionary[PanelContainer, Button] = {
+	tutorial_panel: $MarginContainer/MenuContainer/Buttons/HowToPlayButton,
+	options_panel: $MarginContainer/MenuContainer/Buttons/OptionsButton,
+	profiles_panel: profile_button,
+	shop_panel: $MarginContainer/MenuContainer/MoreButtons/ShopButton,
+}
+@onready var _start_button: Button = $MarginContainer/MenuContainer/Buttons/StartButton
 @onready var _shared_rules: String = tutorial_label.text
 
 # Rainbow color palette
@@ -57,6 +65,7 @@ func _ready() -> void:
 	_show_game_mode()
 	Profiles.changed.connect(_show_profile)
 	_show_profile()
+	UiFocus.grab.call_deferred(_start_button)
 
 func _show_profile() -> void:
 	profile_button.text = Profiles.active.name
@@ -115,7 +124,7 @@ func _update_rainbow_text() -> void:
 func _update_button_colors() -> void:
 	var active: Color = RAINBOW_COLORS[int(_elapsed / BUTTON_SHIFT) % RAINBOW_COLORS.size()]
 	for button: Button in menu_container.find_children("*", "Button"):
-		var lit := button.is_hovered() or button.button_pressed
+		var lit := button.is_hovered() or button.button_pressed or button.has_focus(true)
 		button.modulate = active if lit else Color.WHITE
 
 func _on_start_button_pressed() -> void:
@@ -147,10 +156,29 @@ func close_panel() -> bool:
 
 ## Opens one panel over the menu, or goes back to the menu with null.
 func _show_panel(panel: PanelContainer) -> void:
+	var closed: PanelContainer = null
 	for each in _panels:
+		if each.visible and each != panel:
+			closed = each
 		each.visible = each == panel
 	for item: Control in [menu_container, title_label]:
 		item.visible = panel == null
+	if panel:
+		UiFocus.grab(_first_control(panel))
+	elif closed:
+		UiFocus.grab(_openers[closed])
+
+## What is selected when a panel opens.
+func _first_control(panel: PanelContainer) -> Control:
+	match panel:
+		tutorial_panel:
+			return tutorial_panel.get_node(^"MarginContainer/VBoxContainer/CloseButton")
+		options_panel:
+			return options_panel.get_node(^"MarginContainer/VBoxContainer/MasterSlider")
+		profiles_panel:
+			return profiles_panel.first_control()
+		_:
+			return shop_panel.first_control()
 
 func _on_volume_changed(value: float, bus: int) -> void:
 	Settings.set_volume(bus, value / 100.0)

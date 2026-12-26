@@ -22,9 +22,9 @@ func show_results(points: String, distance: String, is_new_best: bool) -> void:
 	_best_label.text = str(Profiles.active.best_score(Settings.easier_colors))
 	_balance_label.text = str(Profiles.active.points)
 	visible = true
-	# Enter or Space restarts too, but not a jump pressed just as the run ended.
+	# Enter, Space or the gamepad restarts too, but not a jump pressed just as the run ended.
 	await get_tree().create_timer(FOCUS_DELAY).timeout
-	_restart_button.grab_focus()
+	UiFocus.grab(_restart_button)
 
 func _on_restart_button_pressed():
 	restart.emit()

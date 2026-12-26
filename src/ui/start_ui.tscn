@@ -128,6 +128,7 @@ text = "Controls:
 ↓/S or swipe down - Slam
 →/D or swipe right - Right
 ←/A or swipe left - Left
+Gamepad: stick or D-pad to move, A - Jump, X - Slam, Start - Pause
 
 Instructions:
 1. Survive as long as possible!
@@ -172,6 +173,7 @@ text = "Master Volume"
 
 [node name="MasterSlider" type="HSlider" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer" unique_id=234567890]
 layout_mode = 2
+step = 5.0
 value = 100.0
 
 [node name="MusicLabel" type="Label" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer" unique_id=345678901]
@@ -182,6 +184,7 @@ text = "Music Volume"
 
 [node name="MusicSlider" type="HSlider" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer" unique_id=1158987493]
 layout_mode = 2
+step = 5.0
 value = 100.0
 
 [node name="SFXLabel" type="Label" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer" unique_id=567890123]
@@ -192,6 +195,7 @@ text = "SFX Volume"
 
 [node name="SFXSlider" type="HSlider" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer" unique_id=678901234]
 layout_mode = 2
+step = 5.0
 value = 100.0
 
 [node name="EasierColorsRow" type="HBoxContainer" parent="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer"]

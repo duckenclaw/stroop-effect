@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=7 format=3 uid="uid://qjkwh61ilwvk"]
+[gd_resource type="Theme" load_steps=8 format=3 uid="uid://qjkwh61ilwvk"]
 
 [ext_resource type="FontFile" uid="uid://bhcel1eb0ooi5" path="res://assets/PixeloidMono.ttf" id="1_sxftv"]
 
@@ -56,13 +56,27 @@ bg_color = Color(0, 0, 0, 1)
 border_width_bottom = 4
 border_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
 [resource]
 default_font = ExtResource("1_sxftv")
 default_font_size = 16
 Button/font_sizes/font_size = 18
+Button/styles/focus = SubResource("StyleBoxFlat_focus")
 Button/styles/hover = SubResource("StyleBoxFlat_f1fht")
 Button/styles/normal = SubResource("StyleBoxFlat_sxftv")
 Button/styles/pressed = SubResource("StyleBoxFlat_h3jh0")
 LineEdit/font_sizes/font_size = 18
+LineEdit/styles/focus = SubResource("StyleBoxFlat_focus")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_edit")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qir7t")

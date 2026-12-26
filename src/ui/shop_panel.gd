@@ -76,6 +76,9 @@ func _refresh() -> void:
 		_buttons[id].text = "%s\n%s" % [Cosmetics.ITEMS[id].name, _state_of(id, profile, worn)]
 		_buttons[id].modulate = WORN_COLOR if worn else Color.WHITE
 
+func first_control() -> Control:
+	return _buttons[Profiles.active.equipped(Cosmetics.SKIN)]
+
 func _state_of(id: String, profile: PlayerProfile, worn: bool) -> String:
 	var price: int = Cosmetics.ITEMS[id].price
 	if worn:

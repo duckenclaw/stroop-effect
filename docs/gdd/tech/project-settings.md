@@ -16,7 +16,7 @@ source:
   default_gravity: project.godot#physics/3d/default_gravity
   web_audio_latency: project.godot#audio/driver/output_latency.web
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Project Settings
@@ -39,6 +39,6 @@ What's set in `project.godot` and why.
 | `rendering_method` | `gl_compatibility`, also on mobile | Needed for web |
 | `import_etc2_astc` | on | Textures for phones |
 | `[global_group]` | Five pickup groups | See [Architecture](architecture.md#groups) |
-| `[input]` | Four actions | See [Input map](input-map.md) |
+| `[input]` | Five game actions, plus `ui_accept` and `ui_cancel` with gamepad buttons | See [Input map](input-map.md) |
 
 The project uses Godot 4.8 stable.
