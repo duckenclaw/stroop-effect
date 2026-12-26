@@ -1,13 +1,16 @@
 ---
 id: cosmetics
-name: Skins & Trails
+name: Skins, Shapes & Trails
 type: feel
 tags: [gdd/feel]
-aliases: [Skins, Cosmetics, Custom trails]
+aliases: [Skins, Shapes, Cosmetics, Custom trails]
 category: visual
 params:
   hologram_price: 250
   magma_price: 600
+  rounded_price: 200
+  barrel_price: 350
+  ball_price: 500
   twin_price: 150
   pixels_price: 400
   scan_lines: 11
@@ -22,6 +25,9 @@ params:
 source:
   hologram_price: src/cosmetics/cosmetics.gd#ITEMS.hologram.price
   magma_price: src/cosmetics/cosmetics.gd#ITEMS.magma.price
+  rounded_price: src/cosmetics/cosmetics.gd#ITEMS.rounded.price
+  barrel_price: src/cosmetics/cosmetics.gd#ITEMS.barrel.price
+  ball_price: src/cosmetics/cosmetics.gd#ITEMS.ball.price
   twin_price: src/cosmetics/cosmetics.gd#ITEMS.twin.price
   pixels_price: src/cosmetics/cosmetics.gd#ITEMS.pixels.price
   scan_lines: assets/resources/shaders/skin_hologram.gdshader#line_count
@@ -38,7 +44,7 @@ status: prototype
 updated: 2026-12-26
 ---
 
-# Skins & Trails
+# Skins, Shapes & Trails
 
 Looks for the cube, bought with [points](../mechanics/profiles-and-points.md). They change nothing about how the game plays.
 
@@ -53,6 +59,19 @@ Looks for the cube, bought with [points](../mechanics/profiles-and-points.md). T
 | Magma | Dark plates with light glowing through moving cracks | 600 |
 
 Every skin keeps the black outline. Pickups that show the player's color stay plain.
+
+## Shapes
+
+| Shape | Look | Price |
+|---|---|---|
+| Cube | The block everyone starts with | Free |
+| Rounded | A cube with large soft corners | 200 |
+| Barrel | An upright cylinder with a rounded rim | 350 |
+| Ball | A sphere | 500 |
+
+A shape is only a look: every one fills the same space as the cube and [touches obstacles](../mechanics/obstacle-contact.md) exactly like it. Any skin goes on any shape. The [color burst](player-effects.md#color-burst) blows up the shape being worn.
+
+Pickups are the round things in this game, so the Ball bends a [shared rule](README.md#shared-rules) ([Q14](../decisions.md)).
 
 ## Trails
 
@@ -69,7 +88,7 @@ Opened from the menu. The panel takes half the screen and the camera flies to th
 
 - Pointing at an item, or moving to it with the keyboard or a gamepad, tries it on, trail included. Leaving the shop takes off what isn't owned.
 - Buying takes two presses: the first asks "Buy it?" or shows how many points are missing. A bought item is put on at once.
-- Pressing an owned item puts it on. The worn skin and trail are yellow.
+- Pressing an owned item puts it on. What is worn is yellow.
 
 ## Tuning
 
@@ -77,6 +96,9 @@ Opened from the menu. The panel takes half the screen and the camera flies to th
 |---|---|---|---|
 | `hologram_price` | 250 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.hologram.price` |
 | `magma_price` | 600 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.magma.price` |
+| `rounded_price` | 200 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.rounded.price` |
+| `barrel_price` | 350 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.barrel.price` |
+| `ball_price` | 500 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.ball.price` |
 | `twin_price` | 150 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.twin.price` |
 | `pixels_price` | 400 | Points | [cosmetics.gd](../../../src/cosmetics/cosmetics.gd) `ITEMS.pixels.price` |
 | `scan_lines` | 11 | Hologram: lines per metre | [skin_hologram.gdshader](../../../assets/resources/shaders/skin_hologram.gdshader) `line_count` |

@@ -67,7 +67,7 @@ func buy(id: String) -> bool:
 	_file.set_value("owned", id, true)
 	return true
 
-## The id of the skin or trail being worn.
+## The id of the skin, shape or trail being worn.
 func equipped(kind: String) -> String:
 	var id := str(_file.get_value("equipped", kind, Cosmetics.DEFAULTS[kind]))
 	# An item from a newer version of the game, or one that was never paid for.

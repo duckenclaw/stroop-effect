@@ -40,6 +40,15 @@ theme_override_constants/separation = 12
 layout_mode = 2
 text = "Skins"
 
+[node name="Shapes" type="VBoxContainer" parent="MarginContainer/Rows/Items"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="MarginContainer/Rows/Items/Shapes"]
+layout_mode = 2
+text = "Shapes"
+
 [node name="Trails" type="VBoxContainer" parent="MarginContainer/Rows/Items"]
 layout_mode = 2
 size_flags_horizontal = 3

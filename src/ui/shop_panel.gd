@@ -1,6 +1,6 @@
 class_name ShopPanel
 extends PanelContainer
-## Sells skins and trails for the points of the active profile.
+## Sells skins, shapes and trails for the points of the active profile.
 ##
 ## Pointing at an item, or moving to it with the keyboard or a gamepad, tries it on: the real cube
 ## stands beside the panel with its trail running.
@@ -14,10 +14,16 @@ const TALL_SHARE := 0.5
 ## Where the cube goes to stay in view: metres the camera moves away from it.
 const WIDE_SHIFT := Vector2(-1.6, 0.0)
 const TALL_SHIFT := Vector2(0.05, -1.0)
+## The text shrinks until the longest one fits its button in a small window.
+const LONGEST_TEXT := "000 short"
+const FONT_MAX := 18
+const FONT_MIN := 11
+const TEXT_MARGIN := 12.0
 
 @onready var _points_label: Label = $MarginContainer/Rows/Header/Points
 @onready var _lists := {
 	Cosmetics.SKIN: $MarginContainer/Rows/Items/Skins as VBoxContainer,
+	Cosmetics.SHAPE: $MarginContainer/Rows/Items/Shapes as VBoxContainer,
 	Cosmetics.TRAIL: $MarginContainer/Rows/Items/Trails as VBoxContainer,
 }
 
@@ -35,6 +41,7 @@ func _ready() -> void:
 		button.mouse_entered.connect(_try_on.bind(id))
 		_lists[Cosmetics.ITEMS[id].kind].add_child(button)
 		_buttons[id] = button
+	_lists[Cosmetics.SKIN].resized.connect(_fit_text)
 	Profiles.changed.connect(_refresh)
 	visibility_changed.connect(_on_visibility_changed)
 	get_parent_control().resized.connect(_fit)
@@ -66,6 +73,15 @@ func _fit() -> void:
 	size_flags_vertical = Control.SIZE_FILL if wide else Control.SIZE_SHRINK_END
 	Game.camera.show_shop(WIDE_SHIFT if wide else TALL_SHIFT)
 
+func _fit_text() -> void:
+	var room: float = _lists[Cosmetics.SKIN].size.x - TEXT_MARGIN
+	var font := get_theme_default_font()
+	var font_size := FONT_MAX
+	while font_size > FONT_MIN and font.get_string_size(LONGEST_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > room:
+		font_size -= 1
+	for button: Button in _buttons.values():
+		button.add_theme_font_size_override("font_size", font_size)
+
 func _refresh() -> void:
 	if not is_visible_in_tree():
 		return
@@ -86,7 +102,7 @@ func _state_of(id: String, profile: PlayerProfile, worn: bool) -> String:
 	if profile.owns(id):
 		return "Owned"
 	if id != _asked:
-		return "%d points" % price
+		return "%d pts" % price
 	return "Buy it?" if profile.points >= price else "%d short" % (price - profile.points)
 
 func _try_on(id: String) -> void:
