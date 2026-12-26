@@ -20,8 +20,8 @@ func _ready() -> void:
 		var entry := VBoxContainer.new()
 		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		entry.add_theme_constant_override("separation", 0)
-		entry.add_child(_label(Achievements.LIST[id].name, 20))
-		entry.add_child(_label(Achievements.LIST[id].text, 14))
+		entry.add_child(_label(Achievements.LIST[id].name))
+		entry.add_child(_label(Achievements.LIST[id].text))
 		_grid.add_child(entry)
 		_entries[id] = entry
 	Profiles.changed.connect(_refresh)
@@ -34,12 +34,14 @@ func first_control() -> Control:
 func set_compact(compact: bool) -> void:
 	_rows.add_theme_constant_override("separation", 6 if compact else 16)
 	_grid.add_theme_constant_override("v_separation", 6 if compact else 16)
+	for entry: Control in _entries.values():
+		entry.get_child(0).add_theme_font_size_override("font_size", 16 if compact else 20)
+		entry.get_child(1).add_theme_font_size_override("font_size", 12 if compact else 14)
 
-func _label(text: String, font_size: int) -> Label:
+func _label(text: String) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", font_size)
 	return label
 
 func _fit() -> void:

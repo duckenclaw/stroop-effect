@@ -12,6 +12,7 @@ const LIST := {
 	"first_skin": {"name": "Fresh Paint", "text": "Buy your first skin", "kind": Cosmetics.SKIN},
 	"first_shape": {"name": "In Good Shape", "text": "Buy your first shape", "kind": Cosmetics.SHAPE},
 	"first_trail": {"name": "Leave a Mark", "text": "Buy your first trail", "kind": Cosmetics.TRAIL},
+	"first_destruction": {"name": "Clean Break", "text": "Buy your first smash effect", "kind": Cosmetics.DESTRUCTION},
 	"stage_1": {"name": "Warmed Up", "text": "Reach the end of stage 1", "stage": 1},
 	"stage_2": {"name": "Eyes Open", "text": "Reach the end of stage 2", "stage": 2},
 	"stage_3": {"name": "Beyond Belief", "text": "Reach the end of stage 3", "stage": 3},

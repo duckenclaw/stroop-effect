@@ -5,15 +5,14 @@ extends Node3D
 ## second on a fast computer and longer on a phone. This node sits in front of the menu camera,
 ## shrunk far below a pixel, shows each effect for a few frames and removes itself.
 ##
-## Anything with a new shader or particle effect that first appears mid-run belongs in `scenes`.
+## Anything with a new shader or particle effect that first appears mid-run belongs in `scenes`. Skins and destruction effects are
+## found by themselves.
 
 const FRAMES := 4
 const DOT := 0.0005
 
 ## Every mesh, particle emitter and shaded screen overlay in these scenes is drawn.
 @export var scenes: Array[PackedScene] = []
-## For materials that only get assigned from code.
-@export var materials: Array[Material] = []
 
 func _ready() -> void:
 	scale = Vector3.ONE * DOT
@@ -23,7 +22,7 @@ func _ready() -> void:
 		for node in _drawables(instance):
 			_show(node)
 		instance.free()
-	for material in materials + Cosmetics.warmup_materials():
+	for material in Cosmetics.warmup_materials() + Destruction.warmup_materials():
 		var sample := MeshInstance3D.new()
 		sample.mesh = BoxMesh.new()
 		sample.material_override = material
