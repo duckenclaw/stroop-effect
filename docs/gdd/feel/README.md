@@ -2,7 +2,7 @@
 type: index
 tags: [gdd/index]
 category: feel
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Look & Feel
@@ -10,6 +10,7 @@ updated: 2026-12-25
 | Page | Category | In short |
 |---|---|---|
 | [World look](world-look.md) | Visual | Dusk sky, track, scenery, world tint |
+| [Skins & trails](cosmetics.md) | Visual | Looks for the cube that never change its hue |
 | [Player effects](player-effects.md) | Visual | Trail, puffs, color burst |
 | [Dissolve](dissolve.md) | Visual | How obstacles burn away |
 | [Camera](camera.md) | Camera | Framing and shake |

@@ -25,6 +25,7 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 | Q9 | Is the thinner red outline on purpose? | See [Materials & shaders](tech/materials-and-shaders.md#tuning). |
 | Q10 | Platforms besides web? | Decided: iPhone, Android and Steam. Presets for phones exist but nothing has been built or tested on one. See [Export](tech/export.md). |
 | Q11 | Gamepad support? | No bindings yet. See [Input map](tech/input-map.md). |
+| Q13 | Are the shop prices right? | First guesses; no real runs were measured. See [Skins & trails](feel/cosmetics.md). |
 | Q12 | Audience, references and pillars | The pillars in the [hub](../GDD.md#1-pitch) were read from the design, not chosen by the author. |
 
 ## Decisions
@@ -35,6 +36,7 @@ Older entries come from the commit history; the reasons are as given there.
 |---|---|---|
 | 2026-12-26 | Steam comes first; phones wait | No phones to test on and little room on the development computer |
 | 2026-12-26 | Points scored in runs are the only currency, and are not for sale on Steam | Simple to understand: what you score is what you can spend. See [Profiles & points](mechanics/profiles-and-points.md) |
+| 2026-12-26 | Skins and trails never change the hue | The cube has to show the false color. See [Skins & trails](feel/cosmetics.md) |
 | 2026-12-26 | Profiles own points and best scores; volumes and easier colors are shared | See [Profiles & points](mechanics/profiles-and-points.md) |
 | 2026-12-25 | Free release on the App Store, Google Play and Steam. Coins unlock skins and trails; phones also sell coin packs, Steam sells one supporter DLC. No ads | Cosmetics keep the game fair; Steam does not allow reward ads |
 | 2026-12-25 | Best score and volumes are saved, with a separate best for easier colors (was Q4) | The two modes' scores don't compare |

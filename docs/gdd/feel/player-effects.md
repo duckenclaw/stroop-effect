@@ -35,7 +35,7 @@ source:
   ghost_scale: src/player/color_burst.gd#GHOST_SCALE
 code: [src/player/trail.gd, src/player/puff_emitter.gd, src/player/color_burst.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Player Effects
@@ -43,7 +43,7 @@ updated: 2026-12-25
 All in the player's [false color](../mechanics/true-and-false-color.md).
 
 ## Trail
-A half-transparent ribbon behind the cube that narrows and fades. It moves with the ground, so a cube that stands still still looks fast.
+A half-transparent ribbon behind the cube that narrows and fades. It moves with the ground, so a cube that stands still still looks fast. Other shapes are in the [shop](cosmetics.md#trails).
 
 | Number | Value | What it does | Where it lives |
 |---|---|---|---|
