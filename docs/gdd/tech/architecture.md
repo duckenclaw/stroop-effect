@@ -57,6 +57,7 @@ Signals are connected in `src/world.tscn`.
 | `src/terrain/obstacles/`, `collectible/`, `scenery/` | What blocks are made of |
 | `src/ui/` | HUD, menus, touch controls |
 | `assets/` | Models, sounds, materials, shaders, font |
+| `store/` | Logo source and store page material (ignored by Godot) |
 | `docs/`, `tools/` | This GDD and its tools (ignored by Godot) |
 
 ## Autoloads

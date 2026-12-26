@@ -68,7 +68,7 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 
 | Screen | Content |
 |---|---|
-| Start | Rainbow title, `?` How to play, Start Game, `¤` Options, Shop, the player's name (opens Profiles), Achievements with how many are unlocked |
+| Start | The animated [logo](#logo), `?` How to play, Start Game, `¤` Options, Shop, the player's name (opens Profiles), Achievements with how many are unlocked |
 | Shop | Points, skins, shapes and trails, with the cube wearing them beside it. See [Skins, shapes & trails](cosmetics.md#shop). |
 | Achievements | All nine, the unlocked ones in yellow. See [Achievements](../mechanics/achievements.md). |
 | Profiles | Four slots with name, points and best score; rename, delete. See [Profiles & points](../mechanics/profiles-and-points.md). |
@@ -78,6 +78,11 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 | Results | Score, best score (or "New best!"), distance, points to spend, Restart, Menu |
 
 See [Run flow](../mechanics/run-flow.md) for how they connect.
+
+## Logo
+Bold warped letters that say one thing while waves of blue, green and red pull the eye elsewhere: the same argument between word and color as the game. In the menu the waves spread outward without end and the letters sway. It shrinks to fit above the buttons.
+
+The letters are drawn by `store/logo/make_logo.py`, which also makes the still versions for stores.
 
 ## Any screen
 Designed for 1600 × 900, or 900 × 1600 upright. It scales with the window and is larger on touchscreens. On an upright phone the word moves below the score. When space is tight, margins and chips shrink. On phones the interface also stays clear of notches and system bars.
