@@ -18,13 +18,12 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 | Q1 | What is new in stage 4? | It has a gate but reuses stage 3's blocks and music. See [Stage 4](stages/stage-4.md). |
 | Q2 | Should Color Clear be this rare? | One spot in one block. See [Color Clear](pickups/color-clear.md). |
 | Q3 | Should speed have a limit? | It grows with score and never stops. See [Speed ramp](mechanics/speed-ramp.md). |
-| Q4 | Save the best score and volume? | Only the easier colors switch is saved now, in `user://settings.cfg`. |
 | Q5 | How do players learn the power-ups? | How to play doesn't mention Match, Clear, Double Jump or Flight. |
 | Q6 | Should random colors be checked for fairness? | Each obstacle rolls on its own. |
 | Q7 | Pounding obstacle: solid part and shape don't line up at the top | They are animated separately. See [Pounding obstacle](obstacles/vmoving-obstacle.md). |
 | Q8 | What should Double Jump do while hovering? | From the code: the extra jump's upward speed is kept while hovering, so the cube would float too high until Flight ends. Not tried in the game. |
 | Q9 | Is the thinner red outline on purpose? | See [Materials & shaders](tech/materials-and-shaders.md#tuning). |
-| Q10 | Platforms besides web? | Export presets exist for desktop and iOS. See [Export](tech/export.md). |
+| Q10 | Platforms besides web? | Decided: iPhone, Android and Steam. Presets for phones exist but nothing has been built or tested on one. See [Export](tech/export.md). |
 | Q11 | Gamepad support? | No bindings yet. See [Input map](tech/input-map.md). |
 | Q12 | Audience, references and pillars | The pillars in the [hub](../GDD.md#1-pitch) were read from the design, not chosen by the author. |
 
@@ -34,6 +33,8 @@ Older entries come from the commit history; the reasons are as given there.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-25 | Free release on the App Store, Google Play and Steam. Coins unlock skins and trails; phones also sell coin packs, Steam sells one supporter DLC. No ads | Cosmetics keep the game fair; Steam does not allow reward ads |
+| 2026-12-25 | Best score and volumes are saved, with a separate best for easier colors (was Q4) | The two modes' scores don't compare |
 | 2026-12-25 | The first version of the game is back as a mode in Options, off by default | See [Easier colors](mechanics/true-and-false-color.md#easier-colors) |
 | 2026-12-25 | GDD split into one file per mechanic, obstacle, pickup and stage; every number names its source | Easier to edit and query; `tools/gdd_check.gd` catches drift |
 | 2026-12-25 | Color Match reaches a set distance instead of a number of blocks, and is rarer | It was too strong. See [Color Match](pickups/color-match.md) |

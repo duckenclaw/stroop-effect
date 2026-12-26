@@ -15,6 +15,10 @@ const MIN_UI_SCALE := 0.7
 const MIN_LAYOUT_SIZE := 440.0
 ## Below this much room on the shorter side, margins shrink to leave it to the content.
 const COMPACT_SIZE := 890.0
+## Kept between the interface and a notch, rounded corner or system bar.
+const SAFE_AREA_GAP := 8.0
+## Turning a phone upside down moves the notch without changing the window's size, so look again.
+const SAFE_AREA_CHECK_TIME := 0.5
 
 @onready var margins: MarginContainer = $MarginContainer
 @onready var hud: Hud = $MarginContainer/HUD
@@ -34,6 +38,7 @@ static var _is_restarting := false
 
 var is_lost := false
 var is_started := false
+var _safe_area := Rect2i()
 
 ## TimedEffect -> its on-screen chip, so re-activating a running effect does not stack a second
 ## one. The chips free themselves when their effect expires.
@@ -46,6 +51,8 @@ func _ready():
 	touch_controls.exclusion_zones.append(hud.pause_button)
 	get_window().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
+	if OS.has_feature("mobile"):
+		_watch_safe_area()
 	if _is_restarting:
 		_is_restarting = false
 		_start.call_deferred(true)  # once the rest of the scene is ready
@@ -65,11 +72,38 @@ func _fit_to_screen() -> void:
 		window.content_scale_factor = ui_scale / fit
 
 	var compact := minf(screen.x, screen.y) / ui_scale < COMPACT_SIZE
-	for side in ["left", "right"]:
-		margins.add_theme_constant_override("margin_" + side, 32 if compact else 60)
-	for side in ["top", "bottom"]:
-		margins.add_theme_constant_override("margin_" + side, 16 if compact else 40)
+	var across := 32.0 if compact else 60.0
+	var along := 16.0 if compact else 40.0
+	var insets := Vector4.ZERO
+	if OS.has_feature("mobile"):
+		_safe_area = DisplayServer.get_display_safe_area()
+		insets = safe_insets(screen, _safe_area) / ui_scale
+	_set_margin("left", across, insets.x)
+	_set_margin("top", along, insets.y)
+	_set_margin("right", across, insets.z)
+	_set_margin("bottom", along, insets.w)
 	start_ui.set_compact(compact)
+
+func _set_margin(side: String, margin: float, inset: float) -> void:
+	var needed := inset + SAFE_AREA_GAP if inset > 0.0 else 0.0
+	margins.add_theme_constant_override("margin_" + side, ceili(maxf(margin, needed)))
+
+## What a notch or system bar covers on the left, top, right and bottom, in window pixels.
+static func safe_insets(screen: Vector2, safe: Rect2i) -> Vector4:
+	if not safe.has_area():
+		return Vector4.ZERO
+	var right := screen.x - safe.end.x
+	var bottom := screen.y - safe.end.y
+	return Vector4(safe.position.x, safe.position.y, right, bottom).max(Vector4.ZERO)
+
+func _watch_safe_area() -> void:
+	var timer := Timer.new()
+	timer.wait_time = SAFE_AREA_CHECK_TIME
+	timer.autostart = true
+	timer.timeout.connect(func() -> void:
+		if DisplayServer.get_display_safe_area() != _safe_area:
+			_fit_to_screen())
+	add_child(timer)
 
 ## Window pixels per interface pixel.
 func _ui_scale(screen: Vector2, fit: float) -> float:
@@ -98,6 +132,24 @@ func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel") and is_started and not is_lost:
 		player.set_paused(not player.is_paused)
 		get_viewport().set_input_as_handled()
+
+func _notification(what: int) -> void:
+	match what:
+		# A call, another app or another window. The player resumes when ready.
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
+			if is_started and not is_lost:
+				player.set_paused(true)
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			_go_back()
+
+## Android's back button or gesture: one step back from wherever the player is.
+func _go_back() -> void:
+	if is_lost:
+		get_tree().reload_current_scene()  # to the menu
+	elif is_started:
+		player.set_paused(not player.is_paused)
+	elif not start_ui.close_panel():
+		get_tree().quit()
 
 func restart():
 	_is_restarting = true
@@ -139,7 +191,8 @@ func _on_player_tint_changed(tint: Color):
 func _on_player_lose():
 	is_lost = true
 	hud.visible = false
-	lose_ui.show_results(hud.points_text, hud.distance_text)
+	var is_new_best := Settings.record_score(int(player.points))
+	lose_ui.show_results(hud.points_text, hud.distance_text, Settings.best_score, is_new_best)
 
 func _on_player_pause():
 	hud.visible = false

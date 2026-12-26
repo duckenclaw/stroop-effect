@@ -42,6 +42,21 @@ text = "5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="BestContainer" type="HBoxContainer" parent="ResultsContainer"]
+layout_mode = 2
+
+[node name="Best" type="Label" parent="ResultsContainer/BestContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Best: "
+
+[node name="Number" type="Label" parent="ResultsContainer/BestContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="DistanceContainer" type="HBoxContainer" parent="ResultsContainer" unique_id=1088358236]
 layout_mode = 2
 

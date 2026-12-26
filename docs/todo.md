@@ -1,6 +1,14 @@
 - [x] add collectible scene that randomly spawns certain collectibles with weighted distribution
-- [ ] vfx for special collectibles
-- [ ] add decorations to the sides of the terrain
+- [x] vfx for special collectibles
+- [x] add decorations to the sides of the terrain
 - [ ] create splitting paths
+- [ ] shield pickup
 - [x] main menu with seamless transition into the game
 - [ ] more textures to turn into (maybe stuff like iron, bacon, cheese and more weird ones)
+- [ ] screenshots for itch
+- [ ] gameplay video for itch
+- [ ] player profiles, leaderboard
+- [ ] tutorial on first launch
+- [ ] custom trails for player
+- [ ] custom shaders for player
+- [x] new game mode where the color change pickups get a predetermined color

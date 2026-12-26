@@ -34,9 +34,11 @@ What's set in `project.godot` and why.
 |---|---|---|
 | `run/main_scene` | `src/world.tscn` | The only scene |
 | `window/stretch/mode`, `aspect` | `canvas_items`, `expand` | Sharp interface at any size; `ui.gd` does the rest |
+| `window/handheld/orientation` | Sensor | Phones play upright or sideways |
+| `quit_on_go_back` | off | `ui.gd` decides what Android's back button does |
 | `rendering_method` | `gl_compatibility`, also on mobile | Needed for web |
 | `import_etc2_astc` | on | Textures for phones |
 | `[global_group]` | Five pickup groups | See [Architecture](architecture.md#groups) |
 | `[input]` | Four actions | See [Input map](input-map.md) |
 
-The project was last saved with Godot 4.8. The README still says 4.6 ([task](../../tasks/update-readme.md)).
+The project uses Godot 4.8 stable.

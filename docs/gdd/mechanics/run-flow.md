@@ -29,18 +29,21 @@ stateDiagram-v2
   Running --> Results: crash
   Results --> Running: Restart (no menu, no camera flight)
   Paused --> Running: Restart
+  Results --> Menu: Android back
 ```
 
 | State | What happens |
 |---|---|
-| **Menu** | Idle cube, intro music, Start / How to play / Options. Only shown on launch. |
+| **Menu** | Idle cube, intro music, Start / How to play / Options. Shown on launch, and after a crash with Android's back button. |
 | **Running** | The player can move, the track scrolls, the stage 1 track fades in |
 | **Paused** | Everything freezes together, including power-up timers and dissolves |
-| **Results** | Track stops, music cuts to a scratch, score and distance are shown |
+| **Results** | Track stops, music cuts to a scratch, score, best score and distance are shown |
 
 ## Rules
 - Restart works with the button, `R`, or `Enter` / `Space`. The button takes keyboard focus after `focus_delay`, so a jump pressed at the moment of a crash doesn't restart by accident.
-- Only the [easier colors](true-and-false-color.md#easier-colors) switch is saved. There is no best score, and volume resets on launch ([Q4](../decisions.md)).
+- The game pauses by itself when a call, another app or another window takes over. It never resumes by itself.
+- Android's back button goes one step back: closes an open panel, pauses or resumes a run, leaves the results for the menu, and quits from the menu.
+- The best score, the three volumes and the [easier colors](true-and-false-color.md#easier-colors) switch are saved. Easier colors have their own best score, since the scores don't compare.
 
 ## Tuning
 

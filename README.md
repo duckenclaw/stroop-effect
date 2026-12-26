@@ -1,6 +1,6 @@
 ## Project Overview
 
-**Stroop Effect** is a 3D endless runner game built with Godot 4.6. The core mechanic is color-matching: the player must aboud obstacles, but they can also destory obstacles with a color that matches the player's current color, creating a cognitive/visual challenge based on the Stroop's Effect.
+**Stroop Effect** is a 3D endless runner game built with Godot 4.8. The core mechanic is color-matching: the player must aboud obstacles, but they can also destory obstacles with a color that matches the player's current color, creating a cognitive/visual challenge based on the Stroop's Effect.
 
 ## Running the Game
 
@@ -19,7 +19,7 @@ godot --path . --headless
 ## Building
 
 Every target is driven by a preset in `export_presets.cfg`, exported by preset **name**. Building
-needs export templates whose version matches the editor exactly (currently `4.6.dev2`) -- install
+needs export templates whose version matches the editor exactly (currently `4.8.stable`) -- install
 them from the editor under *Editor -> Manage Export Templates*, or unpack the official `.tpz` into:
 
 - macOS: `~/Library/Application Support/Godot/export_templates/<version>/`

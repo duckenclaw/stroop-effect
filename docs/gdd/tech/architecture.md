@@ -61,7 +61,7 @@ Signals are connected in `src/world.tscn`.
 ## Autoloads
 `Game` finds the player, terrain, UI and camera for everyone else. It holds no game state: the score belongs to the player, the stage to the terrain.
 
-`Settings` holds the player's choices and saves them to `user://settings.cfg`.
+`Settings` holds the player's choices and best scores and saves them to `user://settings.cfg`.
 
 ## Groups
 `color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.
