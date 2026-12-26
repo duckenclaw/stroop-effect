@@ -17,6 +17,7 @@ params:
   compact_size: 890
   narrow_width: 800
   word_cycle: 3
+  safe_area_gap: 8
 source:
   badge_1: src/ui/hud.gd#MODIFIER_COLORS.0
   badge_2: src/ui/hud.gd#MODIFIER_COLORS.1
@@ -29,6 +30,7 @@ source:
   compact_size: src/ui/ui.gd#COMPACT_SIZE
   narrow_width: src/ui/hud.gd#NARROW_WIDTH
   word_cycle: src/ui/hud.gd#WORD_CYCLE_TIME
+  safe_area_gap: src/ui/ui.gd#SAFE_AREA_GAP
 code: [src/ui/ui.gd, src/ui/hud.gd, src/ui/start_ui.gd]
 status: prototype
 updated: 2026-12-25
@@ -69,12 +71,12 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 | How to play | Controls and five rules; easier colors leave out the fifth, "Only the word counts!". Power-ups aren't explained ([Q5](../decisions.md)). |
 | Options | Master, Music and SFX volume, [easier colors](../mechanics/true-and-false-color.md#easier-colors) on or off |
 | Pause | Resume, Restart |
-| Results | Score, distance, Restart |
+| Results | Score, best score (or "New best!"), distance, Restart |
 
 See [Run flow](../mechanics/run-flow.md) for how they connect.
 
 ## Any screen
-Designed for 1600 × 900, or 900 × 1600 upright. It scales with the window and is larger on touchscreens. On an upright phone the word moves below the score. When space is tight, margins and chips shrink.
+Designed for 1600 × 900, or 900 × 1600 upright. It scales with the window and is larger on touchscreens. On an upright phone the word moves below the score. When space is tight, margins and chips shrink. On phones the interface also stays clear of notches and system bars.
 
 | Number | Value | What it does | Where it lives |
 |---|---|---|---|
@@ -83,3 +85,4 @@ Designed for 1600 × 900, or 900 × 1600 upright. It scales with the window and 
 | `min_layout` | 440 | Never so large that less than this fits | [ui.gd](../../../src/ui/ui.gd) `MIN_LAYOUT_SIZE` |
 | `compact_size` | 890 | Shorter side below this: small margins | [ui.gd](../../../src/ui/ui.gd) `COMPACT_SIZE` |
 | `narrow_width` | 800 | Narrower than this and upright: the word moves down | [hud.gd](../../../src/ui/hud.gd) `NARROW_WIDTH` |
+| `safe_area_gap` | 8 | Room kept beside a notch or system bar | [ui.gd](../../../src/ui/ui.gd) `SAFE_AREA_GAP` |

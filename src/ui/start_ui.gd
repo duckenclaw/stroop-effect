@@ -45,7 +45,7 @@ func _ready() -> void:
 	for slider_name in SLIDER_BUSES:
 		var bus: int = SLIDER_BUSES[slider_name]
 		# Convert the bus volume from decibels to the sliders' 0-100 range.
-		sliders.get_node(slider_name).value = db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0
+		sliders.get_node(slider_name).set_value_no_signal(db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0)
 	tutorial_label.resized.connect(_fit_tutorial_text)
 	easier_colors_button.button_pressed = Settings.easier_colors
 	easier_colors_button.toggled.connect(func(on: bool) -> void: Settings.easier_colors = on)
@@ -123,6 +123,12 @@ func _on_options_button_pressed() -> void:
 func _on_options_back_pressed() -> void:
 	_show_panel(null)
 
+## Goes back to the menu. False if no panel was open.
+func close_panel() -> bool:
+	var was_open := tutorial_panel.visible or options_panel.visible
+	_show_panel(null)
+	return was_open
+
 ## Opens one panel over the menu, or goes back to the menu with null.
 func _show_panel(panel: PanelContainer) -> void:
 	tutorial_panel.visible = panel == tutorial_panel
@@ -131,4 +137,4 @@ func _show_panel(panel: PanelContainer) -> void:
 		item.visible = panel == null
 
 func _on_volume_changed(value: float, bus: int) -> void:
-	AudioServer.set_bus_volume_db(bus, linear_to_db(value / 100.0))
+	Settings.set_volume(bus, value / 100.0)

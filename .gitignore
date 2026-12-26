@@ -17,3 +17,10 @@ build/*
 .obsidian/plugins/obsidian-git/data.json
 .obsidian/plugins/obsidian-git/obsidian_askpass.sh
 .trash/
+
+# The Android build template Godot unpacks, and signing keys
+/android/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision

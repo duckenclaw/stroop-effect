@@ -20,6 +20,7 @@ The design view of the controls is in the [hub](../../GDD.md#4-controls). This p
 | `jump` | Space, W, ↑ | Swipe up, tap | [Jump](../mechanics/jump.md), [Flight](../pickups/flight.md) |
 | `slam` | S, ↓ | Swipe down | [Slam](../mechanics/slam.md) |
 | `ui_cancel` | Esc | Pause button | Pause (Godot built-in) |
+| — | Android back | — | One step back; handled in `ui.gd` ([Run flow](../mechanics/run-flow.md#rules)) |
 | — | R | Restart button | Restart after a crash; read directly in `ui.gd` |
 
 - Keys are **physical**, so they stay in the same place on any keyboard layout.

@@ -146,7 +146,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 
 **Playable:** everything on this page, from menu to restart, on keyboard and touch.
 
-**Not there yet:** content for stage 4, saving scores, gamepad, a tutorial for power-ups.
+**Not there yet:** content for stage 4, gamepad, a tutorial for power-ups.
 
 **Out of scope:** story, multiplayer.
 
