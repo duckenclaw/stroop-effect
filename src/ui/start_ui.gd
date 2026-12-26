@@ -10,7 +10,7 @@ signal game_start_requested
 @onready var achievements_panel: AchievementsPanel = $MarginContainer/AchievementsPanel
 @onready var profile_button: Button = $MarginContainer/MenuContainer/MoreButtons/ProfileButton
 @onready var achievements_button: Button = $MarginContainer/MenuContainer/AchievementsButton
-@onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
+@onready var logo: TextureRect = $MarginContainer/Logo
 @onready var signature_label: Label = $MarginContainer/MenuContainer/SignatureLabel
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 @onready var easier_colors_button: Button = $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow/Button
@@ -37,9 +37,11 @@ const RAINBOW_COLORS = [
 	Color(0.5, 0.0, 1.0),      # Purple
 ]
 
-const TITLE_TEXT = "STROOP EFFECT"
-const TITLE_SHIFT := 0.15  # Seconds per color shift on the title
-const BUTTON_SHIFT := 0.08  # Buttons cycle faster than the title
+const BUTTON_SHIFT := 0.08  # Seconds per color shift on the selected button
+
+## The logo is at most this large, and smaller when there is less room above the buttons.
+const LOGO_SIZE := Vector2(560, 276)
+const LOGO_GAP := 8.0
 
 const TUTORIAL_FONT_MAX := 24
 const TUTORIAL_FONT_MIN := 14
@@ -51,9 +53,7 @@ const FALSE_COLOR_RULE := "\n5. Only the word counts! The color of the word and 
 ## volumes; the value_changed connections in start_ui.tscn carry the same index as a bind.
 const SLIDER_BUSES := {"MasterSlider": 0, "MusicSlider": 1, "SFXSlider": 2}
 
-## One clock drives both rainbows; they just read it at different rates.
 var _elapsed := 0.0
-var _title_step := -1
 
 func _ready() -> void:
 	var sliders := $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer
@@ -68,6 +68,7 @@ func _ready() -> void:
 	_show_game_mode()
 	Profiles.changed.connect(_show_profile)
 	_show_profile()
+	resized.connect(_fit_logo)
 	UiFocus.grab.call_deferred(_start_button)
 
 func _show_profile() -> void:
@@ -89,6 +90,16 @@ func set_compact(compact: bool) -> void:
 	achievements_panel.set_compact(compact)
 	_set_margins(achievements_panel.get_node(^"MarginContainer"), [20, 12] if compact else [80, 40])
 	options_panel.get_node(^"MarginContainer/VBoxContainer").add_theme_constant_override("separation", 8 if compact else 20)
+	_fit_logo()
+
+func _fit_logo() -> void:
+	var margins: MarginContainer = $MarginContainer
+	var room := size - Vector2(
+		margins.get_theme_constant("margin_left") + margins.get_theme_constant("margin_right"),
+		margins.get_theme_constant("margin_top") + margins.get_theme_constant("margin_bottom"))
+	room.y -= menu_container.get_combined_minimum_size().y + LOGO_GAP
+	var fit := minf(1.0, minf(room.x / LOGO_SIZE.x, room.y / LOGO_SIZE.y))
+	logo.custom_minimum_size = LOGO_SIZE * maxf(fit, 0.0)
 
 func _set_margins(container: MarginContainer, amounts: Array) -> void:
 	for side in ["left", "right"]:
@@ -105,25 +116,7 @@ func _fit_tutorial_text() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
-
-	# The title is BBCode, so only rebuild it when the color offset actually advances.
-	var step := int(_elapsed / TITLE_SHIFT)
-	if step != _title_step:
-		_title_step = step
-		_update_rainbow_text()
-
 	_update_button_colors()
-
-func _update_rainbow_text() -> void:
-	var bbcode_text = ""
-	for i in TITLE_TEXT.length():
-		var letter = TITLE_TEXT[i]
-		if letter == " ":
-			bbcode_text += " "  # Skip coloring spaces
-			continue
-		var color: Color = RAINBOW_COLORS[(i + _title_step) % RAINBOW_COLORS.size()]
-		bbcode_text += "[color=#%s]%s[/color]" % [color.to_html(false), letter]
-	title_label.text = bbcode_text
 
 ## Buttons answer is_hovered()/button_pressed themselves, so there is nothing to track between
 ## frames -- modulate is derived from the button's own state each frame.
@@ -170,7 +163,7 @@ func _show_panel(panel: PanelContainer) -> void:
 		if each.visible and each != panel:
 			closed = each
 		each.visible = each == panel
-	for item: Control in [menu_container, title_label]:
+	for item: Control in [menu_container, logo]:
 		item.visible = panel == null
 	if panel:
 		UiFocus.grab(_first_control(panel))

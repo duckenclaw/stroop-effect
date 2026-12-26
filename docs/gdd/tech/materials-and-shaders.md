@@ -40,6 +40,7 @@ Every colored object is drawn twice: a black shell for the outline (`outline-mat
 |---|---|
 | `outline` | Black outline |
 | `toon_cel` | Hard light bands, halftone dots, stepped highlight, rim |
+| `logo` | The [menu logo](../feel/hud-and-menus.md#logo), from a texture with distances to the letters |
 | `skin_hologram`, `skin_magma` | [Skins](../feel/cosmetics.md); they replace `toon_cel` inside the outline |
 | `dissolve` | [Dissolve](../feel/dissolve.md) |
 | `world` | Sky |
