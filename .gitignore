@@ -24,3 +24,7 @@ build/*
 *.jks
 *.p12
 *.mobileprovision
+
+# Local files
+CLAUDE.md
+.claude/
