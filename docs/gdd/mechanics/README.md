@@ -18,7 +18,7 @@ updated: 2026-12-26
 | [Scoring & streak](scoring-and-streak.md) | Progression | One point each, times a multiplier that runs out |
 | [Speed ramp](speed-ramp.md) | Progression | Faster with distance and with score |
 | [Profiles & points](profiles-and-points.md) | Progression | Who is playing, and what they earned |
-| [Achievements](achievements.md) | Progression | Nine goals across shop, stages and score |
+| [Achievements](achievements.md) | Progression | Ten goals across shop, stages and score |
 | [Terrain belt](terrain-belt.md) | World | How the endless track is put together |
 | [Touch controls](touch-controls.md) | Input | Swipes and taps |
 

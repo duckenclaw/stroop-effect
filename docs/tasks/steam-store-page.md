@@ -1,6 +1,6 @@
 ---
 type: task
-status: doing
+status: todo
 priority: 1
 area: art
 updated: 2026-12-26
@@ -9,6 +9,8 @@ updated: 2026-12-26
 # Steam store page
 
 Everything the page needs is in `store/steam/`; `store-page.md` there has the texts and says which image goes where.
+
+Waits until the game is tested and the trailer has footage and a scenario.
 
 ## Done when
 - [x] logo, store and library images

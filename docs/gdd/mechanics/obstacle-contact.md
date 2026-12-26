@@ -34,7 +34,7 @@ What happens when the cube touches an obstacle. The rules lean toward the player
 
 | Obstacle | How it is touched | Result |
 |---|---|---|
-| True color | Any way at all | **Take:** it [dissolves](../feel/dissolve.md) and [scores](scoring-and-streak.md) |
+| True color | Any way at all | **Take:** it [breaks](../feel/destruction.md) and [scores](scoring-and-streak.md) |
 | Other color | From the side, moving in | **Block:** the player is sent back to the free lane beside it |
 | Other color | Clipped while moving out of its way | Ignored |
 | Other color | On top | Safe to stand on |

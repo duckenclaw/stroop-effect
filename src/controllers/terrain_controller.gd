@@ -202,11 +202,11 @@ func _on_match_color(color_name: String):
 	for obstacle in _obstacles_ahead(color_match_range):
 		obstacle.set_color(color_name)
 
-## Dissolves the obstacles ahead that have the player's color, scoring each.
+## Breaks the obstacles ahead that have the player's color, scoring each.
 func _on_color_clear(color_name: String):
 	for obstacle in _obstacles_ahead(color_clear_range):
 		if obstacle.color_name == color_name:
-			obstacle.dissolve_from_center()
+			obstacle.destroy(Game.player.destruction, obstacle.bounds().get_center())
 			points_awarded.emit(1.0)
 
 ## Obstacles up to `reach` metres in front of the player, who is always at z = 0. Measured from the

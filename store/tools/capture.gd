@@ -2,7 +2,7 @@ extends SceneTree
 ## Plays the game and saves a frame at every moment worth showing, to pick screenshots from.
 ##
 ##   HOME=<empty folder> godot --path . --fixed-fps 60 --disable-vsync --script store/tools/capture.gd \
-##       -- <output folder> <seed> <start distance> <points> [skin shape trail]
+##       -- <output folder> <seed> <start distance> <points> [skin shape trail smash]
 ##
 ## A separate HOME keeps the real save files out of it.
 

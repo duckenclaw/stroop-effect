@@ -12,7 +12,7 @@ updated: 2026-12-26
 | [World look](world-look.md) | Visual | Dusk sky, track, scenery, world tint |
 | [Skins, shapes & trails](cosmetics.md) | Visual | Looks for the cube that never change its hue |
 | [Player effects](player-effects.md) | Visual | Trail, puffs, color burst |
-| [Dissolve](dissolve.md) | Visual | How obstacles burn away |
+| [Destruction effects](destruction.md) | Visual | How smashed obstacles break; chosen in the shop |
 | [Camera](camera.md) | Camera | Framing and shake |
 | [Audio](audio.md) | Audio | Music per stage, rising streak |
 | [HUD & menus](hud-and-menus.md) | UI | The word, score, power-ups, screens |

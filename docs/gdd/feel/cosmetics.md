@@ -46,7 +46,7 @@ updated: 2026-12-26
 
 # Skins, Shapes & Trails
 
-Looks for the cube, bought with [points](../mechanics/profiles-and-points.md). They change nothing about how the game plays.
+Looks for the cube, bought with [points](../mechanics/profiles-and-points.md). They change nothing about how the game plays. The shop also sells [destruction effects](destruction.md) for the blocks it smashes.
 
 > **The rule:** a cosmetic changes pattern, finish or shape, **never the hue**. The cube and its trail must show the [false color](../mechanics/true-and-false-color.md), or a skin would switch off the Stroop trick.
 
@@ -87,8 +87,9 @@ All trails are as long and as see-through as each other.
 Opened from the menu. The panel takes half the screen and the camera flies to the [shop view](camera.md), behind and beside the cube, so its trail is in view too.
 
 - Pointing at an item, or moving to it with the keyboard or a gamepad, tries it on, trail included. Leaving the shop takes off what isn't owned.
+- For a [destruction effect](destruction.md), blocks come at the cube and it smashes them.
 - Buying takes two presses: the first asks "Buy it?" or shows how many points are missing. A bought item is put on at once.
-- Pressing an owned item puts it on. What is worn is yellow.
+- Pressing an owned item puts it on. What is worn or in use is yellow.
 
 ## Tuning
 

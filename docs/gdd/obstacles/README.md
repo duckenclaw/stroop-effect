@@ -24,7 +24,7 @@ These hold for everything except the ramp.
 
 - **Color:** blue, green or red, picked at random when the [block](../mechanics/terrain-belt.md) is added. [Color Match](../pickups/color-match.md) can repaint it.
 - **Contact:** the right color is smashed, the wrong one blocks or kills. See [Obstacle contact](../mechanics/obstacle-contact.md).
-- **Smashed:** scores one point times the [multiplier](../mechanics/scoring-and-streak.md) and [dissolves](../feel/dissolve.md). From that moment nothing can touch it.
+- **Smashed:** scores one point times the [multiplier](../mechanics/scoring-and-streak.md) and [breaks](../feel/destruction.md). From that moment nothing can touch it.
 - **Two shapes:** a solid slab on top to stand on, and a hitbox for the body.
 - **Look:** boxy, with a black outline and comic shading. Round things are [pickups](../pickups/README.md).
 

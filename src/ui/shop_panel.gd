@@ -1,9 +1,9 @@
 class_name ShopPanel
 extends PanelContainer
-## Sells skins, shapes and trails for the points of the active profile.
+## Sells skins, shapes, trails and destruction effects for the points of the active profile.
 ##
 ## Pointing at an item, or moving to it with the keyboard or a gamepad, tries it on: the real cube
-## stands beside the panel with its trail running.
+## stands beside the panel with its trail running, and smashes blocks to show a destruction effect.
 
 signal closed
 
@@ -17,7 +17,8 @@ const TALL_SHIFT := Vector2(0.05, -1.0)
 ## The text shrinks until the longest one fits its button in a small window.
 const LONGEST_TEXT := "000 short"
 const FONT_MAX := 18
-const FONT_MIN := 11
+const FONT_MIN := 8
+const HEADING_FONT_MAX := 16
 const TEXT_MARGIN := 12.0
 
 @onready var _points_label: Label = $MarginContainer/Rows/Header/Points
@@ -25,11 +26,13 @@ const TEXT_MARGIN := 12.0
 	Cosmetics.SKIN: $MarginContainer/Rows/Items/Skins as VBoxContainer,
 	Cosmetics.SHAPE: $MarginContainer/Rows/Items/Shapes as VBoxContainer,
 	Cosmetics.TRAIL: $MarginContainer/Rows/Items/Trails as VBoxContainer,
+	Cosmetics.DESTRUCTION: $MarginContainer/Rows/Items/Smashes as VBoxContainer,
 }
 
 var _buttons: Dictionary = {}
 ## The item that was pressed once. Buying takes a second press.
 var _asked := ""
+var _smash_preview := SmashPreview.new()
 
 func _ready() -> void:
 	for id: String in Cosmetics.ITEMS:
@@ -41,6 +44,7 @@ func _ready() -> void:
 		button.mouse_entered.connect(_try_on.bind(id))
 		_lists[Cosmetics.ITEMS[id].kind].add_child(button)
 		_buttons[id] = button
+	add_child(_smash_preview)
 	_lists[Cosmetics.SKIN].resized.connect(_fit_text)
 	Profiles.changed.connect(_refresh)
 	visibility_changed.connect(_on_visibility_changed)
@@ -55,6 +59,7 @@ func _on_visibility_changed() -> void:
 		_refresh()
 		_fit()
 	elif Game.player and Game.camera:
+		_smash_preview.stop()
 		Game.camera.show_menu()
 		Game.player.wear_equipped()
 		Game.player.trail.clear()
@@ -73,6 +78,10 @@ func _fit() -> void:
 	size_flags_vertical = Control.SIZE_FILL if wide else Control.SIZE_SHRINK_END
 	Game.camera.show_shop(WIDE_SHIFT if wide else TALL_SHIFT)
 
+## Small windows have no room to spare between the columns.
+func set_compact(compact: bool) -> void:
+	$MarginContainer/Rows/Items.add_theme_constant_override("separation", 6 if compact else 14)
+
 func _fit_text() -> void:
 	var room: float = _lists[Cosmetics.SKIN].size.x - TEXT_MARGIN
 	var font := get_theme_default_font()
@@ -81,6 +90,10 @@ func _fit_text() -> void:
 		font_size -= 1
 	for button: Button in _buttons.values():
 		button.add_theme_font_size_override("font_size", font_size)
+	for list: VBoxContainer in _lists.values():
+		var heading: Label = list.get_child(0)
+		heading.clip_text = true  # or a long heading makes its column wider than the others
+		heading.add_theme_font_size_override("font_size", mini(font_size + 2, HEADING_FONT_MAX))
 
 func _refresh() -> void:
 	if not is_visible_in_tree():
@@ -98,7 +111,7 @@ func first_control() -> Control:
 func _state_of(id: String, profile: PlayerProfile, worn: bool) -> String:
 	var price: int = Cosmetics.ITEMS[id].price
 	if worn:
-		return "Wearing"
+		return "In use" if Cosmetics.ITEMS[id].kind == Cosmetics.DESTRUCTION else "Wearing"
 	if profile.owns(id):
 		return "Owned"
 	if id != _asked:
@@ -111,6 +124,10 @@ func _try_on(id: String) -> void:
 		_refresh()
 	Game.player.wear_equipped()
 	Game.player.wear(id)
+	if Cosmetics.ITEMS[id].kind == Cosmetics.DESTRUCTION:
+		_smash_preview.start()
+	else:
+		_smash_preview.stop()
 
 func _on_item_pressed(id: String) -> void:
 	if Profiles.active.owns(id):

@@ -46,6 +46,9 @@ var _pickup_handlers: Dictionary = {}
 ## The color of obstacles the player can smash. What the player looks like is up to its skin.
 var current_color = ""
 
+## How obstacles break. An id from Cosmetics.
+var destruction: String = Cosmetics.DEFAULTS[Cosmetics.DESTRUCTION]
+
 ## The run's score. Owned by the ScoreKeeper; forwarded because other systems ask the player.
 var points: float:
 	get: return score.points
@@ -115,6 +118,8 @@ func wear(id: String) -> void:
 			mesh.mesh = Cosmetics.shape_mesh(id)
 		Cosmetics.TRAIL:
 			trail.shape = item.ribbon
+		Cosmetics.DESTRUCTION:
+			destruction = id
 
 func _on_skin_material_changed(material: ShaderMaterial) -> void:
 	mesh.material_override = material
@@ -268,7 +273,7 @@ func _end_slam() -> void:
 static func _smooth(from: float, to: float, rate: float, delta: float) -> float:
 	return lerp(from, to, 1.0 - exp(-rate * delta))
 
-## Pausing the whole tree freezes physics, the obstacle dissolves and the camera shake together,
+## Pausing the whole tree freezes physics, the breaking obstacles and the camera shake together,
 ## which toggling only this node's physics never did. The UI drives it, because a paused player
 ## stops receiving input and so could not unpause itself.
 func set_paused(value: bool) -> void:
@@ -287,9 +292,13 @@ func _on_hitbox_area_entered(area):
 			_collect(area, _pickup_handlers[group])
 			return
 
+## The middle of the cube. The player's own position is at its feet.
+func middle() -> Vector3:
+	return global_position + Vector3(0.0, 0.5, 0.0)
+
 ## Shared by running into an obstacle and slamming onto it.
 func _destroy_obstacle(obstacle: Obstacle, bounce: bool) -> void:
-	obstacle.start_dissolve(global_position)
+	obstacle.destroy(destruction, middle())
 	if bounce:
 		velocity.y = JUMP_VELOCITY * SLAM_BOUNCE_MULTIPLIER
 		sfx.play(&"slam_jump")  # only the slam path bounces
