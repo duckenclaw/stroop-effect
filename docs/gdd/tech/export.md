@@ -5,7 +5,7 @@ type: tech
 tags: [gdd/tech]
 category: release
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Export
@@ -14,7 +14,8 @@ updated: 2026-12-25
 |---|---|---|
 | **Web** | `build/web/index.html` | Main target |
 | macOS | `build/macOS/stroop-effect.dmg` | Preset ready |
-| Windows, Linux | `builds/…` | Preset ready |
+| Windows | `build/windows/stroop-effect.exe` | Preset ready |
+| Linux | `build/linux/stroop-effect.x86_64` | Preset ready |
 | iOS | `build/ios/stroop-effect.ipa` | Preset ready; needs Xcode and a team ID. Not built yet |
 | Android | `build/android/stroop-effect.apk` | For testing on a phone. Builds (90 MB); not run on a phone yet |
 | Android Play Store | `build/android/stroop-effect.aab` | For Google Play. Not built yet |
