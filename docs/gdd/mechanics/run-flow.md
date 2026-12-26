@@ -24,7 +24,7 @@ Everything happens in one scene, `src/world.tscn`. There are no loading screens.
 stateDiagram-v2
   [*] --> Menu: launch
   Menu --> Running: Start (camera flies in)
-  Running --> Paused: Esc / pause button
+  Running --> Paused: Esc / Start / pause button
   Paused --> Running: Resume
   Running --> Results: crash
   Results --> Running: Restart (no menu, no camera flight)
@@ -41,8 +41,8 @@ stateDiagram-v2
 | **Results** | Track stops, music cuts to a scratch, score, best score, distance and points to spend are shown |
 
 ## Rules
-- Restart works with the button, `R`, or `Enter` / `Space`. The button takes keyboard focus after `focus_delay`, so a jump pressed at the moment of a crash doesn't restart by accident.
-- The game pauses by itself when a call, another app or another window takes over. It never resumes by itself.
+- Restart works with the button, `R`, or `Enter` / `Space`, or A on a gamepad. The button takes keyboard focus after `focus_delay`, so a jump pressed at the moment of a crash doesn't restart by accident.
+- The game pauses by itself when a call, another app or another window takes over, or a gamepad is unplugged. It never resumes by itself.
 - Android's back button goes one step back: closes an open panel, pauses or resumes a run, leaves the results for the menu, and quits from the menu.
 - Leaving a run early still pays its points. See [Profiles & points](profiles-and-points.md), also for what is saved.
 

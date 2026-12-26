@@ -15,7 +15,7 @@ player-perspective: 3rd person
 
 # Stroop Effect — Game Design Document
 
-*Working draft · v0.2 · 2026-12-25*
+*Working draft · v0.3 · 2026-12-26*
 
 This file is the hub. Details live in [`docs/gdd/`](gdd/): one file per [mechanic](gdd/mechanics/README.md), [obstacle](gdd/obstacles/README.md), [pickup](gdd/pickups/README.md) and [stage](gdd/stages/README.md), plus [look & feel](gdd/feel/README.md) and [technical](gdd/tech/README.md) pages. Each has YAML frontmatter with its numbers and where in the game they come from. Best viewed in Obsidian (open the repo root as a vault); see [Working on this GDD](gdd/_meta/README.md).
 
@@ -31,7 +31,7 @@ The name comes from the psychological effect: naming the ink of a word is hard w
 
 **Genre:** Endless runner / arcade score attack
 **Engine:** Godot 4.8 (GL Compatibility)
-**Platforms:** Web, with keyboard and touch; others TBD ([Q10](gdd/decisions.md))
+**Platforms:** Web now, Steam next, phones later ([Q10](gdd/decisions.md))
 **Audience:** TBD
 **References:** TBD
 **Pillars** *(read from the current design; to be confirmed, [Q12](gdd/decisions.md))*
@@ -59,13 +59,13 @@ No story, no characters. A dreamlike dusk with loud comic-book blocks in front. 
 
 ## 4. Controls
 
-| Action | Keyboard | Touch |
-|---|---|---|
-| Move one lane left / right | A / D or ← / → | Swipe left / right |
-| Jump | Space, W or ↑ | Swipe up or tap |
-| Slam (in the air) | S or ↓ | Swipe down |
-| Pause | Esc | Pause button |
-| Restart after a crash | R, Enter or Space | Restart button |
+| Action | Keyboard | Gamepad | Touch |
+|---|---|---|---|
+| Move one lane left / right | A / D or ← / → | D-pad or left stick | Swipe left / right |
+| Jump | Space, W or ↑ | A or D-pad up | Swipe up or tap |
+| Slam (in the air) | S or ↓ | X, D-pad or stick down | Swipe down |
+| Pause | Esc | Start | Pause button |
+| Restart after a crash | R, Enter or Space | A | Restart button |
 
 Details: [Touch controls](gdd/mechanics/touch-controls.md), [Input map](gdd/tech/input-map.md).
 
@@ -146,9 +146,9 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 
 ## 11. Current State
 
-**Playable:** everything on this page, from menu to restart, on keyboard and touch.
+**Playable:** everything on this page, from menu to restart, on keyboard, gamepad and touch.
 
-**Not there yet:** content for stage 4, gamepad, a tutorial for power-ups.
+**Not there yet:** content for stage 4, achievements, a tutorial for power-ups.
 
 **Out of scope:** story, multiplayer.
 

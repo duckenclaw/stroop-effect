@@ -42,6 +42,9 @@ func _refresh() -> void:
 			button.text = "+ New"
 	_name_edit.text = Profiles.active.name
 
+func first_control() -> Control:
+	return _slots.get_child(Profiles.active.slot - 1)
+
 func _save_name() -> void:
 	var new_name := _name_edit.text.strip_edges()
 	if new_name and new_name != Profiles.active.name:
