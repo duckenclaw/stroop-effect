@@ -4,7 +4,7 @@ name: Decisions & Open Questions
 type: reference
 tags: [gdd/reference]
 aliases: [Decision log, Open questions]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Decisions & Open Questions
@@ -33,6 +33,9 @@ Older entries come from the commit history; the reasons are as given there.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-26 | Steam comes first; phones wait | No phones to test on and little room on the development computer |
+| 2026-12-26 | Points scored in runs are the only currency, and are not for sale on Steam | Simple to understand: what you score is what you can spend. See [Profiles & points](mechanics/profiles-and-points.md) |
+| 2026-12-26 | Profiles own points and best scores; volumes and easier colors are shared | See [Profiles & points](mechanics/profiles-and-points.md) |
 | 2026-12-25 | Free release on the App Store, Google Play and Steam. Coins unlock skins and trails; phones also sell coin packs, Steam sells one supporter DLC. No ads | Cosmetics keep the game fair; Steam does not allow reward ads |
 | 2026-12-25 | Best score and volumes are saved, with a separate best for easier colors (was Q4) | The two modes' scores don't compare |
 | 2026-12-25 | The first version of the game is back as a mode in Options, off by default | See [Easier colors](mechanics/true-and-false-color.md#easier-colors) |

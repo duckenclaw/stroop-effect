@@ -21,7 +21,7 @@ source:
   clear_points: 'src/controllers/terrain_controller.gd#/points_awarded\.emit\(([\d.]+)\)/'
 code: [src/player/score_keeper.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Scoring & Streak
@@ -41,6 +41,8 @@ score += 1 × multiplier
 | Collecting any [pickup](../pickups/README.md) | 1 |
 
 Distance is shown but gives no points. Dodging gives nothing.
+
+Points also stay with the player after the run, to spend. See [Profiles & points](profiles-and-points.md).
 
 ## Multiplier
 - Starts at ×1. Each [Color Change](../pickups/color-change.md) adds `modifier_step`, up to `max_modifier`.

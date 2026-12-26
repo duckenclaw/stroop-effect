@@ -33,7 +33,7 @@ source:
   safe_area_gap: src/ui/ui.gd#SAFE_AREA_GAP
 code: [src/ui/ui.gd, src/ui/hud.gd, src/ui/start_ui.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # HUD & Menus
@@ -67,11 +67,12 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 
 | Screen | Content |
 |---|---|
-| Start | Rainbow title, `?` How to play, Start Game, `¤` Options |
+| Start | Rainbow title, `?` How to play, Start Game, `¤` Options, the player's name (opens Profiles) |
+| Profiles | Four slots with name, points and best score; rename, delete. See [Profiles & points](../mechanics/profiles-and-points.md). |
 | How to play | Controls and five rules; easier colors leave out the fifth, "Only the word counts!". Power-ups aren't explained ([Q5](../decisions.md)). |
 | Options | Master, Music and SFX volume, [easier colors](../mechanics/true-and-false-color.md#easier-colors) on or off |
-| Pause | Resume, Restart |
-| Results | Score, best score (or "New best!"), distance, Restart |
+| Pause | Resume, Restart, Menu |
+| Results | Score, best score (or "New best!"), distance, points to spend, Restart, Menu |
 
 See [Run flow](../mechanics/run-flow.md) for how they connect.
 

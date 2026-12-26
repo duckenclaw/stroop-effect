@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://de5fjgwgmdo2y"]
+[gd_scene load_steps=6 format=3 uid="uid://de5fjgwgmdo2y"]
 
 [ext_resource type="Theme" uid="uid://qjkwh61ilwvk" path="res://assets/resources/main-theme.tres" id="1_l4tyo"]
 [ext_resource type="Script" uid="uid://bwcyq8qinxnp2" path="res://src/ui/start_ui.gd" id="1_start_ui"]
 [ext_resource type="FontFile" uid="uid://bhcel1eb0ooi5" path="res://assets/PixeloidMono.ttf" id="2_lvrv4"]
+[ext_resource type="PackedScene" path="res://src/ui/profiles_panel.tscn" id="3_profiles"]
 
 [sub_resource type="Theme" id="Theme_8vcao"]
 
@@ -79,6 +80,17 @@ layout_mode = 2
 tooltip_text = "Options"
 theme_override_font_sizes/font_size = 56
 text = "¤"
+
+[node name="MoreButtons" type="HBoxContainer" parent="MarginContainer/MenuContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ProfileButton" type="Button" parent="MarginContainer/MenuContainer/MoreButtons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Profiles"
+text = "Player 1"
 
 [node name="SignatureLabel" type="Label" parent="MarginContainer/MenuContainer"]
 layout_mode = 2
@@ -200,6 +212,10 @@ theme = SubResource("Theme_8vcao")
 theme_override_fonts/font = ExtResource("2_lvrv4")
 text = "Back"
 
+[node name="ProfilesPanel" parent="MarginContainer" instance=ExtResource("3_profiles")]
+visible = false
+layout_mode = 2
+
 [connection signal="pressed" from="MarginContainer/MenuContainer/Buttons/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MarginContainer/MenuContainer/Buttons/HowToPlayButton" to="." method="_on_how_to_play_button_pressed"]
 [connection signal="pressed" from="MarginContainer/MenuContainer/Buttons/OptionsButton" to="." method="_on_options_button_pressed"]
@@ -208,3 +224,5 @@ text = "Back"
 [connection signal="value_changed" from="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/MusicSlider" to="." method="_on_volume_changed" binds=[1]]
 [connection signal="value_changed" from="MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/SFXSlider" to="." method="_on_volume_changed" binds=[2]]
 [connection signal="pressed" from="MarginContainer/OptionsPanel/MarginContainer/BackButton" to="." method="_on_options_back_pressed"]
+[connection signal="pressed" from="MarginContainer/MenuContainer/MoreButtons/ProfileButton" to="." method="_on_profile_button_pressed"]
+[connection signal="closed" from="MarginContainer/ProfilesPanel" to="." method="close_panel"]

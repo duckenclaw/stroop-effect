@@ -6,7 +6,7 @@ tags: [gdd/tech]
 aliases: [Code structure, Folder layout]
 category: code
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Architecture
@@ -49,7 +49,7 @@ Signals are connected in `src/world.tscn`.
 | Path | Contents |
 |---|---|
 | `src/world.tscn` | The one main scene |
-| `src/globals/` | `Game` and `Settings` autoloads, `ColorUtil` |
+| `src/globals/` | `Game`, `Settings` and `Profiles` autoloads, `PlayerProfile`, `ColorUtil` |
 | `src/player/` | Player and its parts: sensor, score, skin, sounds, trail, puffs, burst, ramp rider |
 | `src/controllers/` | Terrain, camera, music, world tint, warm-up |
 | `src/terrain/terrains/` | Blocks by stage, plus `special/` |
@@ -61,7 +61,9 @@ Signals are connected in `src/world.tscn`.
 ## Autoloads
 `Game` finds the player, terrain, UI and camera for everyone else. It holds no game state: the score belongs to the player, the stage to the terrain.
 
-`Settings` holds the player's choices and best scores and saves them to `user://settings.cfg`.
+`Settings` holds the choices every profile shares and saves them to `user://settings.cfg`.
+
+`Profiles` knows who is playing and saves what they earned. See [Profiles & points](../mechanics/profiles-and-points.md).
 
 ## Groups
 `color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.

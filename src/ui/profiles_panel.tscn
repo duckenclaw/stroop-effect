@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/profiles_panel.gd" id="1_profiles"]
+
+[node name="ProfilesPanel" type="PanelContainer"]
+script = ExtResource("1_profiles")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="MarginContainer/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Who is playing?"
+horizontal_alignment = 1
+
+[node name="Slots" type="GridContainer" parent="MarginContainer/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="Edit" type="HBoxContainer" parent="MarginContainer/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="NameEdit" type="LineEdit" parent="MarginContainer/Rows/Edit"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Name"
+
+[node name="DeleteButton" type="Button" parent="MarginContainer/Rows/Edit"]
+custom_minimum_size = Vector2(90, 56)
+layout_mode = 2
+text = "Delete"
+
+[node name="BackButton" type="Button" parent="MarginContainer/Rows/Edit"]
+custom_minimum_size = Vector2(90, 56)
+layout_mode = 2
+text = "Back"
+
+[connection signal="focus_exited" from="MarginContainer/Rows/Edit/NameEdit" to="." method="_on_name_edit_focus_exited"]
+[connection signal="text_submitted" from="MarginContainer/Rows/Edit/NameEdit" to="." method="_on_name_submitted"]
+[connection signal="pressed" from="MarginContainer/Rows/Edit/DeleteButton" to="." method="_on_delete_pressed"]
+[connection signal="pressed" from="MarginContainer/Rows/Edit/BackButton" to="." method="_on_back_pressed"]
