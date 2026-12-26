@@ -67,7 +67,8 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 
 | Screen | Content |
 |---|---|
-| Start | Rainbow title, `?` How to play, Start Game, `¤` Options, the player's name (opens Profiles) |
+| Start | Rainbow title, `?` How to play, Start Game, `¤` Options, Shop, the player's name (opens Profiles) |
+| Shop | Points, skins and trails, with the cube wearing them beside it. See [Skins & trails](cosmetics.md#shop). |
 | Profiles | Four slots with name, points and best score; rename, delete. See [Profiles & points](../mechanics/profiles-and-points.md). |
 | How to play | Controls and five rules; easier colors leave out the fifth, "Only the word counts!". Power-ups aren't explained ([Q5](../decisions.md)). |
 | Options | Master, Music and SFX volume, [easier colors](../mechanics/true-and-false-color.md#easier-colors) on or off |

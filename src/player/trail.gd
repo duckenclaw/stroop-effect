@@ -47,11 +47,12 @@ func set_tint(vivid: Color) -> void:
 
 ## Records one frame of history and redraws. Pumped by the player rather than run from this node's
 ## own _physics_process, so the trail stays frozen until the player's physics is enabled.
-func advance(delta: float) -> void:
+## `speed` is how fast the ground slides past, in m/s.
+func advance(delta: float, speed := Game.scroll_speed()) -> void:
 	# The player barely translates in world space -- the terrain scrolls past it instead. So
 	# recorded points are pushed backwards at the scroll speed, which is what turns the history
 	# into a streak trailing the player rather than a dot sitting under it.
-	var drift := Game.scroll_speed() * delta
+	var drift := speed * delta
 	for i in _points.size():
 		var point := _points[i]
 		point.z += drift

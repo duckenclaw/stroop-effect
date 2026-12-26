@@ -6,12 +6,13 @@ signal game_start_requested
 @onready var menu_container: VBoxContainer = $MarginContainer/MenuContainer
 @onready var options_panel: PanelContainer = $MarginContainer/OptionsPanel
 @onready var profiles_panel: ProfilesPanel = $MarginContainer/ProfilesPanel
+@onready var shop_panel: ShopPanel = $MarginContainer/ShopPanel
 @onready var profile_button: Button = $MarginContainer/MenuContainer/MoreButtons/ProfileButton
 @onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
 @onready var signature_label: Label = $MarginContainer/MenuContainer/SignatureLabel
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 @onready var easier_colors_button: Button = $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow/Button
-@onready var _panels: Array[PanelContainer] = [tutorial_panel, options_panel, profiles_panel]
+@onready var _panels: Array[PanelContainer] = [tutorial_panel, options_panel, profiles_panel, shop_panel]
 @onready var _shared_rules: String = tutorial_label.text
 
 # Rainbow color palette
@@ -71,6 +72,7 @@ func set_compact(compact: bool) -> void:
 	_set_margins(tutorial_panel.get_node(^"MarginContainer"), [24, 16] if compact else [50, 50])
 	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 6] if compact else [240, 40])
 	_set_margins(profiles_panel.get_node(^"MarginContainer"), [24, 16] if compact else [240, 40])
+	_set_margins(shop_panel.get_node(^"MarginContainer"), [20, 12] if compact else [40, 40])
 	options_panel.get_node(^"MarginContainer/VBoxContainer").add_theme_constant_override("separation", 8 if compact else 20)
 
 func _set_margins(container: MarginContainer, amounts: Array) -> void:
@@ -130,6 +132,9 @@ func _on_options_button_pressed() -> void:
 
 func _on_profile_button_pressed() -> void:
 	_show_panel(profiles_panel)
+
+func _on_shop_button_pressed() -> void:
+	_show_panel(shop_panel)
 
 func _on_options_back_pressed() -> void:
 	_show_panel(null)

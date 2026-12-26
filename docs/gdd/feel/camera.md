@@ -7,6 +7,8 @@ aliases: [Screen shake, Trauma]
 category: camera
 params:
   menu_position: [-2, 2, -2]
+  shop_position: [-2.3, 1.7, 3]
+  shop_time: 0.4
   gameplay_position: [0, 4, 4]
   gameplay_rotation: [-25, 0, 0]
   flight_time: 0.8
@@ -18,6 +20,8 @@ params:
   max_rotation: 3
 source:
   menu_position: src/controllers/camera_controller.gd#MENU_POSITION
+  shop_position: src/controllers/camera_controller.gd#SHOP_POSITION
+  shop_time: src/controllers/camera_controller.gd#SHOP_DURATION
   gameplay_position: src/controllers/camera_controller.gd#GAMEPLAY_POSITION
   gameplay_rotation: src/controllers/camera_controller.gd#GAMEPLAY_ROTATION
   flight_time: src/controllers/camera_controller.gd#TRANSITION_DURATION
@@ -29,12 +33,14 @@ source:
   max_rotation: src/controllers/camera_controller.gd#MAX_ROTATION
 code: [src/controllers/camera_controller.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Camera
 
 Behind and above the cube, looking down the track. On launch it sits in front of the cube for the menu, then flies into place.
+
+In the [shop](cosmetics.md#shop) it moves behind and beside the cube, so its trail is in view.
 
 ## Rules
 - A restart skips the flight.
@@ -54,6 +60,8 @@ Hits add *trauma*, which fades. The shake grows with its square, so small hits s
 | Number | Value | What it does | Where it lives |
 |---|---|---|---|
 | `menu_position` | [-2, 2, -2] | Where it sits in the menu (m) | [camera_controller.gd](../../../src/controllers/camera_controller.gd) `MENU_POSITION` |
+| `shop_position` | [-2.3, 1.7, 3] | Where it sits in the shop (m) | [camera_controller.gd](../../../src/controllers/camera_controller.gd) `SHOP_POSITION` |
+| `shop_time` | 0.4 | Move to the shop and back (s) | [camera_controller.gd](../../../src/controllers/camera_controller.gd) `SHOP_DURATION` |
 | `gameplay_position` | [0, 4, 4] | Where it sits in a run (m) | [camera_controller.gd](../../../src/controllers/camera_controller.gd) `GAMEPLAY_POSITION` |
 | `gameplay_rotation` | [-25, 0, 0] | Tilt in a run (degrees) | [camera_controller.gd](../../../src/controllers/camera_controller.gd) `GAMEPLAY_ROTATION` |
 | `flight_time` | 0.8 | Move from menu to run (s) | [camera_controller.gd](../../../src/controllers/camera_controller.gd) `TRANSITION_DURATION` |

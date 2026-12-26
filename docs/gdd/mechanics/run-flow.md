@@ -35,7 +35,7 @@ stateDiagram-v2
 
 | State | What happens |
 |---|---|
-| **Menu** | Idle cube, intro music, Start / How to play / Options. Shown on launch, and through the Menu button. |
+| **Menu** | Idle cube, intro music, Start / How to play / Options / Shop / Profiles. Shown on launch, and through the Menu button. |
 | **Running** | The player can move, the track scrolls, the stage 1 track fades in |
 | **Paused** | Everything freezes together, including power-up timers and dissolves |
 | **Results** | Track stops, music cuts to a scratch, score, best score, distance and points to spend are shown |
