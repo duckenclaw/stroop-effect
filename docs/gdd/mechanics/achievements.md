@@ -22,13 +22,14 @@ updated: 2026-12-26
 
 # Achievements
 
-Nine goals that point at everything the game has: the [shop](../feel/cosmetics.md#shop), the [stages](../stages/README.md) and the [score](scoring-and-streak.md).
+Ten goals that point at everything the game has: the [shop](../feel/cosmetics.md#shop), the [stages](../stages/README.md) and the [score](scoring-and-streak.md).
 
 | Name | For | Id |
 |---|---|---|
 | Fresh Paint | First skin bought | `first_skin` |
 | In Good Shape | First shape bought | `first_shape` |
 | Leave a Mark | First trail bought | `first_trail` |
+| Clean Break | First [destruction effect](../feel/destruction.md) bought | `first_destruction` |
 | Warmed Up | Reaching the end of stage 1 | `stage_1` |
 | Eyes Open | Reaching the end of stage 2 | `stage_2` |
 | Beyond Belief | Reaching the end of stage 3 | `stage_3` |
@@ -45,7 +46,7 @@ Nine goals that point at everything the game has: the [shop](../feel/cosmetics.m
 - Items and best scores from before achievements existed count. Stages don't, because profiles never recorded them.
 
 ## Showing them
-A yellow box names each new one with a sound, one after another. During a run it is in the bottom corner, away from the color word. Everywhere else it is in the top corner, away from the buttons. The [menu](../feel/hud-and-menus.md#menus) lists all nine and counts the unlocked ones.
+A yellow box names each new one with a sound, one after another. During a run it is in the bottom corner, away from the color word. Everywhere else it is in the top corner, away from the buttons. The [menu](../feel/hud-and-menus.md#menus) lists all ten and counts the unlocked ones.
 
 ## Tuning
 

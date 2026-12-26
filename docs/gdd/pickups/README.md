@@ -11,7 +11,7 @@ updated: 2026-12-25
 |---|---|---|
 | [Color Change](color-change.md) | Color | New true and false color, multiplier up |
 | [Color Match](color-match.md) | Color | Obstacles just ahead take the player's color |
-| [Color Clear](color-clear.md) | Color | Dissolves the player's color ahead, for points |
+| [Color Clear](color-clear.md) | Color | Breaks the player's color ahead, for points |
 | [Double Jump](double-jump.md) | Power-up | One extra jump in the air |
 | [Flight](flight.md) | Power-up | Jumping hovers |
 

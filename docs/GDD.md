@@ -100,7 +100,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 |---|---|
 | [Color Change](gdd/pickups/color-change.md) | New true and false color, multiplier up |
 | [Color Match](gdd/pickups/color-match.md) | Obstacles just ahead take the player's color |
-| [Color Clear](gdd/pickups/color-clear.md) | Dissolves the player's color ahead, for points |
+| [Color Clear](gdd/pickups/color-clear.md) | Breaks the player's color ahead, for points |
 | [Double Jump](gdd/pickups/double-jump.md) | One extra jump in the air, for a while |
 | [Flight](gdd/pickups/flight.md) | Jumping hovers, for a while |
 
@@ -126,7 +126,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | Track | Endless belt of hand-made blocks in random order | [terrain-belt.md](gdd/mechanics/terrain-belt.md) |
 | Stages | Four, each adding blocks and music (the fourth has nothing new yet) | [stages](gdd/stages/README.md) |
 | Profiles | Who is playing, their best scores and points to spend | [profiles-and-points.md](gdd/mechanics/profiles-and-points.md) |
-| Achievements | Nine, for the shop, the stages and the score | [achievements.md](gdd/mechanics/achievements.md) |
+| Achievements | Ten, for the shop, the stages and the score | [achievements.md](gdd/mechanics/achievements.md) |
 | A run | Menu → run → crash → instant restart | [run-flow.md](gdd/mechanics/run-flow.md) |
 
 ---
@@ -138,7 +138,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | World | Muted dusk sky and haze, tinted by the false color | [world-look.md](gdd/feel/world-look.md) |
 | Skins, shapes, trails, shop | Looks bought with points; they never change the hue | [cosmetics.md](gdd/feel/cosmetics.md) |
 | Player effects | Trail, puffs, color burst | [player-effects.md](gdd/feel/player-effects.md) |
-| Dissolve | Smashed obstacles burn away with a neon rim | [dissolve.md](gdd/feel/dissolve.md) |
+| Destruction effects | Smashed obstacles burn, fall into cubes or split in two; chosen in the shop | [destruction.md](gdd/feel/destruction.md) |
 | Camera | Fixed behind the cube, trauma-based shake | [camera.md](gdd/feel/camera.md) |
 | Audio | One track per stage, scores that rise in pitch | [audio.md](gdd/feel/audio.md) |
 | Interface | Black and white pixel style | [hud-and-menus.md](gdd/feel/hud-and-menus.md) |

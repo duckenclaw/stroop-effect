@@ -28,17 +28,17 @@ Playing safe scores nothing. Smash blocks and grab pickups to earn points, chang
 [h2]Bend the track[/h2]
 [list]
 [*]Slam down on a block of your color and bounce high into the air
-[*]Paint the blocks ahead in your color, or dissolve them for points
+[*]Paint the blocks ahead in your color, or destroy them for points
 [*]Double jump, or fly over the chaos for a while
 [/list]
 
 [h2]Make it yours[/h2]
-Points you score are the only currency. Spend them on skins, shapes and trails: a magma ball with a trail of pixels, if you like. Looks never make the game easier.
+Points you score are the only currency. Spend them on skins, shapes, trails and ways to break a block: a magma ball that slices everything in two, if you like. Looks never make the game easier.
 
 [h2]Also in the game[/h2]
 [list]
 [*]An endless track of hand-made blocks in random order, with new blocks and music as you get further
-[*]Nine achievements
+[*]Ten achievements
 [*]Four player profiles, each with its own scores and shop items
 [*]Easier Colors: a mode where your cube tells the truth
 [*]Keyboard and gamepad, menus included

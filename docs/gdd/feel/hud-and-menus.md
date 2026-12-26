@@ -69,8 +69,8 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 | Screen | Content |
 |---|---|
 | Start | The animated [logo](#logo), `?` How to play, Start Game, `¤` Options, Shop, the player's name (opens Profiles), Achievements with how many are unlocked |
-| Shop | Points, skins, shapes and trails, with the cube wearing them beside it. See [Skins, shapes & trails](cosmetics.md#shop). |
-| Achievements | All nine, the unlocked ones in yellow. See [Achievements](../mechanics/achievements.md). |
+| Shop | Points, skins, shapes, trails and [destruction effects](destruction.md), with the cube trying them beside it. See [Skins, shapes & trails](cosmetics.md#shop). |
+| Achievements | All ten, the unlocked ones in yellow. See [Achievements](../mechanics/achievements.md). |
 | Profiles | Four slots with name, points and best score; rename, delete. See [Profiles & points](../mechanics/profiles-and-points.md). |
 | How to play | Controls and five rules; easier colors leave out the fifth, "Only the word counts!". Power-ups aren't explained ([Q5](../decisions.md)). |
 | Options | Master, Music and SFX volume, [easier colors](../mechanics/true-and-false-color.md#easier-colors) on or off |

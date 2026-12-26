@@ -22,7 +22,7 @@ updated: 2026-12-25
 Wipes the player's color off the track ahead.
 
 ## Effect
-- Dissolves every obstacle of the player's *true* color up to `range` ahead, from the inside out.
+- Breaks every obstacle of the player's *true* color up to `range` ahead, from the inside out, with the player's [destruction effect](../feel/destruction.md).
 - Each one scores a point times the [multiplier](../mechanics/scoring-and-streak.md).
 - Obstacles of other colors stay. It gives points, not safety.
 

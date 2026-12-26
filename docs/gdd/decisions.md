@@ -35,10 +35,12 @@ Older entries come from the commit history; the reasons are as given there.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-26 | Destruction effects are sold in the shop, and Color Clear uses them too. The first ones are Burn, Pixels and Slice | A new way to make the game your own. The old dissolve was slower than a fast track, so blocks hid the player. See [Destruction effects](feel/destruction.md) |
+| 2026-12-26 | Steam work waits until the game is tested and there is footage and a scenario for the trailer | The page needs both |
 | 2026-12-26 | Steam comes first; phones wait | No phones to test on and little room on the development computer |
 | 2026-12-26 | Points scored in runs are the only currency, and are not for sale on Steam | Simple to understand: what you score is what you can spend. See [Profiles & points](mechanics/profiles-and-points.md) |
 | 2026-12-26 | Shapes for the cube are sold in the shop; what the player touches stays the same | Looks must not make the game easier or harder. See [Shapes](feel/cosmetics.md#shapes) |
-| 2026-12-26 | Achievements for the first skin, shape and trail, the end of each stage, and 100, 500 and 1000 points | See [Achievements](mechanics/achievements.md) |
+| 2026-12-26 | Achievements for the first skin, shape, trail and destruction effect, the end of each stage, and 100, 500 and 1000 points | See [Achievements](mechanics/achievements.md) |
 | 2026-12-26 | New logo: warped letters in waves of the three colors, also animated in the menu | It should show the Stroop effect and be bold, abstract and trippy. See [Logo](feel/hud-and-menus.md#logo) |
 | 2026-12-26 | Full gamepad support, menus included | Expected on Steam, needed on Steam Deck. See [Input map](tech/input-map.md) |
 | 2026-12-26 | Skins and trails never change the hue | The cube has to show the false color. See [Skins, shapes & trails](feel/cosmetics.md) |

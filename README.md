@@ -15,11 +15,11 @@ The name comes from the [Stroop effect](https://en.wikipedia.org/wiki/Stroop_eff
 ## Highlights
 
 - **Endless track** built from hand-made blocks, in stages that add new blocks and music
-- **Pickups** that change your colour, repaint or dissolve what's ahead, and let you double jump or fly
-- **Profiles, a shop, skins, shapes and trails**, paid for only with points scored in runs
-- **Nine achievements** for the shop, the stages and the score
+- **Pickups** that change your colour, repaint or destroy what's ahead, and let you double jump or fly
+- **Profiles, a shop, skins, shapes, trails and destruction effects**, paid for only with points scored in runs
+- **Ten achievements** for the shop, the stages and the score
 - **Keyboard, gamepad and touch** controls, menus included
-- **Custom shaders** for outlines, comic shading, dissolves and the tinted world
+- **Custom shaders** for outlines, comic shading, three ways to destroy a block and the tinted world
 
 ## Controls
 

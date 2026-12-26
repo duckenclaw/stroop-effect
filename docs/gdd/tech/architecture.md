@@ -51,7 +51,7 @@ Signals are connected in `src/world.tscn`.
 | `src/world.tscn` | The one main scene |
 | `src/globals/` | `Game`, `Settings`, `Profiles` and `Achievements` autoloads, `PlayerProfile`, `ColorUtil` |
 | `src/player/` | Player and its parts: sensor, score, skin, sounds, trail, puffs, burst, ramp rider |
-| `src/cosmetics/` | `Cosmetics`: the list of skins, shapes and trails |
+| `src/cosmetics/` | `Cosmetics`: the list of everything in the shop. `Destruction`: plays the effect on a block |
 | `src/controllers/` | Terrain, camera, music, world tint, warm-up |
 | `src/terrain/terrains/` | Blocks by stage, plus `special/` |
 | `src/terrain/obstacles/`, `collectible/`, `scenery/` | What blocks are made of |
@@ -73,7 +73,7 @@ Signals are connected in `src/world.tscn`.
 `color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.
 
 ## Warm-up
-A shader is built the first time it is drawn, which freezes web builds for a moment. `warmup.gd` draws every effect once, too small to see, while the menu loads. **Anything with a new shader or particles that first appears during a run belongs in its `scenes` list in `world.tscn`.**
+A shader is built the first time it is drawn, which freezes web builds for a moment. `warmup.gd` draws every effect once, too small to see, while the menu loads. **Anything with a new shader or particles that first appears during a run belongs in its `scenes` list in `world.tscn`.** Skins and destruction effects are picked up from `Cosmetics`.
 
 ## Recipes
 **New pickup:** make a scene in `src/terrain/collectible/` with an `Area3D` in a new global group. Add a line to `_pickup_handlers` in `player.gd` and a handler. For a timed one use `TimedEffect.attach()`; the HUD chip comes for free. Put it in spawners and in the warm-up list. Then a page from the pickup template.
@@ -81,6 +81,8 @@ A shader is built the first time it is drawn, which freezes web builds for a mom
 **New obstacle:** copy one from `src/terrain/obstacles/`, keep the `Mesh`, `Collider` and `Hitbox/Collider` names, change the sizes. Place it in blocks. Then a page from the obstacle template.
 
 **New skin:** write a shader with a `base_color` uniform that only changes its brightness, and add a line to `ITEMS` in `cosmetics.gd`. The outline, the shop and the warm-up come for free. **New shape:** model it in Blender inside a 0.98 m cube with smooth normals, or the outline splits. Add it to `player_shapes.blend`, export with `export_glb.py`, and add a line to `ITEMS` with the object's name as id. **New trail:** a `Shape` in `trail.gd` and a line in `ITEMS`. Then add it to [Skins, shapes & trails](../feel/cosmetics.md).
+
+**New destruction effect:** a `.gdshaderinc` in `assets/resources/shaders/destruction/` with `move()`, `remains()` and `paint()`, which turn `progress` into a picture; `block.gdshaderinc` explains them. Add two short shaders that include it, one for the block and one for its outline, copied from `burn`. Then a line in `ITEMS` with `shader`, `outline` and `time`. With `halves` the block is drawn twice; with `debris` it is also filled with cubes. Then add it to [Destruction effects](../feel/destruction.md).
 
 **New achievement:** a line in `LIST` in `achievements.gd` with a `kind`, `stage` or `score`. The announcement and the menu come for free. Another sort of goal needs a rule in the same file and something that reports it. Then add it to [Achievements](../mechanics/achievements.md).
 

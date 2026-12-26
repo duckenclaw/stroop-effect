@@ -135,7 +135,7 @@ func _resolve(source: String, values: Dictionary) -> Variant:
 			return _from_scene(file, what)
 		"tres":
 			return load(path).get(what)
-		"gdshader":
+		"gdshader", "gdshaderinc":
 			var uniform := RegEx.create_from_string("uniform\\s+\\w+\\s+" + what + "\\b[^=;]*=\\s*([-\\d.]+)")
 			var match_ := uniform.search(FileAccess.get_file_as_string(path))
 			return match_.get_string(1).to_float() if match_ else null

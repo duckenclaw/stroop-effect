@@ -17,10 +17,10 @@ source:
   outline_blue: assets/resources/materials/outline-materials/blue.tres#shader_parameter/outline_thickness
   outline_green: assets/resources/materials/outline-materials/green.tres#shader_parameter/outline_thickness
   outline_red: assets/resources/materials/outline-materials/red.tres#shader_parameter/outline_thickness
-  shadow_threshold: assets/resources/shaders/toon_cel.gdshader#shadow_threshold
-  halftone_dot: assets/resources/shaders/toon_cel.gdshader#halftone_dot_size
-  highlight_strength: assets/resources/shaders/toon_cel.gdshader#highlight_strength
-  rim_strength: assets/resources/shaders/toon_cel.gdshader#rim_strength
+  shadow_threshold: assets/resources/shaders/toon_cel.gdshaderinc#shadow_threshold
+  halftone_dot: assets/resources/shaders/toon_cel.gdshaderinc#halftone_dot_size
+  highlight_strength: assets/resources/shaders/toon_cel.gdshaderinc#highlight_strength
+  rim_strength: assets/resources/shaders/toon_cel.gdshaderinc#rim_strength
 code: [src/globals/color_util.gd]
 status: prototype
 updated: 2026-12-26
@@ -42,7 +42,7 @@ Every colored object is drawn twice: a black shell for the outline (`outline-mat
 | `toon_cel` | Hard light bands, halftone dots, stepped highlight, rim |
 | `logo` | The [menu logo](../feel/hud-and-menus.md#logo), from a texture with distances to the letters |
 | `skin_hologram`, `skin_magma` | [Skins](../feel/cosmetics.md); they replace `toon_cel` inside the outline |
-| `dissolve` | [Dissolve](../feel/dissolve.md) |
+| `destruction/` | [Destruction effects](../feel/destruction.md); a pair for each, in place of `outline` and `toon_cel`. What differs between two blocks is set on their meshes, so the materials are shared |
 | `world` | Sky |
 | `track` | Ground |
 | `electric_field` | Stage gate |
@@ -55,10 +55,10 @@ Every colored object is drawn twice: a black shell for the outline (`outline-mat
 | `outline_blue` | 0.05 | Outline of blue objects (m) | [blue.tres](../../../assets/resources/materials/outline-materials/blue.tres) `shader_parameter/outline_thickness` |
 | `outline_green` | 0.05 | Outline of green objects (m) | [green.tres](../../../assets/resources/materials/outline-materials/green.tres) `shader_parameter/outline_thickness` |
 | `outline_red` | 0.03 | Outline of red objects (m) | [red.tres](../../../assets/resources/materials/outline-materials/red.tres) `shader_parameter/outline_thickness` |
-| `shadow_threshold` | 0.15 | Where shadow starts | [toon_cel.gdshader](../../../assets/resources/shaders/toon_cel.gdshader) `shadow_threshold` |
-| `halftone_dot` | 7 | Size of a halftone dot (pixels) | [toon_cel.gdshader](../../../assets/resources/shaders/toon_cel.gdshader) `halftone_dot_size` |
-| `highlight_strength` | 0.35 | Brightness of the highlight | [toon_cel.gdshader](../../../assets/resources/shaders/toon_cel.gdshader) `highlight_strength` |
-| `rim_strength` | 0.25 | Brightness of the rim | [toon_cel.gdshader](../../../assets/resources/shaders/toon_cel.gdshader) `rim_strength` |
+| `shadow_threshold` | 0.15 | Where shadow starts | [toon_cel.gdshaderinc](../../../assets/resources/shaders/toon_cel.gdshaderinc) `shadow_threshold` |
+| `halftone_dot` | 7 | Size of a halftone dot (pixels) | [toon_cel.gdshaderinc](../../../assets/resources/shaders/toon_cel.gdshaderinc) `halftone_dot_size` |
+| `highlight_strength` | 0.35 | Brightness of the highlight | [toon_cel.gdshaderinc](../../../assets/resources/shaders/toon_cel.gdshaderinc) `highlight_strength` |
+| `rim_strength` | 0.25 | Brightness of the rim | [toon_cel.gdshaderinc](../../../assets/resources/shaders/toon_cel.gdshaderinc) `rim_strength` |
 
 The red outline is thinner than the other two ([Q9](../decisions.md)).
 

@@ -37,7 +37,7 @@ score += 1 × multiplier
 | Event | Base points |
 |---|---|
 | Smashing an obstacle, by running or [slamming](slam.md) | 1 |
-| Each obstacle dissolved by [Color Clear](../pickups/color-clear.md) | 1 |
+| Each obstacle broken by [Color Clear](../pickups/color-clear.md) | 1 |
 | Collecting any [pickup](../pickups/README.md) | 1 |
 
 Distance is shown but gives no points. Dodging gives nothing.

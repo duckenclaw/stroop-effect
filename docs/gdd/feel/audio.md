@@ -52,7 +52,7 @@ A restart starts the stage 1 track at once, without a fade.
 | `score` | Obstacle smashed by the player |
 | `color_change` | Any pickup |
 
-Color Clear's dissolves are silent apart from the pickup itself. Menus have no sounds.
+What Color Clear breaks is silent apart from the pickup itself. Menus have no sounds.
 
 ## Rising streak
 Above a ×1 [multiplier](../mechanics/scoring-and-streak.md) each score sounds a step higher. It is a Shepard tone: two voices an octave apart fade into each other, so it seems to climb forever without getting shrill.
