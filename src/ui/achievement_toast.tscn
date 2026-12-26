@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/achievement_toast.gd" id="1_toast"]
+[ext_resource type="AudioStream" uid="uid://cv4b81xd1wrt1" path="res://assets/sound/color_change.wav" id="2_sound"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toast"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.88, 0.25, 1)
+
+[node name="AchievementToast" type="PanelContainer"]
+visible = false
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_toast")
+script = ExtResource("1_toast")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Achievement"
+
+[node name="Name" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 24
+text = "Name"
+
+[node name="Text" type="Label" parent="Rows"]
+layout_mode = 2
+text = "What for"
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sound")
+pitch_scale = 1.5
+bus = &"SFX"

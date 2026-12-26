@@ -126,6 +126,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | Track | Endless belt of hand-made blocks in random order | [terrain-belt.md](gdd/mechanics/terrain-belt.md) |
 | Stages | Four, each adding blocks and music (the fourth has nothing new yet) | [stages](gdd/stages/README.md) |
 | Profiles | Who is playing, their best scores and points to spend | [profiles-and-points.md](gdd/mechanics/profiles-and-points.md) |
+| Achievements | Nine, for the shop, the stages and the score | [achievements.md](gdd/mechanics/achievements.md) |
 | A run | Menu → run → crash → instant restart | [run-flow.md](gdd/mechanics/run-flow.md) |
 
 ---
@@ -148,7 +149,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 
 **Playable:** everything on this page, from menu to restart, on keyboard, gamepad and touch.
 
-**Not there yet:** content for stage 4, achievements, a tutorial for power-ups.
+**Not there yet:** content for stage 4, achievements on Steam, a tutorial for power-ups.
 
 **Out of scope:** story, multiplayer.
 

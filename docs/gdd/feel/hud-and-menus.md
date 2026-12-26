@@ -47,6 +47,7 @@ Stark black and white in a pixel font, the opposite of the world behind it. The 
 | Top center | **The color word**: names the [true color](../mechanics/true-and-false-color.md), written in the false one, or in a rainbow with [easier colors](../mechanics/true-and-false-color.md#easier-colors) |
 | Top left | Score with the multiplier badge, bar with the time left to keep it, stage and distance, bar with progress through the stage |
 | Right | A chip for each running power-up, with a countdown |
+| Bottom right | A new [achievement](../mechanics/achievements.md#showing-them), for a moment |
 | Top right | Pause button, only on touchscreens |
 
 The badge pops when the multiplier grows and gets a new color at each step. None of them is an obstacle color:
@@ -67,8 +68,9 @@ The badge pops when the multiplier grows and gets a new color at each step. None
 
 | Screen | Content |
 |---|---|
-| Start | Rainbow title, `?` How to play, Start Game, `¤` Options, Shop, the player's name (opens Profiles) |
+| Start | Rainbow title, `?` How to play, Start Game, `¤` Options, Shop, the player's name (opens Profiles), Achievements with how many are unlocked |
 | Shop | Points, skins, shapes and trails, with the cube wearing them beside it. See [Skins, shapes & trails](cosmetics.md#shop). |
+| Achievements | All nine, the unlocked ones in yellow. See [Achievements](../mechanics/achievements.md). |
 | Profiles | Four slots with name, points and best score; rename, delete. See [Profiles & points](../mechanics/profiles-and-points.md). |
 | How to play | Controls and five rules; easier colors leave out the fifth, "Only the word counts!". Power-ups aren't explained ([Q5](../decisions.md)). |
 | Options | Master, Music and SFX volume, [easier colors](../mechanics/true-and-false-color.md#easier-colors) on or off |

@@ -7,18 +7,21 @@ signal game_start_requested
 @onready var options_panel: PanelContainer = $MarginContainer/OptionsPanel
 @onready var profiles_panel: ProfilesPanel = $MarginContainer/ProfilesPanel
 @onready var shop_panel: ShopPanel = $MarginContainer/ShopPanel
+@onready var achievements_panel: AchievementsPanel = $MarginContainer/AchievementsPanel
 @onready var profile_button: Button = $MarginContainer/MenuContainer/MoreButtons/ProfileButton
+@onready var achievements_button: Button = $MarginContainer/MenuContainer/AchievementsButton
 @onready var title_label: RichTextLabel = $MarginContainer/TitleLabel
 @onready var signature_label: Label = $MarginContainer/MenuContainer/SignatureLabel
 @onready var tutorial_label: RichTextLabel = $MarginContainer/TutorialPanel/MarginContainer/VBoxContainer/TutorialLabel
 @onready var easier_colors_button: Button = $MarginContainer/OptionsPanel/MarginContainer/VBoxContainer/EasierColorsRow/Button
-@onready var _panels: Array[PanelContainer] = [tutorial_panel, options_panel, profiles_panel, shop_panel]
+@onready var _panels: Array[PanelContainer] = [tutorial_panel, options_panel, profiles_panel, shop_panel, achievements_panel]
 ## Panel -> the button that opens it, which is selected again when the panel closes.
 @onready var _openers: Dictionary[PanelContainer, Button] = {
 	tutorial_panel: $MarginContainer/MenuContainer/Buttons/HowToPlayButton,
 	options_panel: $MarginContainer/MenuContainer/Buttons/OptionsButton,
 	profiles_panel: profile_button,
 	shop_panel: $MarginContainer/MenuContainer/MoreButtons/ShopButton,
+	achievements_panel: achievements_button,
 }
 @onready var _start_button: Button = $MarginContainer/MenuContainer/Buttons/StartButton
 @onready var _shared_rules: String = tutorial_label.text
@@ -69,6 +72,7 @@ func _ready() -> void:
 
 func _show_profile() -> void:
 	profile_button.text = Profiles.active.name
+	achievements_button.text = "Achievements %d/%d" % [Achievements.count_unlocked(), Achievements.LIST.size()]
 
 func _show_game_mode() -> void:
 	easier_colors_button.text = "On" if Settings.easier_colors else "Off"
@@ -82,6 +86,8 @@ func set_compact(compact: bool) -> void:
 	_set_margins(options_panel.get_node(^"MarginContainer"), [24, 6] if compact else [240, 40])
 	_set_margins(profiles_panel.get_node(^"MarginContainer"), [24, 16] if compact else [240, 40])
 	_set_margins(shop_panel.get_node(^"MarginContainer"), [20, 12] if compact else [40, 40])
+	achievements_panel.set_compact(compact)
+	_set_margins(achievements_panel.get_node(^"MarginContainer"), [20, 12] if compact else [80, 40])
 	options_panel.get_node(^"MarginContainer/VBoxContainer").add_theme_constant_override("separation", 8 if compact else 20)
 
 func _set_margins(container: MarginContainer, amounts: Array) -> void:
@@ -145,6 +151,9 @@ func _on_profile_button_pressed() -> void:
 func _on_shop_button_pressed() -> void:
 	_show_panel(shop_panel)
 
+func _on_achievements_button_pressed() -> void:
+	_show_panel(achievements_panel)
+
 func _on_options_back_pressed() -> void:
 	_show_panel(null)
 
@@ -177,6 +186,8 @@ func _first_control(panel: PanelContainer) -> Control:
 			return options_panel.get_node(^"MarginContainer/VBoxContainer/MasterSlider")
 		profiles_panel:
 			return profiles_panel.first_control()
+		achievements_panel:
+			return achievements_panel.first_control()
 		_:
 			return shop_panel.first_control()
 

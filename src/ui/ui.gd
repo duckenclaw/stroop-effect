@@ -25,6 +25,7 @@ const SAFE_AREA_CHECK_TIME := 0.5
 @onready var lose_ui: LoseUI = $MarginContainer/LoseUI
 @onready var start_ui: Control = $MarginContainer/StartUI
 @onready var pause_ui: Control = $MarginContainer/PauseUI
+@onready var achievement_toast: AchievementToast = $MarginContainer/AchievementToast
 @onready var touch_controls: TouchControls = $TouchControls
 @onready var player: Player = Game.player
 @onready var terrain_controller: TerrainController = Game.terrain
@@ -40,6 +41,7 @@ var is_lost := false
 var is_started := false
 var _is_paid_out := false
 var _safe_area := Rect2i()
+var _is_compact := false
 
 ## TimedEffect -> its on-screen chip, so re-activating a running effect does not stack a second
 ## one. The chips free themselves when their effect expires.
@@ -48,6 +50,7 @@ var _chips: Dictionary = {}
 func _ready():
 	hud.set_points(0.0, 1.0)
 	hud.visible = false
+	hud.visibility_changed.connect(_place_toast)
 	start_ui.visible = true
 	touch_controls.exclusion_zones.append(hud.pause_button)
 	get_window().size_changed.connect(_fit_to_screen)
@@ -85,6 +88,11 @@ func _fit_to_screen() -> void:
 	_set_margin("right", across, insets.z)
 	_set_margin("bottom", along, insets.w)
 	start_ui.set_compact(compact)
+	_is_compact = compact
+	_place_toast()
+
+func _place_toast() -> void:
+	achievement_toast.place(hud.visible, _is_compact)
 
 func _set_margin(side: String, margin: float, inset: float) -> void:
 	var needed := inset + SAFE_AREA_GAP if inset > 0.0 else 0.0
@@ -210,6 +218,11 @@ func _on_pause_ui_resume():
 
 func _on_player_points_changed(total: float, modifier: float):
 	hud.set_points(total, modifier)
+	Achievements.report_score(int(total))
+
+## The gate into a stage is the end of the one before.
+func _on_stage_changed(stage: int) -> void:
+	Achievements.report_stage_end(stage - 1)
 
 func _on_player_color_changed(color_name: String):
 	hud.set_color_word(color_name)

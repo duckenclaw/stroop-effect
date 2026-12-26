@@ -26,6 +26,7 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 | Q10 | Platforms besides web? | Decided: iPhone, Android and Steam. Presets for phones exist but nothing has been built or tested on one. See [Export](tech/export.md). |
 | Q13 | Are the shop prices right? | First guesses; no real runs were measured. See [Skins, shapes & trails](feel/cosmetics.md). |
 | Q14 | Is a round player fine, when round means pickup? | The Ball is always at the same spot, so it is unlikely to be mistaken for one. See [Shapes](feel/cosmetics.md#shapes). |
+| Q15 | Should achievements count with easier colors? | They do now. Best scores are kept apart, so these could be too. See [Achievements](mechanics/achievements.md). |
 | Q12 | Audience, references and pillars | The pillars in the [hub](../GDD.md#1-pitch) were read from the design, not chosen by the author. |
 
 ## Decisions
@@ -37,6 +38,7 @@ Older entries come from the commit history; the reasons are as given there.
 | 2026-12-26 | Steam comes first; phones wait | No phones to test on and little room on the development computer |
 | 2026-12-26 | Points scored in runs are the only currency, and are not for sale on Steam | Simple to understand: what you score is what you can spend. See [Profiles & points](mechanics/profiles-and-points.md) |
 | 2026-12-26 | Shapes for the cube are sold in the shop; what the player touches stays the same | Looks must not make the game easier or harder. See [Shapes](feel/cosmetics.md#shapes) |
+| 2026-12-26 | Achievements for the first skin, shape and trail, the end of each stage, and 100, 500 and 1000 points | See [Achievements](mechanics/achievements.md) |
 | 2026-12-26 | Full gamepad support, menus included | Expected on Steam, needed on Steam Deck. See [Input map](tech/input-map.md) |
 | 2026-12-26 | Skins and trails never change the hue | The cube has to show the false color. See [Skins, shapes & trails](feel/cosmetics.md) |
 | 2026-12-26 | Profiles own points and best scores; volumes and easier colors are shared | See [Profiles & points](mechanics/profiles-and-points.md) |
