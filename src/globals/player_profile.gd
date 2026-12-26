@@ -55,6 +55,30 @@ func finish_run(score: int, easier_colors: bool) -> bool:
 	_file.set_value("scores", _score_key(easier_colors), score)
 	return true
 
+func owns(id: String) -> bool:
+	return Cosmetics.ITEMS[id].price == 0 or bool(_file.get_value("owned", id, false))
+
+## Pays for an item. False if it is owned already or costs too much.
+func buy(id: String) -> bool:
+	var price: int = Cosmetics.ITEMS[id].price
+	if owns(id) or price > points:
+		return false
+	points -= price
+	_file.set_value("owned", id, true)
+	return true
+
+## The id of the skin or trail being worn.
+func equipped(kind: String) -> String:
+	var id := str(_file.get_value("equipped", kind, Cosmetics.DEFAULTS[kind]))
+	# An item from a newer version of the game, or one that was never paid for.
+	if not Cosmetics.ITEMS.has(id) or Cosmetics.ITEMS[id].kind != kind or not owns(id):
+		return Cosmetics.DEFAULTS[kind]
+	return id
+
+func equip(id: String) -> void:
+	if owns(id):
+		_file.set_value("equipped", Cosmetics.ITEMS[id].kind, id)
+
 func save() -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)
 	var path := _path()

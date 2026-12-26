@@ -65,8 +65,10 @@ signal color_changed(color_name: String)
 signal tint_changed(tint: Color)
 
 func _ready():
-	skin.material_changed.connect(_on_skin_material_changed)
+	skin.body_material_changed.connect(_on_skin_material_changed)
 	skin.tint_changed.connect(_on_skin_tint_changed)
+	_wear_equipped()
+	Profiles.changed.connect(_wear_equipped)
 	change_color(ColorUtil.random_name())
 	Settings.easier_colors_changed.connect(func() -> void: change_color(current_color))
 	set_physics_process(false)  # Disable player processing until game starts
@@ -97,6 +99,18 @@ func change_color(target_color: String):
 	current_color = target_color
 	skin.show_for(current_color)
 	color_changed.emit(current_color)
+
+func _wear_equipped() -> void:
+	for kind: String in Cosmetics.DEFAULTS:
+		wear(Profiles.active.equipped(kind))
+
+## Shows a skin or trail without equipping it, for the shop's preview too.
+func wear(id: String) -> void:
+	var item: Dictionary = Cosmetics.ITEMS[id]
+	if item.kind == Cosmetics.SKIN:
+		skin.skin_id = id
+	else:
+		trail.shape = item.shape
 
 func _on_skin_material_changed(material: ShaderMaterial) -> void:
 	mesh.material_override = material

@@ -51,6 +51,7 @@ Signals are connected in `src/world.tscn`.
 | `src/world.tscn` | The one main scene |
 | `src/globals/` | `Game`, `Settings` and `Profiles` autoloads, `PlayerProfile`, `ColorUtil` |
 | `src/player/` | Player and its parts: sensor, score, skin, sounds, trail, puffs, burst, ramp rider |
+| `src/cosmetics/` | `Cosmetics`: the list of skins and trails |
 | `src/controllers/` | Terrain, camera, music, world tint, warm-up |
 | `src/terrain/terrains/` | Blocks by stage, plus `special/` |
 | `src/terrain/obstacles/`, `collectible/`, `scenery/` | What blocks are made of |
@@ -75,6 +76,8 @@ A shader is built the first time it is drawn, which freezes web builds for a mom
 **New pickup:** make a scene in `src/terrain/collectible/` with an `Area3D` in a new global group. Add a line to `_pickup_handlers` in `player.gd` and a handler. For a timed one use `TimedEffect.attach()`; the HUD chip comes for free. Put it in spawners and in the warm-up list. Then a page from the pickup template.
 
 **New obstacle:** copy one from `src/terrain/obstacles/`, keep the `Mesh`, `Collider` and `Hitbox/Collider` names, change the sizes. Place it in blocks. Then a page from the obstacle template.
+
+**New skin:** write a shader with a `base_color` uniform that only changes its brightness, and add a line to `ITEMS` in `cosmetics.gd`. The outline, the shop and the warm-up come for free. **New trail:** a `Shape` in `trail.gd` and a line in `ITEMS`. Then add both to [Skins & trails](../feel/cosmetics.md).
 
 **New color:** add an outline and a toon material with the same file name, add the name and tint to `ColorUtil`, and the material to `obstacle_materials` in `terrain_controller.tscn`.
 

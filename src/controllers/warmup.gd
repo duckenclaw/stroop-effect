@@ -23,7 +23,7 @@ func _ready() -> void:
 		for node in _drawables(instance):
 			_show(node)
 		instance.free()
-	for material in materials:
+	for material in materials + Cosmetics.warmup_materials():
 		var sample := MeshInstance3D.new()
 		sample.mesh = BoxMesh.new()
 		sample.material_override = material

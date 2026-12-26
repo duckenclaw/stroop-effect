@@ -10,6 +10,6 @@
 - [x] player profiles
 - [ ] leaderboard
 - [ ] tutorial on first launch
-- [ ] custom trails for player
-- [ ] custom shaders for player
+- [x] custom trails for player
+- [x] custom shaders for player
 - [x] new game mode where the color change pickups get a predetermined color

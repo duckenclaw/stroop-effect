@@ -23,7 +23,7 @@ source:
   rim_strength: assets/resources/shaders/toon_cel.gdshader#rim_strength
 code: [src/globals/color_util.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Materials & Shaders
@@ -40,6 +40,7 @@ Every colored object is drawn twice: a black shell for the outline (`outline-mat
 |---|---|
 | `outline` | Black outline |
 | `toon_cel` | Hard light bands, halftone dots, stepped highlight, rim |
+| `skin_hologram`, `skin_magma` | [Skins](../feel/cosmetics.md); they replace `toon_cel` inside the outline |
 | `dissolve` | [Dissolve](../feel/dissolve.md) |
 | `world` | Sky |
 | `track` | Ground |
