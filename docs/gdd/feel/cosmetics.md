@@ -64,6 +64,13 @@ Every skin keeps the black outline. Pickups that show the player's color stay pl
 
 All trails are as long and as see-through as each other.
 
+## Shop
+Opened from the menu. The panel takes half the screen and the camera flies to the [shop view](camera.md), behind and beside the cube, so its trail is in view too.
+
+- Pointing at an item, or moving to it with the keyboard or a gamepad, tries it on, trail included. Leaving the shop takes off what isn't owned.
+- Buying takes two presses: the first asks "Buy it?" or shows how many points are missing. A bought item is put on at once.
+- Pressing an owned item puts it on. The worn skin and trail are yellow.
+
 ## Tuning
 
 | Number | Value | What it does | Where it lives |

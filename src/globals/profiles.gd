@@ -41,6 +41,17 @@ func finish_run(score: int) -> bool:
 	save()
 	return is_new_best
 
+## Buys an item and puts it on. False if there aren't enough points.
+func buy(id: String) -> bool:
+	if not active.buy(id):
+		return false
+	wear(id)
+	return true
+
+func wear(id: String) -> void:
+	active.equip(id)
+	save()
+
 func save() -> void:
 	active.save()
 	changed.emit()

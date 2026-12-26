@@ -67,8 +67,8 @@ signal tint_changed(tint: Color)
 func _ready():
 	skin.body_material_changed.connect(_on_skin_material_changed)
 	skin.tint_changed.connect(_on_skin_tint_changed)
-	_wear_equipped()
-	Profiles.changed.connect(_wear_equipped)
+	wear_equipped()
+	Profiles.changed.connect(wear_equipped)
 	change_color(ColorUtil.random_name())
 	Settings.easier_colors_changed.connect(func() -> void: change_color(current_color))
 	set_physics_process(false)  # Disable player processing until game starts
@@ -100,7 +100,8 @@ func change_color(target_color: String):
 	skin.show_for(current_color)
 	color_changed.emit(current_color)
 
-func _wear_equipped() -> void:
+## Shows what the active profile has chosen.
+func wear_equipped() -> void:
 	for kind: String in Cosmetics.DEFAULTS:
 		wear(Profiles.active.equipped(kind))
 

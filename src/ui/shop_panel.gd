@@ -1,0 +1,107 @@
+class_name ShopPanel
+extends PanelContainer
+## Sells skins and trails for the points of the active profile.
+##
+## Pointing at an item, or moving to it with the keyboard or a gamepad, tries it on: the real cube
+## stands beside the panel with its trail running.
+
+signal closed
+
+const WORN_COLOR := Color(1.0, 0.88, 0.25)
+## The part of the screen the panel takes, on its left side or, held upright, at the bottom.
+const WIDE_SHARE := 0.5
+const TALL_SHARE := 0.5
+## Where the cube goes to stay in view: metres the camera moves away from it.
+const WIDE_SHIFT := Vector2(-1.6, 0.0)
+const TALL_SHIFT := Vector2(0.05, -1.0)
+
+@onready var _points_label: Label = $MarginContainer/Rows/Header/Points
+@onready var _lists := {
+	Cosmetics.SKIN: $MarginContainer/Rows/Items/Skins as VBoxContainer,
+	Cosmetics.TRAIL: $MarginContainer/Rows/Items/Trails as VBoxContainer,
+}
+
+var _buttons: Dictionary = {}
+## The item that was pressed once. Buying takes a second press.
+var _asked := ""
+
+func _ready() -> void:
+	for id: String in Cosmetics.ITEMS:
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(0, 58)
+		button.clip_text = true
+		button.pressed.connect(_on_item_pressed.bind(id))
+		button.focus_entered.connect(_try_on.bind(id))
+		button.mouse_entered.connect(_try_on.bind(id))
+		_lists[Cosmetics.ITEMS[id].kind].add_child(button)
+		_buttons[id] = button
+	Profiles.changed.connect(_refresh)
+	visibility_changed.connect(_on_visibility_changed)
+	get_parent_control().resized.connect(_fit)
+	set_physics_process(false)
+
+func _on_visibility_changed() -> void:
+	var shown := is_visible_in_tree()
+	set_physics_process(shown)
+	if shown:
+		_asked = ""
+		_refresh()
+		_fit()
+	elif Game.player and Game.camera:
+		Game.camera.show_menu()
+		Game.player.wear_equipped()
+		Game.player.trail.clear()
+
+## The run isn't moving yet, so the trail of the cube on show is driven from here.
+func _physics_process(delta: float) -> void:
+	Game.player.trail.advance(delta, Game.FALLBACK_SCROLL_SPEED)
+
+func _fit() -> void:
+	if not is_visible_in_tree():
+		return
+	var room := get_parent_control().size
+	var wide := room.x > room.y
+	custom_minimum_size = Vector2(room.x * WIDE_SHARE, 0.0) if wide else Vector2(0.0, room.y * TALL_SHARE)
+	size_flags_horizontal = Control.SIZE_SHRINK_BEGIN if wide else Control.SIZE_FILL
+	size_flags_vertical = Control.SIZE_FILL if wide else Control.SIZE_SHRINK_END
+	Game.camera.show_shop(WIDE_SHIFT if wide else TALL_SHIFT)
+
+func _refresh() -> void:
+	if not is_visible_in_tree():
+		return
+	var profile := Profiles.active
+	_points_label.text = "Points: %d" % profile.points
+	for id: String in _buttons:
+		var worn := profile.equipped(Cosmetics.ITEMS[id].kind) == id
+		_buttons[id].text = "%s\n%s" % [Cosmetics.ITEMS[id].name, _state_of(id, profile, worn)]
+		_buttons[id].modulate = WORN_COLOR if worn else Color.WHITE
+
+func _state_of(id: String, profile: PlayerProfile, worn: bool) -> String:
+	var price: int = Cosmetics.ITEMS[id].price
+	if worn:
+		return "Wearing"
+	if profile.owns(id):
+		return "Owned"
+	if id != _asked:
+		return "%d points" % price
+	return "Buy it?" if profile.points >= price else "%d short" % (price - profile.points)
+
+func _try_on(id: String) -> void:
+	if _asked and _asked != id:
+		_asked = ""
+		_refresh()
+	Game.player.wear_equipped()
+	Game.player.wear(id)
+
+func _on_item_pressed(id: String) -> void:
+	if Profiles.active.owns(id):
+		Profiles.wear(id)
+	elif _asked == id and Profiles.buy(id):
+		Game.player.sfx.play(&"color_change")
+	else:
+		_asked = id
+		_refresh()
+		_try_on(id)  # a tap has no hover before it
+
+func _on_back_pressed() -> void:
+	closed.emit()

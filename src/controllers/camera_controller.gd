@@ -6,6 +6,10 @@ const MENU_POSITION := Vector3(-2.0, 2.0, -2.0)
 const MENU_ROTATION := Vector3(-25.0, -135.0, 0.0)  # In degrees
 const GAMEPLAY_POSITION := Vector3(0.0, 4.0, 4.0)
 const GAMEPLAY_ROTATION := Vector3(-25.0, 0.0, 0.0)  # In degrees
+## In the shop, from behind and beside the cube, so that its trail is in view.
+const SHOP_POSITION := Vector3(-2.3, 1.7, 3.0)
+const SHOP_TARGET := Vector3(0.0, 0.4, 0.9)
+const SHOP_DURATION := 0.4
 const TRANSITION_DURATION := 0.8  # Smooth transition time in seconds
 
 # Screen shake constants
@@ -22,6 +26,7 @@ var base_rotation := Vector3.ZERO
 # the transition would fight it, and updating base_* up front made any trauma snap the camera
 # straight to the gameplay pose.
 var _is_transitioning := false
+var _menu_flight: Tween
 
 ## Half the track plus a margin, and the camera's distance to the player along its view direction.
 ## On a narrow (portrait) screen the view widens until this much track fits.
@@ -49,7 +54,28 @@ func _fit_track() -> void:
 	var needed := rad_to_deg(2.0 * atan(VISIBLE_HALF_WIDTH / PLAYER_DEPTH * size.y / size.x))
 	fov = maxf(_default_fov, needed)
 
+## Flies to the shop's view. `shift` moves the picture to keep the cube in view beside the panel.
+func show_shop(shift: Vector2) -> void:
+	var aim := Basis.looking_at(SHOP_TARGET - SHOP_POSITION).get_rotation_quaternion()
+	_fly_in_menu(SHOP_POSITION, aim, shift)
+
+func show_menu() -> void:
+	_fly_in_menu(MENU_POSITION, Quaternion.from_euler(MENU_ROTATION * PI / 180.0), Vector2.ZERO)
+
+func _fly_in_menu(to: Vector3, aim: Quaternion, shift: Vector2) -> void:
+	if _menu_flight:
+		_menu_flight.kill()
+	_menu_flight = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	_menu_flight.tween_property(self, "position", to, SHOP_DURATION)
+	_menu_flight.tween_property(self, "quaternion", aim, SHOP_DURATION)
+	_menu_flight.tween_property(self, "h_offset", shift.x, SHOP_DURATION)
+	_menu_flight.tween_property(self, "v_offset", shift.y, SHOP_DURATION)
+
 func transition_to_gameplay(is_restart: bool) -> void:
+	if _menu_flight:
+		_menu_flight.kill()
+	h_offset = 0.0
+	v_offset = 0.0
 	if is_restart:
 		position = GAMEPLAY_POSITION
 		rotation_degrees = GAMEPLAY_ROTATION
