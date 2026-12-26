@@ -1,6 +1,6 @@
 class_name PlayerProfile
 extends RefCounted
-## One player's progress: points to spend, best scores and what they own. Profiles decides which one
+## One player's progress: points to spend, best scores, achievements and what they own. Profiles decides which one
 ## is playing.
 ##
 ## Saved to user://profiles/<slot>.cfg. A save goes to a temporary file first and the one before is
@@ -57,6 +57,16 @@ func finish_run(score: int, easier_colors: bool) -> bool:
 
 func owns(id: String) -> bool:
 	return Cosmetics.ITEMS[id].price == 0 or bool(_file.get_value("owned", id, false))
+
+## True once anything of a kind was paid for. What everybody has doesn't count.
+func has_bought(kind: String) -> bool:
+	return Cosmetics.of_kind(kind).any(func(id: String) -> bool: return bool(_file.get_value("owned", id, false)))
+
+func has_achievement(id: String) -> bool:
+	return bool(_file.get_value("achievements", id, false))
+
+func add_achievement(id: String) -> void:
+	_file.set_value("achievements", id, true)
 
 ## Pays for an item. False if it is owned already or costs too much.
 func buy(id: String) -> bool:

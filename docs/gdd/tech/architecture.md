@@ -49,7 +49,7 @@ Signals are connected in `src/world.tscn`.
 | Path | Contents |
 |---|---|
 | `src/world.tscn` | The one main scene |
-| `src/globals/` | `Game`, `Settings` and `Profiles` autoloads, `PlayerProfile`, `ColorUtil` |
+| `src/globals/` | `Game`, `Settings`, `Profiles` and `Achievements` autoloads, `PlayerProfile`, `ColorUtil` |
 | `src/player/` | Player and its parts: sensor, score, skin, sounds, trail, puffs, burst, ramp rider |
 | `src/cosmetics/` | `Cosmetics`: the list of skins, shapes and trails |
 | `src/controllers/` | Terrain, camera, music, world tint, warm-up |
@@ -66,6 +66,8 @@ Signals are connected in `src/world.tscn`.
 
 `Profiles` knows who is playing and saves what they earned. See [Profiles & points](../mechanics/profiles-and-points.md).
 
+`Achievements` hears about scores, stages and purchases and unlocks what they earn. See [Achievements](../mechanics/achievements.md).
+
 ## Groups
 `color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.
 
@@ -78,6 +80,8 @@ A shader is built the first time it is drawn, which freezes web builds for a mom
 **New obstacle:** copy one from `src/terrain/obstacles/`, keep the `Mesh`, `Collider` and `Hitbox/Collider` names, change the sizes. Place it in blocks. Then a page from the obstacle template.
 
 **New skin:** write a shader with a `base_color` uniform that only changes its brightness, and add a line to `ITEMS` in `cosmetics.gd`. The outline, the shop and the warm-up come for free. **New shape:** model it in Blender inside a 0.98 m cube with smooth normals, or the outline splits. Add it to `player_shapes.blend`, export with `export_glb.py`, and add a line to `ITEMS` with the object's name as id. **New trail:** a `Shape` in `trail.gd` and a line in `ITEMS`. Then add it to [Skins, shapes & trails](../feel/cosmetics.md).
+
+**New achievement:** a line in `LIST` in `achievements.gd` with a `kind`, `stage` or `score`. The announcement and the menu come for free. Another sort of goal needs a rule in the same file and something that reports it. Then add it to [Achievements](../mechanics/achievements.md).
 
 **New color:** add an outline and a toon material with the same file name, add the name and tint to `ColorUtil`, and the material to `obstacle_materials` in `terrain_controller.tscn`.
 

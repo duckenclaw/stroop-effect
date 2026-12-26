@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/achievements_panel.gd" id="1_achievements"]
+
+[node name="AchievementsPanel" type="PanelContainer"]
+script = ExtResource("1_achievements")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/Rows"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/Rows/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Achievements"
+
+[node name="Count" type="Label" parent="MarginContainer/Rows/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0 / 9"
+
+[node name="Grid" type="GridContainer" parent="MarginContainer/Rows"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="BackButton" type="Button" parent="MarginContainer/Rows"]
+custom_minimum_size = Vector2(120, 52)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/Rows/BackButton" to="." method="_on_back_pressed"]
