@@ -29,14 +29,14 @@ updated: 2026-12-27
 # Audio
 
 ## Music
-One track for the menu and one per [stage](../stages/README.md). They crossfade when the player runs through a gate.
+One track for the menu and one for each of the first three [stages](../stages/README.md). They crossfade when the player runs through a gate.
 
 | When | Track |
 |---|---|
 | Menu | `bgm-intro` |
 | Stage 1 | `bgm01` |
 | Stage 2 | `bgm02` |
-| Stage 3 and 4 | `bgm03` |
+| Stage 3 and on | `bgm03` |
 | Crash | Music fades fast, `stop_scratch` plays |
 
 A restart starts the stage 1 track at once, without a fade.

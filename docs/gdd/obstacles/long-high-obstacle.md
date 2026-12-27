@@ -47,14 +47,14 @@ A tall wall along one lane, and the upper road behind a ramp.
 
 <!-- gdd:uses long_high_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 1, 2, 3 |
-| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 2 | 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 3 |
-| [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 1, 2, 3 |
-| [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 1 |
-| [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 1 |
+| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 5 |
+| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 2 | 3 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 1 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 1 |
+| [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 5 |
+| [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 5 |
+| [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 5 |
 
 <!-- /gdd -->

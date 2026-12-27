@@ -47,15 +47,15 @@ One lane, too tall for a jump.
 
 <!-- gdd:uses high_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 1 | 1, 2, 3 |
-| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 1, 2, 3 |
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 1, 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 3 |
-| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 1 | 1, 2, 3 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 1 | 2, 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 4 | 3 |
+| [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 1 | 5 |
+| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 5 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 5 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 1 |
+| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 1 | 5 |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 1 | 3 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 4 | 1 |
 
 <!-- /gdd -->

@@ -15,7 +15,7 @@ source:
   color_change_frequency: src/world.tscn#TerrainController:color_change_frequency
 code: [src/controllers/terrain_controller.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Terrain Belt
@@ -32,7 +32,7 @@ First match wins:
 
 1. **[Stage gate](../stages/special-blocks.md)**, if the player will have reached the next stage by the time they get there.
 2. **[Color change block](../stages/special-blocks.md)**, every `color_change_frequency` blocks.
-3. **A random block** from the current [stage's](../stages/README.md) pool.
+3. **A random block** from the pool. Its weight and the [difficulty](difficulty.md) decide how likely each one is.
 
 A gate can take the place of a color change block; that one is then skipped. Blocks can repeat, and nothing checks that a random mix of colors is fair ([Q6](../decisions.md)).
 

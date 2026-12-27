@@ -42,9 +42,9 @@ A ball in the player's false color inside a white ring. It bursts into droplets,
 
 <!-- gdd:spawns color_clear -->
 
-| Block | Spots | Chance per spot | In stage pools |
+| Block | Spots | Chance per spot | Weight |
 |---|---|---|---|
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 25% | 1, 2, 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 25% | 5 |
 
 <!-- /gdd -->
 

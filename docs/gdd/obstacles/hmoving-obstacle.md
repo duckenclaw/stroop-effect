@@ -55,12 +55,12 @@ A prism that darts across the track and back.
 
 <!-- gdd:uses hmoving_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_11](../../../src/terrain/terrains/stage2/terrain_11.tscn) | 3 | 2, 3 |
-| [terrain_15](../../../src/terrain/terrains/stage1/terrain_15.tscn) | 2 | 1, 2, 3 |
-| [terrain_16](../../../src/terrain/terrains/stage2/terrain_16.tscn) | 4 | 2, 3 |
-| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 4 | 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 3 |
+| [terrain_11](../../../src/terrain/terrains/stage2/terrain_11.tscn) | 3 | 3 |
+| [terrain_15](../../../src/terrain/terrains/stage1/terrain_15.tscn) | 2 | 5 |
+| [terrain_16](../../../src/terrain/terrains/stage2/terrain_16.tscn) | 4 | 3 |
+| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 4 | 1 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 1 |
 
 <!-- /gdd -->

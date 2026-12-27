@@ -47,12 +47,12 @@ A low wall along one lane.
 
 <!-- gdd:uses long_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 1, 2, 3 |
-| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 2 | 2, 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 2, 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 3 |
-| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 3 |
+| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 5 |
+| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 2 | 3 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 3 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 1 |
+| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 1 |
 
 <!-- /gdd -->

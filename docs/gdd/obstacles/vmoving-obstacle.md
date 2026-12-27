@@ -26,7 +26,7 @@ source:
   mesh_high: 'src/terrain/obstacles/vmoving_obstacle.tscn#/"times": PackedFloat32Array\(0, 2\.5, 2\.75, 3\).*?"values": \[Vector3\([^)]*\), Vector3\([^,]+, ([\d.]+)/'
   rise: '= mesh_high - mesh_low'
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Pounding Obstacle
@@ -55,16 +55,16 @@ A prism that rises slowly and slams down.
 
 ## Level design use
 - A gate that opens and closes.
-- Pairs with strafing obstacles in stage 3.
+- Pairs with strafing obstacles in the hard blocks.
 
 ## Where it appears
 
 <!-- gdd:uses vmoving_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 4 | 3 |
-| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 2, 3 |
-| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 3 | 3 |
+| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 4 | 1 |
+| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 3 |
+| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 3 | 1 |
 
 <!-- /gdd -->

@@ -47,15 +47,15 @@ A low wall across about two lanes.
 
 <!-- gdd:uses wide_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 3 | 2, 3 |
-| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 1, 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 3 | 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 2 | 2, 3 |
-| [terrain_18](../../../src/terrain/terrains/stage1/terrain_18.tscn) | 2 | 1 |
-| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 16 | 1, 2, 3 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 10 | 2, 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 9 | 3 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 3 | 3 |
+| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 5 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 3 | 1 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 2 | 3 |
+| [terrain_18](../../../src/terrain/terrains/stage1/terrain_18.tscn) | 2 | 5 |
+| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 16 | 5 |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 10 | 3 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 9 | 1 |
 
 <!-- /gdd -->

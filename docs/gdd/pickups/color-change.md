@@ -47,28 +47,28 @@ A small tumbling cube, like the player, that runs through the rainbow because th
 
 <!-- gdd:spawns color_change -->
 
-| Block | Spots | Chance per spot | In stage pools |
+| Block | Spots | Chance per spot | Weight |
 |---|---|---|---|
-| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 75% | 1, 2, 3 |
-| [terrain_2](../../../src/terrain/terrains/stage2/terrain_2.tscn) | 5 | 25% | 2, 3 |
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 67% | 2, 3 |
-| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 50% | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 2 | 75% | 1, 2, 3 |
-| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 3 | 25% | 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 75% | 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 2 | 75% | 2, 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 13% | 2, 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 67% | 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 100% | 3 |
-| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 2 | 67% | 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 44% | 1, 2, 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 50% | 1, 2, 3 |
-| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 50% | 2, 3 |
-| [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 50% | 1, 2, 3 |
-| [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 67% | 1 |
-| [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 67% | 1 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 1 | 50% | 2, 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 50% | 3 |
+| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 75% | 5 |
+| [terrain_2](../../../src/terrain/terrains/stage2/terrain_2.tscn) | 5 | 25% | 3 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 67% | 3 |
+| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 50% | 5 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 2 | 75% | 5 |
+| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 3 | 25% | 3 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 75% | 1 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 2 | 75% | 3 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 13% | 3 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 67% | 1 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 100% | 1 |
+| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 2 | 67% | 1 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 44% | 5 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 50% | 5 |
+| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 50% | 3 |
+| [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 50% | 5 |
+| [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 67% | 5 |
+| [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 67% | 5 |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 1 | 50% | 3 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 50% | 1 |
 | [terrain_color_change](../../../src/terrain/terrains/special/terrain_color_change.tscn) | 3 | 100% | — |
 
 <!-- /gdd -->
