@@ -56,5 +56,6 @@ A tall wall along one lane, and the upper road behind a ramp.
 | [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 5 |
 | [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 5 |
 | [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 5 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 1 | 5 |
 
 <!-- /gdd -->

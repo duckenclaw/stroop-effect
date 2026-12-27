@@ -55,5 +55,7 @@ A low wall across the whole track.
 | [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 1 | 3 |
 | [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 2 | 3 |
 | [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 1 |
+| [terrain_24](../../../src/terrain/terrains/stage1/terrain_24.tscn) | 1 | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 3 |
 
 <!-- /gdd -->

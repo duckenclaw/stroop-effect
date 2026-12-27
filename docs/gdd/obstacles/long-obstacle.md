@@ -54,5 +54,8 @@ A low wall along one lane.
 | [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 3 |
 | [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 1 |
 | [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 1 |
+| [terrain_24](../../../src/terrain/terrains/stage1/terrain_24.tscn) | 3 | 5 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 2 | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 3 |
 
 <!-- /gdd -->

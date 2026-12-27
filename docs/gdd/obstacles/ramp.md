@@ -66,5 +66,7 @@ A slope up to the height of a tall obstacle. The only friendly thing on the trac
 | [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 5 |
 | [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 5 |
 | [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 5 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 2 | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 3 |
 
 <!-- /gdd -->

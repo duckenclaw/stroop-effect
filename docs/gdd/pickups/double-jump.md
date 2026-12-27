@@ -50,6 +50,8 @@ Two yellow arrowheads, one above the other, that hop in turn.
 | [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 59% | 1 |
 | [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 22% | 5 |
 | [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 25% | 5 |
+| [terrain_24](../../../src/terrain/terrains/stage1/terrain_24.tscn) | 1 | 50% | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 29% | 3 |
 
 <!-- /gdd -->
 

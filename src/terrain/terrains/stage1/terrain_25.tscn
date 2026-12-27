@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c3rgtluyrxh08"]
+
+[ext_resource type="Material" uid="uid://c8886jm5uh5ny" path="res://assets/resources/materials/terrain.tres" id="1_k06x0"]
+[ext_resource type="PackedScene" uid="uid://b0u8urhv7r1j0" path="res://src/terrain/collectible/collectible.tscn" id="2_5uumi"]
+[ext_resource type="PackedScene" uid="uid://5ya4w4jp3api" path="res://src/terrain/obstacles/ramp.tscn" id="2_to4d5"]
+[ext_resource type="PackedScene" uid="uid://daigbqo1tvuoe" path="res://src/terrain/obstacles/long_high_obstacle.tscn" id="4_k06x0"]
+[ext_resource type="PackedScene" uid="uid://s3a57hylxwtw" path="res://src/terrain/obstacles/low_obstacle.tscn" id="5_5uumi"]
+[ext_resource type="PackedScene" uid="uid://d2ityq1t648me" path="res://src/terrain/obstacles/long_obstacle.tscn" id="5_xufij"]
+[ext_resource type="PackedScene" uid="uid://xaaw8o5xxd88" path="res://src/terrain/collectible/color_change.tscn" id="7_paed4"]
+[ext_resource type="PackedScene" uid="uid://brdlaqygpuxk4" path="res://src/terrain/collectible/color_match.tscn" id="8_5uumi"]
+[ext_resource type="PackedScene" uid="uid://d1xhkljnbh828" path="res://src/terrain/collectible/color_clear.tscn" id="9_1py8k"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nrxnt"]
+size = Vector2(7, 15)
+
+[node name="Terrain_25" type="MeshInstance3D" unique_id=758039276]
+material_override = ExtResource("1_k06x0")
+mesh = SubResource("PlaneMesh_nrxnt")
+
+[node name="Ramp" parent="." unique_id=1664870769 instance=ExtResource("2_to4d5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 5)
+
+[node name="Ramp2" parent="." unique_id=855386092 instance=ExtResource("2_to4d5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 5)
+
+[node name="LongObstacle" parent="." unique_id=1007587938 instance=ExtResource("5_xufij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 2)
+
+[node name="LongObstacle2" parent="." unique_id=1470034373 instance=ExtResource("5_xufij")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 2)
+
+[node name="LongHighObstacle" parent="." unique_id=234738813 instance=ExtResource("4_k06x0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="LowObstacle" parent="." unique_id=1433555899 instance=ExtResource("5_5uumi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -5)
+
+[node name="LowObstacle2" parent="." unique_id=1533652076 instance=ExtResource("5_5uumi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -5)
+
+[node name="Collectible" parent="." unique_id=450236818 instance=ExtResource("2_5uumi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -5)
+collectible_scenes = Array[PackedScene]([ExtResource("7_paed4"), null])
+spawn_weights = Array[float]([3.0, 1.0])
+
+[node name="Collectible2" parent="." unique_id=1214269663 instance=ExtResource("2_5uumi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -5)
+collectible_scenes = Array[PackedScene]([ExtResource("7_paed4"), null])
+spawn_weights = Array[float]([3.0, 1.0])
+
+[node name="Collectible3" parent="." unique_id=1518618689 instance=ExtResource("2_5uumi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -2)
+collectible_scenes = Array[PackedScene]([ExtResource("8_5uumi"), ExtResource("9_1py8k")])
+spawn_weights = Array[float]([1.0, 3.0])
+
+[node name="Collectible4" parent="." unique_id=113980132 instance=ExtResource("2_5uumi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+collectible_scenes = Array[PackedScene]([ExtResource("7_paed4")])
+spawn_weights = Array[float]([1.0])

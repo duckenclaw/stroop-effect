@@ -15,7 +15,7 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 
 | # | Question | Notes |
 |---|---|---|
-| Q2 | Should Color Clear be this rare? | One spot in one block. See [Color Clear](pickups/color-clear.md). |
+| Q2 | How common should Color Clear be? | It was in one block; `terrain_25` and `terrain_26` hold it too, with high chances. See [Color Clear](pickups/color-clear.md). |
 | Q3 | Should speed have a limit? | It grows with score and never stops. See [Speed ramp](mechanics/speed-ramp.md). |
 | Q5 | How do players learn the power-ups? | How to play doesn't mention Match, Clear, Double Jump, Flight or Shield. |
 | Q6 | Should random colors be checked for fairness? | Each obstacle rolls on its own. |
@@ -26,8 +26,9 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 | Q13 | Are the shop prices right? | First guesses; no real runs were measured. See [Skins, shapes & trails](feel/cosmetics.md). |
 | Q14 | Is a round player fine, when round means pickup? | The Ball is always at the same spot, so it is unlikely to be mistaken for one. See [Shapes](feel/cosmetics.md#shapes). |
 | Q15 | Should achievements count with easier colors? | They do now. Best scores are kept apart, so these could be too. See [Achievements](mechanics/achievements.md). |
-| Q16 | How common should the Shield be? | First guess: one of several pickups in six blocks. See [Shield](pickups/shield.md#where-it-appears). |
+| Q16 | How common should the Shield be? | First guess: one of several pickups in six blocks. `terrain_24` has three spots with 67% each. See [Shield](pickups/shield.md#where-it-appears). |
 | Q17 | Is the difficulty curve right? | First guesses, not playtested: the weights 5, 3 and 1, how fast it rises, and hard blocks being possible from the start. See [Difficulty](mechanics/difficulty.md). |
+| Q18 | Is Color Match too common in the new blocks? | It was made rare for being too strong, about 8% per spot in most blocks. `terrain_25` has 25% and `terrain_26` 33%. See [Color Match](pickups/color-match.md). |
 | Q12 | Audience, references and pillars | The pillars in the [hub](../GDD.md#1-pitch) were read from the design, not chosen by the author. |
 
 ## Decisions
