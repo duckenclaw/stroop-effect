@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/player/shield_bubble.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/shield_bubble.glb" id="model"]
+[ext_resource type="Shader" path="res://assets/resources/shaders/shield_bubble.gdshader" id="panels"]
+[ext_resource type="Shader" path="res://assets/resources/shaders/color_burst.gdshader" id="flash"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_panels"]
+render_priority = 2
+shader = ExtResource("panels")
+shader_parameter/tint = Color(1, 0.78, 0.25, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+render_priority = 1
+shader = ExtResource("flash")
+shader_parameter/tint = Color(1, 0.78, 0.25, 1)
+shader_parameter/progress = 0.0
+shader_parameter/ray_count = 6.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_flash"]
+
+[node name="ShieldBubble" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, 0, 0)
+
+[node name="Bubble" parent="Model" index="0"]
+material_override = SubResource("ShaderMaterial_panels")
+cast_shadow = 0
+extra_cull_margin = 3.0
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_flash")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_flash")
+
+[editable path="Model"]
