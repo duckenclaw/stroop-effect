@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Put the logo on the key art and write every Steam image in its exact size.
+"""Put the logo on the key art and write every store image in its exact size.
 
-    python3 store/tools/compose.py <folder with key_art.gd's output>
+    python3 store/tools/compose.py <folder with key_art.gd's output> [image ...]
+
+Without image names it writes all of them, e.g. `itch/cover` writes one.
 
 Sizes and rules: https://partner.steamgames.com/doc/store/assets
 Store and library images may show the title but no other words.
@@ -12,20 +14,20 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 STORE = Path(__file__).resolve().parent.parent
-OUT = STORE / "steam"
 LOGO = STORE / "logo/stroop-effect-logo.png"
 LOGO_SMALL = STORE / "logo/stroop-effect-logo-small.png"
 
 # file -> (art, size, logo, logo width and center as shares of the image)
 IMAGES = {
-    "store/header_capsule": ("header", (920, 430), LOGO, 0.60, (0.325, 0.42)),
-    "store/small_capsule": ("small", (462, 174), LOGO_SMALL, 0.755, (0.5, 0.5)),
-    "store/main_capsule": ("main", (1232, 706), LOGO, 0.58, (0.325, 0.31)),
-    "store/vertical_capsule": ("vertical", (748, 896), LOGO, 0.88, (0.5, 0.225)),
-    "store/page_background": ("page_background", (1438, 810), None, 0, None),
-    "library/library_capsule": ("library_capsule", (600, 900), LOGO, 0.92, (0.5, 0.235)),
-    "library/library_header": ("header", (920, 430), LOGO, 0.60, (0.325, 0.42)),
-    "library/library_hero": ("library_hero", (3840, 1240), None, 0, None),
+    "steam/store/header_capsule": ("header", (920, 430), LOGO, 0.60, (0.325, 0.42)),
+    "steam/store/small_capsule": ("small", (462, 174), LOGO_SMALL, 0.755, (0.5, 0.5)),
+    "steam/store/main_capsule": ("main", (1232, 706), LOGO, 0.58, (0.325, 0.31)),
+    "steam/store/vertical_capsule": ("vertical", (748, 896), LOGO, 0.88, (0.5, 0.225)),
+    "steam/store/page_background": ("page_background", (1438, 810), None, 0, None),
+    "steam/library/library_capsule": ("library_capsule", (600, 900), LOGO, 0.92, (0.5, 0.235)),
+    "steam/library/library_header": ("header", (920, 430), LOGO, 0.60, (0.325, 0.42)),
+    "steam/library/library_hero": ("library_hero", (3840, 1240), None, 0, None),
+    "itch/cover": ("itch_cover", (630, 500), LOGO, 0.78, (0.5, 0.26)),
 }
 
 
@@ -49,12 +51,15 @@ def compose(art, size, logo, share, center):
 
 def main():
     art = Path(sys.argv[1])
-    for name, (view, *rest) in IMAGES.items():
-        path = OUT / f"{name}.png"
+    wanted = sys.argv[2:] or IMAGES
+    for name in wanted:
+        view, *rest = IMAGES[name]
+        path = STORE / f"{name}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
         compose(art / f"{view}.png", *rest).save(path, optimize=True)
         print(name, rest[0], f"{path.stat().st_size // 1024} KB")
-    (OUT / "library/library_logo.png").write_bytes(LOGO.read_bytes())
+    if wanted is IMAGES:
+        (STORE / "steam/library/library_logo.png").write_bytes(LOGO.read_bytes())
 
 
 main()

@@ -12,6 +12,7 @@ const VIEWS := {
 	"main": [Vector2i(1232, 706), Vector3(-1.3, 0.6, 3.5), Vector3(-1.35, 1.9, -3.0), 60.0],
 	"vertical": [Vector2i(748, 896), Vector3(-0.9, 0.6, 3.7), Vector3(0.75, 2.5, -3.0), 66.0],
 	"library_capsule": [Vector2i(600, 900), Vector3(-0.9, 0.6, 3.7), Vector3(0.8, 2.5, -3.0), 72.0],
+	"itch_cover": [Vector2i(630, 500), Vector3(-0.9, 0.6, 3.7), Vector3(0.25, 3.1, -3.0), 62.0],
 	"library_hero": [Vector2i(3840, 1240), Vector3(-1.5, 0.75, 4.2), Vector3(-0.6, 1.25, -3.0), 46.0],
 }
 ## Quiet, because the store page's text goes on top.
