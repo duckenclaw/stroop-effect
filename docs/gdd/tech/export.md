@@ -5,7 +5,7 @@ type: tech
 tags: [gdd/tech]
 category: release
 status: prototype
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Export
@@ -33,6 +33,6 @@ updated: 2026-12-26
 - **Never commit signing keys or passwords.** Godot keeps them in `.godot/export_credentials.cfg`, which git ignores.
 
 ## What isn't exported
-`docs/`, `tools/` and `build/` have a `.gdignore`; `.obsidian/` is hidden from Godot.
+`docs/`, `tools/` and `build/` have a `.gdignore`; `.obsidian/` is hidden from Godot. `override.cfg` stays out by itself. Together these keep [dev mode](dev-mode.md) out of every build.
 
 Commands are in the [README](../../../README.md#building).

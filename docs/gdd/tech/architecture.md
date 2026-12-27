@@ -58,7 +58,8 @@ Signals are connected in `src/world.tscn`.
 | `src/ui/` | HUD, menus, touch controls |
 | `assets/` | Models, sounds, materials, shaders, font |
 | `store/` | Logo source and store page material (ignored by Godot) |
-| `docs/`, `tools/` | This GDD and its tools (ignored by Godot) |
+| `docs/`, `tools/` | This GDD, its tools and [dev mode](dev-mode.md) (ignored by Godot) |
+| `override.cfg` | Loads dev mode when the game runs from this folder |
 
 ## Autoloads
 `Game` finds the player, terrain, UI and camera for everyone else. It holds no game state: the score belongs to the player, the stage to the terrain.
