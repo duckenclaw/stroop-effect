@@ -18,7 +18,7 @@ source:
   slab_height: src/terrain/obstacles/wide_obstacle.tscn#Collider:shape:size:y
   top: '= slab_y + slab_height / 2.0'
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Wide Obstacle
@@ -41,7 +41,7 @@ A low wall across about two lanes.
 
 ## Level design use
 - Pushes the player to one side.
-- Two stacked make the brick walls of the [flight blocks](../stages/flight-blocks.md).
+- For a wall too tall to jump, use the [wide high obstacle](wide-high-obstacle.md) instead of stacking two.
 
 ## Where it appears
 
@@ -54,8 +54,6 @@ A low wall across about two lanes.
 | [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 3 | 1 |
 | [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 2 | 3 |
 | [terrain_18](../../../src/terrain/terrains/stage1/terrain_18.tscn) | 2 | 5 |
-| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 16 | 5 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 10 | 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 9 | 1 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 1 |
 
 <!-- /gdd -->

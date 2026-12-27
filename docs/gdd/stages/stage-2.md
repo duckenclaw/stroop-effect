@@ -40,7 +40,7 @@ They can appear at any time; the weight decides how often. See [Difficulty](../m
 | [terrain_11](../../../src/terrain/terrains/stage2/terrain_11.tscn) | 3 | 15 | 3 × hmoving | 1 × (flight 33%) |
 | [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 15 | 3 × vmoving, 1 × ultrawide | 3 × (color_change 50% / color_match 8%) |
 | [terrain_16](../../../src/terrain/terrains/stage2/terrain_16.tscn) | 3 | 15 | 4 × hmoving | 1 × (flight 67%) |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 40 | 10 × wide, 3 × low, 2 × ultrawide, 1 × high | 3 × (flight 100%); 1 × (color_change 50%) |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 40 | 5 × wide_high, 3 × low, 2 × ultrawide, 1 × high | 3 × (flight 100%); 1 × (color_change 50%) |
 | [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 3 | 15 | 1 × ramp, 1 × long, 1 × high, 2 × low, 1 × ultrawide | 5 × (color_change 100%); 1 × (color_match 33% / color_clear 67%); 1 × (flight 71% / double_jump 29%) |
 
 <!-- /gdd -->

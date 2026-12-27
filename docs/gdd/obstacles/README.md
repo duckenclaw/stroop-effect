@@ -2,7 +2,7 @@
 type: index
 tags: [gdd/index]
 category: obstacles
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Obstacles
@@ -14,6 +14,7 @@ updated: 2026-12-25
 | [Long](long-obstacle.md) | Static | 1 | Dodge, jump on, smash |
 | [Long high](long-high-obstacle.md) | Static | 1 | Dodge, ramp, smash |
 | [Wide](wide-obstacle.md) | Static | about 2 | Dodge, jump, smash |
+| [Wide high](wide-high-obstacle.md) | Static | about 2 | Dodge, fly over, smash |
 | [Ultrawide](ultrawide-obstacle.md) | Static | all 3 | Jump, smash |
 | [Strafing](hmoving-obstacle.md) | Moving | varies | Time it, smash |
 | [Pounding](vmoving-obstacle.md) | Moving | 1 | Dodge, run under, smash |

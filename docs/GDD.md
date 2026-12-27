@@ -112,7 +112,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | Kind | Obstacles |
 |---|---|
 | One lane | [Low](gdd/obstacles/low-obstacle.md), [High](gdd/obstacles/high-obstacle.md), [Long](gdd/obstacles/long-obstacle.md), [Long high](gdd/obstacles/long-high-obstacle.md) |
-| Across lanes | [Wide](gdd/obstacles/wide-obstacle.md), [Ultrawide](gdd/obstacles/ultrawide-obstacle.md) |
+| Across lanes | [Wide](gdd/obstacles/wide-obstacle.md), [Wide high](gdd/obstacles/wide-high-obstacle.md), [Ultrawide](gdd/obstacles/ultrawide-obstacle.md) |
 | Moving | [Strafing](gdd/obstacles/hmoving-obstacle.md), [Pounding](gdd/obstacles/vmoving-obstacle.md) |
 | Helpful | [Ramp](gdd/obstacles/ramp.md) |
 
