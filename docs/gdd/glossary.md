@@ -3,7 +3,7 @@ id: glossary
 name: Glossary
 type: reference
 tags: [gdd/reference]
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Glossary
@@ -22,7 +22,8 @@ updated: 2026-12-25
 | **Multiplier** | What each point is multiplied by. `modifier` in code | [Scoring & streak](mechanics/scoring-and-streak.md) |
 | **Streak** | Scoring again before the timer runs out | [Scoring & streak](mechanics/scoring-and-streak.md) |
 | **Belt** | The row of blocks that slides toward the player | [Terrain belt](mechanics/terrain-belt.md) |
-| **Pool** | The blocks a stage can pick from | [Stages](stages/README.md) |
+| **Pool** | All blocks that can appear in a run, with their weights | [Difficulty](mechanics/difficulty.md) |
+| **Weight** | How easy a block is; easy ones are common early on | [Difficulty](mechanics/difficulty.md) |
 | **Gate** | The arch where a stage begins | [Special blocks](stages/special-blocks.md) |
 | **Brick wall** | Two stacked wide obstacles, too tall to jump | [Flight blocks](stages/flight-blocks.md) |
 | **Ceiling** | An obstacle at flight height | [Flight blocks](stages/flight-blocks.md) |

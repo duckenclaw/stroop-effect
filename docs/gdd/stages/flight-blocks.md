@@ -27,18 +27,18 @@ source:
   ceiling_y: src/terrain/terrains/stage2/terrain_22.tscn#Ceiling1:position:y
   camera_height: src/controllers/camera_controller.gd#GAMEPLAY_POSITION.y
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Flight Blocks
 
-One long block per stage, built around [Flight](../pickups/flight.md). Each starts with a Flight pickup in every lane, so nobody can miss it.
+Three long blocks, from easy to hard, built around [Flight](../pickups/flight.md). Each starts with a Flight pickup in every lane, so nobody can miss it.
 
-| Block | Stage | Route |
+| Block | Folder | Route |
 |---|---|---|
-| `terrain_21` | 1 | Fly over a field of staggered bricks, dodge one obstacle at the end |
-| `terrain_22` | 2 | Fly over bricks through the one open lane, slam under a ceiling past a pillar, fly again over bricks and dodge one obstacle |
-| `terrain_23` | 3 | The same with one open lane on the ground too, then fly past a strafing obstacle, then a last gate: stay in the air on the left, or slam and run on the right |
+| `terrain_21` | `stage1` | Fly over a field of staggered bricks, dodge one obstacle at the end |
+| `terrain_22` | `stage2` | Fly over bricks through the one open lane, slam under a ceiling past a pillar, fly again over bricks and dodge one obstacle |
+| `terrain_23` | `stage3` | The same with one open lane on the ground too, then fly past a strafing obstacle, then a last gate: stay in the air on the left, or slam and run on the right |
 
 Matching colors can still be smashed on the way.
 

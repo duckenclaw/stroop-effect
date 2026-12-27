@@ -19,7 +19,7 @@ Tools for working on the game. They are there whenever the game runs from the pr
 | F1 | Lists the keys and what is on |
 | F2 | Speed: the total, the part that grows with the score and the part that grows with the blocks |
 | F3 | True and false color |
-| F4 | Distance to the next stage; exact once the gate is on the track |
+| F4 | Distance to the next stage, exact once the gate is on the track, and the current [difficulty](../mechanics/difficulty.md) |
 | F5 | The last pickup spawns, with the chance of everything each spot could hold. Also printed to the output. `EMPTY SLOT` is a pickup that was never chosen in the editor |
 | Shift+F5 | A box for a terrain's number. The run starts over with only that block, color change blocks included; stage gates still come. Empty brings all blocks back |
 | F6 | 1000 points for the active profile |

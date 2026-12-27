@@ -124,8 +124,8 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 |---|---|---|
 | Score | One point per smash or pickup, times a multiplier that runs out | [scoring-and-streak.md](gdd/mechanics/scoring-and-streak.md) |
 | Speed | Grows with distance and with score, no limit | [speed-ramp.md](gdd/mechanics/speed-ramp.md) |
-| Track | Endless belt of hand-made blocks in random order | [terrain-belt.md](gdd/mechanics/terrain-belt.md) |
-| Stages | Four, each adding blocks and music (the fourth has nothing new yet) | [stages](gdd/stages/README.md) |
+| Track | Endless belt of hand-made blocks in random order, harder ones more often as the run goes on | [terrain-belt.md](gdd/mechanics/terrain-belt.md) |
+| Stages | No last one: a gate, new music for the first three, and a [harder mix](gdd/mechanics/difficulty.md) of blocks | [stages](gdd/stages/README.md) |
 | Profiles | Who is playing, their best scores and points to spend | [profiles-and-points.md](gdd/mechanics/profiles-and-points.md) |
 | Achievements | Ten, for the shop, the stages and the score | [achievements.md](gdd/mechanics/achievements.md) |
 | A run | Menu → run → crash → instant restart | [run-flow.md](gdd/mechanics/run-flow.md) |
@@ -150,7 +150,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 
 **Playable:** everything on this page, from menu to restart, on keyboard, gamepad and touch.
 
-**Not there yet:** content for stage 4, achievements on Steam, a tutorial for power-ups.
+**Not there yet:** achievements on Steam, a tutorial for power-ups.
 
 **Out of scope:** story, multiplayer.
 

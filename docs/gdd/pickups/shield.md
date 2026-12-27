@@ -44,14 +44,14 @@ The models come from Blender: `shield.glb` with its animation, and `shield_bubbl
 
 <!-- gdd:spawns shield -->
 
-| Block | Spots | Chance per spot | In stage pools |
+| Block | Spots | Chance per spot | Weight |
 |---|---|---|---|
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 11% | 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 10% | 1, 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 12% | 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 10% | 2, 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 12% | 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 11% | 1, 2, 3 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 11% | 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 10% | 5 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 12% | 1 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 10% | 3 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 12% | 1 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 11% | 5 |
 
 <!-- /gdd -->
 

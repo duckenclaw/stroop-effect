@@ -23,7 +23,7 @@ const KEYS := {
 	KEY_F1: "This list",
 	KEY_F2: "Speed",
 	KEY_F3: "Colors",
-	KEY_F4: "Distance to the next stage",
+	KEY_F4: "Next stage and difficulty",
 	KEY_F5: "Pickup spawns",
 	KEY_MASK_SHIFT | KEY_F5: "One terrain only, by number",
 	KEY_F6: "Get %d points" % POINTS,
@@ -121,6 +121,7 @@ func _lines() -> Array[String]:
 			lines.append("Colors   true %s, false %s" % [player.current_color, player.skin.pseudo_color])
 		if _on.has(KEY_F4):
 			lines.append("Stage    " + _next_stage(terrain))
+			lines.append("Difficulty %.2f of %.2f" % [terrain.difficulty_at(terrain.distance), terrain.max_difficulty])
 	for key: Key in [KEY_F7, KEY_F12]:
 		if _on.has(key):
 			lines.append("%s is on: this run earns no points" % KEYS[key])
@@ -134,10 +135,8 @@ func _next_stage(terrain: TerrainController) -> String:
 	if not terrain._stage_gates.is_empty():
 		var gate: MeshInstance3D = terrain._stage_gates[0][0]
 		return "%d in %.0f m (gate on the track)" % [terrain._stage_gates[0][1], -gate.position.z - gate.mesh.size.y / 2]
-	var starts := [terrain.stage_2_distance, terrain.stage_3_distance, terrain.stage_4_distance]
-	if terrain.player_stage > starts.size():
-		return "%d, the last one" % terrain.player_stage
-	return "%d in %.0f m or a little more" % [terrain.player_stage + 1, starts[terrain.player_stage - 1] - terrain.distance]
+	var next := terrain.player_stage + 1
+	return "%d in %.0f m or a little more" % [next, terrain.stage_start(next) - terrain.distance]
 
 func _give_points() -> void:
 	Profiles.active.points += POINTS
@@ -179,7 +178,7 @@ func _pin_terrain(number: String) -> void:
 	else:
 		get_tree().reload_current_scene()
 
-## Looks through the folders, so a terrain works before any stage uses it.
+## Looks through the folders, so a terrain works before it is in the pool.
 func _find_terrain(folder: String, file: String) -> String:
 	if FileAccess.file_exists(folder.path_join(file)):
 		return folder.path_join(file)
@@ -193,10 +192,8 @@ func _find_terrain(folder: String, file: String) -> String:
 func _limit_terrains(terrain: TerrainController) -> void:
 	if _terrain == null:
 		return
-	var only: Array[PackedScene] = [_terrain]
-	terrain.stage_1_blocks = only
-	terrain.stage_2_blocks = only
-	terrain.stage_3_blocks = only
+	terrain.pool = TerrainPool.new()
+	terrain.pool.terrains[_terrain] = 1.0
 	terrain.color_change_block = _terrain
 
 #endregion

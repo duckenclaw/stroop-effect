@@ -34,15 +34,15 @@ Signals are connected in `src/world.tscn`.
 
 | GDD page | Numbers | Behavior |
 |---|---|---|
-| [Mechanics](../mechanics/README.md) | Constants at the top of each script; stage and speed values on `TerrainController` in `world.tscn` | `src/player/`, `src/controllers/` |
+| [Mechanics](../mechanics/README.md) | Constants at the top of each script; stage, difficulty and speed values on `TerrainController` in `world.tscn` | `src/player/`, `src/controllers/` |
 | [Obstacles](../obstacles/README.md) | Shapes and animations in each scene | `src/terrain/obstacles/obstacle.gd`, `ramp.gd` |
 | [Pickups](../pickups/README.md) | Durations in `player.gd`, ranges on `TerrainController`, chances on each spawner | `src/player/player.gd`, `src/terrain/collectible/` |
-| [Stages](../stages/README.md) | Distances in `world.tscn`, pools in `terrain_controller.tscn` | `src/controllers/terrain_controller.gd` |
+| [Stages](../stages/README.md) | Lengths and difficulty on `TerrainController`, block weights in `src/terrain/terrain_pool.tres` | `src/controllers/terrain_controller.gd` |
 | [Look & feel](../feel/README.md) | Constants, materials, shader uniforms | `src/player/`, `src/ui/`, `assets/resources/` |
 
 **Where a number lives:** every page lists it under `source:`. The game is right, the GDD follows; `tools/gdd_check.gd` compares the two.
 
-**Watch out:** a value set in `world.tscn` wins over the default in the script. The stage distances and the speed increase are set there.
+**Watch out:** a value set in `world.tscn` wins over the default in the script. The speed increase is set there.
 
 ## Folders
 

@@ -34,10 +34,10 @@ The gate sits at the near end of its block. The HUD's stage and the [music](../f
 
 <!-- gdd:blocks special -->
 
-| Block | Length (m) | Obstacles | Pickup spots | In stage pools |
+| Block | Weight | Length (m) | Obstacles | Pickup spots |
 |---|---|---|---|---|
-| [terrain_color_change](../../../src/terrain/terrains/special/terrain_color_change.tscn) | 15 | 3 × color_change | — | — |
-| [terrain_free](../../../src/terrain/terrains/special/terrain_free.tscn) | 20 | — | — | — |
-| [terrain_stage_change](../../../src/terrain/terrains/special/terrain_stage_change.tscn) | 20 | — | — | — |
+| [terrain_color_change](../../../src/terrain/terrains/special/terrain_color_change.tscn) | — | 15 | 3 × color_change | — |
+| [terrain_free](../../../src/terrain/terrains/special/terrain_free.tscn) | — | 20 | — | — |
+| [terrain_stage_change](../../../src/terrain/terrains/special/terrain_stage_change.tscn) | — | 20 | — | — |
 
 <!-- /gdd -->

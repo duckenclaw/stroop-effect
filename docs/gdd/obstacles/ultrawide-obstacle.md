@@ -47,13 +47,13 @@ A low wall across the whole track.
 
 <!-- gdd:uses ultrawide_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 1, 2, 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 1, 2, 3 |
-| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 1 | 2, 3 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 2 | 2, 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 5 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 1 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 5 |
+| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 1 | 3 |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 2 | 3 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 1 |
 
 <!-- /gdd -->

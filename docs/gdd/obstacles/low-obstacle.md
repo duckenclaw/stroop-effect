@@ -48,17 +48,17 @@ The basic block: one lane, low enough to jump.
 
 <!-- gdd:uses low_obstacle -->
 
-| Block | Count | In stage pools |
+| Block | Count | Weight |
 |---|---|---|
-| [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 2 | 1, 2, 3 |
-| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 1, 2, 3 |
-| [terrain_2](../../../src/terrain/terrains/stage2/terrain_2.tscn) | 4 | 2, 3 |
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 2, 3 |
-| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 1, 2, 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 2, 3 |
-| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 3 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 2, 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 2 | 3 |
+| [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 2 | 5 |
+| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 5 |
+| [terrain_2](../../../src/terrain/terrains/stage2/terrain_2.tscn) | 4 | 3 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 3 |
+| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 5 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 5 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 3 |
+| [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 1 |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 3 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 2 | 1 |
 
 <!-- /gdd -->

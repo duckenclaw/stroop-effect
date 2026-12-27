@@ -3,7 +3,7 @@ id: speed-ramp
 name: Speed Ramp
 type: mechanic
 tags: [gdd/mechanic]
-aliases: [Difficulty, Scroll speed]
+aliases: [Scroll speed]
 category: progression
 params:
   terrain_velocity: 5.5
@@ -19,7 +19,7 @@ source:
   starting_speed: '= terrain_velocity + starting_blocks / block_divisor'
 code: [src/controllers/terrain_controller.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Speed Ramp

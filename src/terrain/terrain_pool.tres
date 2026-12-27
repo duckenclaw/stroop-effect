@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="TerrainPool" format=3]
+
+[ext_resource type="Script" path="res://src/terrain/terrain_pool.gd" id="1_pool"]
+[ext_resource type="PackedScene" uid="uid://dycrbwoh5143u" path="res://src/terrain/terrains/stage1/terrain_0.tscn" id="t0"]
+[ext_resource type="PackedScene" uid="uid://cblpv53inbdvd" path="res://src/terrain/terrains/stage1/terrain_1.tscn" id="t1"]
+[ext_resource type="PackedScene" uid="uid://c332w5abhjkbr" path="res://src/terrain/terrains/stage1/terrain_4.tscn" id="t4"]
+[ext_resource type="PackedScene" uid="uid://cfjx40l0hw0rv" path="res://src/terrain/terrains/stage1/terrain_5.tscn" id="t5"]
+[ext_resource type="PackedScene" uid="uid://qq8i3n2m776s" path="res://src/terrain/terrains/stage1/terrain_12.tscn" id="t12"]
+[ext_resource type="PackedScene" uid="uid://k1h2mrfmmv46" path="res://src/terrain/terrains/stage1/terrain_14.tscn" id="t14"]
+[ext_resource type="PackedScene" uid="uid://b031iqtbuhpyp" path="res://src/terrain/terrains/stage1/terrain_15.tscn" id="t15"]
+[ext_resource type="PackedScene" uid="uid://b5cjx06477y11" path="res://src/terrain/terrains/stage1/terrain_18.tscn" id="t18"]
+[ext_resource type="PackedScene" uid="uid://cf7kw2r56xe5b" path="res://src/terrain/terrains/stage1/terrain_19.tscn" id="t19"]
+[ext_resource type="PackedScene" uid="uid://cd2h2sbkymfxv" path="res://src/terrain/terrains/stage1/terrain_20.tscn" id="t20"]
+[ext_resource type="PackedScene" uid="uid://ck11s5n57l78p" path="res://src/terrain/terrains/stage1/terrain_21.tscn" id="t21"]
+[ext_resource type="PackedScene" uid="uid://df3u3358r0n8v" path="res://src/terrain/terrains/stage2/terrain_2.tscn" id="t2"]
+[ext_resource type="PackedScene" uid="uid://bog1lio3v4co3" path="res://src/terrain/terrains/stage2/terrain_3.tscn" id="t3"]
+[ext_resource type="PackedScene" uid="uid://dvc8dv17nu4vh" path="res://src/terrain/terrains/stage2/terrain_6.tscn" id="t6"]
+[ext_resource type="PackedScene" uid="uid://brdamf01k28wb" path="res://src/terrain/terrains/stage2/terrain_8.tscn" id="t8"]
+[ext_resource type="PackedScene" uid="uid://51482k2sgdmw" path="res://src/terrain/terrains/stage2/terrain_11.tscn" id="t11"]
+[ext_resource type="PackedScene" uid="uid://bf0dkrpqs4ywj" path="res://src/terrain/terrains/stage2/terrain_13.tscn" id="t13"]
+[ext_resource type="PackedScene" uid="uid://c133uraxu5m8p" path="res://src/terrain/terrains/stage2/terrain_16.tscn" id="t16"]
+[ext_resource type="PackedScene" uid="uid://caax2ejooc213" path="res://src/terrain/terrains/stage2/terrain_22.tscn" id="t22"]
+[ext_resource type="PackedScene" uid="uid://d124i6n4a6ibb" path="res://src/terrain/terrains/stage3/terrain_7.tscn" id="t7"]
+[ext_resource type="PackedScene" uid="uid://27rypyrrqu02" path="res://src/terrain/terrains/stage3/terrain_9.tscn" id="t9"]
+[ext_resource type="PackedScene" uid="uid://yyoy81uhm818" path="res://src/terrain/terrains/stage3/terrain_10.tscn" id="t10"]
+[ext_resource type="PackedScene" uid="uid://dvgd3yicbpyeu" path="res://src/terrain/terrains/stage3/terrain_17.tscn" id="t17"]
+[ext_resource type="PackedScene" uid="uid://ccv6hxbjfhb4k" path="res://src/terrain/terrains/stage3/terrain_23.tscn" id="t23"]
+
+[resource]
+script = ExtResource("1_pool")
+terrains = Dictionary[PackedScene, float]({
+ExtResource("t0"): 5.0,
+ExtResource("t1"): 5.0,
+ExtResource("t4"): 5.0,
+ExtResource("t5"): 5.0,
+ExtResource("t12"): 5.0,
+ExtResource("t14"): 5.0,
+ExtResource("t15"): 5.0,
+ExtResource("t18"): 5.0,
+ExtResource("t19"): 5.0,
+ExtResource("t20"): 5.0,
+ExtResource("t21"): 5.0,
+ExtResource("t2"): 3.0,
+ExtResource("t3"): 3.0,
+ExtResource("t6"): 3.0,
+ExtResource("t8"): 3.0,
+ExtResource("t11"): 3.0,
+ExtResource("t13"): 3.0,
+ExtResource("t16"): 3.0,
+ExtResource("t22"): 3.0,
+ExtResource("t7"): 1.0,
+ExtResource("t9"): 1.0,
+ExtResource("t10"): 1.0,
+ExtResource("t17"): 1.0,
+ExtResource("t23"): 1.0
+})

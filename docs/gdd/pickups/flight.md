@@ -47,22 +47,22 @@ A white ball with feathered wings that flap.
 
 <!-- gdd:spawns flight -->
 
-| Block | Spots | Chance per spot | In stage pools |
+| Block | Spots | Chance per spot | Weight |
 |---|---|---|---|
-| [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 1 | 50% | 1, 2, 3 |
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 22% | 2, 3 |
-| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 33% | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 15% | 1, 2, 3 |
-| [terrain_11](../../../src/terrain/terrains/stage2/terrain_11.tscn) | 1 | 33% | 2, 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 22% | 1, 2, 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 25% | 1, 2, 3 |
-| [terrain_16](../../../src/terrain/terrains/stage2/terrain_16.tscn) | 1 | 67% | 2, 3 |
-| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 60% | 3 |
-| [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 33% | 1 |
-| [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 33% | 1 |
-| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 3 | 100% | 1, 2, 3 |
-| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 100% | 2, 3 |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 3 | 100% | 3 |
+| [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 1 | 50% | 5 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 22% | 3 |
+| [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 33% | 5 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 15% | 5 |
+| [terrain_11](../../../src/terrain/terrains/stage2/terrain_11.tscn) | 1 | 33% | 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 22% | 5 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 25% | 5 |
+| [terrain_16](../../../src/terrain/terrains/stage2/terrain_16.tscn) | 1 | 67% | 3 |
+| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 60% | 1 |
+| [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 33% | 5 |
+| [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 33% | 5 |
+| [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 3 | 100% | 5 |
+| [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 100% | 3 |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 3 | 100% | 1 |
 
 <!-- /gdd -->
 

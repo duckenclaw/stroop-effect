@@ -11,7 +11,7 @@ extends SceneTree
 ## under `source:` where each one lives:
 ##
 ##   src/player/player.gd#JUMP_VELOCITY              script constant (dots reach into dictionaries)
-##   src/world.tscn#TerrainController:stage_2_distance   property of a node in a scene
+##   src/world.tscn#TerrainController:deletion_offset    property of a node in a scene
 ##   src/world.tscn#MusicController:stage_tracks.size    number of items in an array
 ##   src/.../hmoving_obstacle.tscn#anim:strafe       length of an animation
 ##   assets/.../blue.tres#shader_parameter/base_color    property of a resource
@@ -267,7 +267,7 @@ func _read_blocks() -> void:
 			var root := _scene(path.trim_prefix("res://"))
 			var block := {
 				"name": file.get_basename(), "folder": folder, "path": path.trim_prefix("res://"),
-				"length": root.mesh.size.y, "objects": {}, "spots": [], "stages": [],
+				"length": root.mesh.size.y, "objects": {}, "spots": [], "weight": "—",
 			}
 			for child in root.get_children():
 				if "collectible_scenes" in child:
@@ -275,10 +275,9 @@ func _read_blocks() -> void:
 				elif child.scene_file_path != "":
 					var object := child.scene_file_path.get_file().get_basename()
 					block.objects[object] = block.objects.get(object, 0) + 1
-			for stage in [1, 2, 3]:
-				for scene: PackedScene in controller.get("stage_%d_blocks" % stage):
-					if scene.resource_path == path:
-						block.stages.append(str(stage))
+			for scene: PackedScene in controller.pool.terrains:
+				if scene and scene.resource_path == path:
+					block.weight = _format(controller.pool.terrains[scene])
 			_blocks.append(block)
 	_blocks.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.name.naturalnocasecmp_to(b.name) < 0)
 
@@ -290,6 +289,8 @@ func _odds(spawner: Node) -> Dictionary:
 		total += maxf(weight, 0.0)
 	var odds := {}
 	for i in spawner.collectible_scenes.size():
+		if spawner.collectible_scenes[i] == null:
+			continue  # an empty slot spawns nothing
 		var pickup: String = spawner.collectible_scenes[i].resource_path.get_file().get_basename()
 		odds[pickup] = odds.get(pickup, 0.0) + (maxf(spawner.spawn_weights[i], 0.0) / total if total > 0.0 else 0.0)
 	return odds
@@ -299,12 +300,12 @@ func _generate(kind: String, what: String) -> String:
 	var out := ""
 	match kind:
 		"blocks":  # every block in a folder
-			out = "| Block | Length (m) | Obstacles | Pickup spots | In stage pools |\n|---|---|---|---|---|\n"
+			out = "| Block | Weight | Length (m) | Obstacles | Pickup spots |\n|---|---|---|---|---|\n"
 			for block in _blocks:
 				if block.folder == what:
-					out += "| %s | %s | %s | %s | %s |\n" % [_link(block), _format(block.length), _objects(block), _spots(block), _or_dash(", ".join(block.stages))]
+					out += "| %s | %s | %s | %s | %s |\n" % [_link(block), block.weight, _format(block.length), _objects(block), _spots(block)]
 		"spawns":  # everywhere a pickup can appear
-			out = "| Block | Spots | Chance per spot | In stage pools |\n|---|---|---|---|\n"
+			out = "| Block | Spots | Chance per spot | Weight |\n|---|---|---|---|\n"
 			for block in _blocks:
 				var chances: Dictionary = {}
 				for spot: Dictionary in block.spots:
@@ -314,14 +315,45 @@ func _generate(kind: String, what: String) -> String:
 				if block.objects.has(what):
 					chances["100%"] = chances.get("100%", 0) + block.objects[what]
 				for chance: String in chances:
-					out += "| %s | %d | %s | %s |\n" % [_link(block), chances[chance], chance, _or_dash(", ".join(block.stages))]
+					out += "| %s | %d | %s | %s |\n" % [_link(block), chances[chance], chance, block.weight]
 		"uses":  # every block an obstacle stands in
-			out = "| Block | Count | In stage pools |\n|---|---|---|\n"
+			out = "| Block | Count | Weight |\n|---|---|---|\n"
 			for block in _blocks:
 				if block.objects.has(what):
-					out += "| %s | %d | %s |\n" % [_link(block), block.objects[what], _or_dash(", ".join(block.stages))]
+					out += "| %s | %d | %s |\n" % [_link(block), block.objects[what], block.weight]
+		"mix":  # how likely each weight is at the start of a stage, up to the hardest one
+			out = _mix()
 	# Blank lines around it, or Obsidian may read the closing comment as a table row.
 	return "\n" + out + "\n"
+
+
+func _mix() -> String:
+	var controller := _scene(TERRAIN_CONTROLLER).get_node("TerrainController")
+	var weights: Array = []
+	for weight: float in controller.pool.terrains.values():
+		if weight > 0.0 and not weight in weights:
+			weights.append(weight)
+	weights.sort()
+	weights.reverse()
+	var out := "| Stage | Starts at (m) | Difficulty |"
+	for weight: float in weights:
+		out += " Weight %s |" % _format(weight)
+	out += "\n|---|---|---|" + "---|".repeat(weights.size()) + "\n"
+	for stage in range(1, 100):
+		var start: float = controller.stage_start(stage)
+		var difficulty: float = controller.difficulty_at(start)
+		var chances: Dictionary = controller.pool.chances(difficulty)
+		out += "| %d | %s | %s |" % [stage, _format(start), _format(difficulty)]
+		for weight: float in weights:
+			var share := 0.0
+			for scene: PackedScene in chances:
+				if controller.pool.terrains[scene] == weight:
+					share += chances[scene]
+			out += " %s |" % _percent(share)
+		out += "\n"
+		if difficulty >= controller.max_difficulty:
+			break
+	return out
 
 
 func _objects(block: Dictionary) -> String:

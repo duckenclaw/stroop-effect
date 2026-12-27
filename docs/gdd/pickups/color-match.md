@@ -41,14 +41,14 @@ Blue, green and red balls in a triangle. One by one they turn into the player's 
 
 <!-- gdd:spawns color_match -->
 
-| Block | Spots | Chance per spot | In stage pools |
+| Block | Spots | Chance per spot | Weight |
 |---|---|---|---|
-| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 8% | 1, 2, 3 |
-| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 3 | 8% | 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 8% | 3 |
-| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 8% | 2, 3 |
-| [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 15% | 1, 2, 3 |
-| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 6% | 3 |
+| [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 8% | 5 |
+| [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 3 | 8% | 3 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 8% | 1 |
+| [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 8% | 3 |
+| [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 15% | 5 |
+| [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 6% | 1 |
 
 <!-- /gdd -->
 

@@ -17,7 +17,7 @@ source:
   show_time: src/ui/achievement_toast.gd#SHOW_TIME
 code: [src/globals/achievements.gd, src/ui/achievement_toast.gd, src/ui/achievements_panel.gd]
 status: prototype
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Achievements
@@ -39,7 +39,7 @@ Ten goals that point at everything the game has: the [shop](../feel/cosmetics.md
 
 ## Rules
 - What everybody has from the start doesn't count as bought.
-- A stage ends at the gate to the next one. Stage 4 never ends, so it has no achievement.
+- A stage ends at the gate to the next one. Later stages have no achievement.
 - They unlock the moment it happens, also in a run that is lost or given up later.
 - [Easier colors](true-and-false-color.md#easier-colors) count too ([Q15](../decisions.md)).
 - They belong to a [profile](profiles-and-points.md) and are never taken back.

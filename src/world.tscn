@@ -37,9 +37,6 @@
 
 [node name="TerrainController" parent="." unique_id=857633645 instance=ExtResource("2_53egh")]
 terrain_velocity_increase = 0.002
-stage_2_distance = 250.0
-stage_3_distance = 500.0
-stage_4_distance = 1000.0
 
 [node name="Scenery" parent="." instance=ExtResource("12_scenery")]
 

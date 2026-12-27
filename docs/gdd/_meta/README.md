@@ -3,7 +3,7 @@ type: index
 category: meta
 tags: [gdd/index]
 aliases: [Working on this GDD, GDD guide]
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Working on this GDD
@@ -55,7 +55,7 @@ Without `-- --write` it only reports differences, and exits with 1 if there are 
 |---|---|
 | A script constant | `src/player/player.gd#JUMP_VELOCITY` |
 | An entry in a constant dictionary or array | `src/globals/color_util.gd#TINTS.blue` |
-| A node in a scene | `src/world.tscn#TerrainController:stage_2_distance` |
+| A node in a scene | `src/world.tscn#TerrainController:deletion_offset` |
 | The length of an animation | `src/terrain/obstacles/hmoving_obstacle.tscn#anim:strafe` |
 | A material or environment | `assets/resources/environment.tres#fog_depth_end` |
 | The default of a shader uniform | `assets/resources/shaders/track.gdshader#stripe_spacing` |

@@ -10,10 +10,8 @@ signal stage_changed(stage: int)
 
 @export var obstacle_materials: Array[ShaderMaterial] = []  # Drag and drop materials here in the editor
 
-# Staged terrain blocks
-@export var stage_1_blocks: Array[PackedScene] = []
-@export var stage_2_blocks: Array[PackedScene] = []
-@export var stage_3_blocks: Array[PackedScene] = []
+## Every terrain that can appear, with its weight.
+@export var pool: TerrainPool
 
 var terrain_belt: Array[MeshInstance3D] = []
 var terrains_count: int = 0
@@ -23,7 +21,7 @@ var current_stage: int = 1
 ## The stage of the last gate the player went through. current_stage runs ahead of this.
 var player_stage: int = 1
 var is_progressing: bool = false
-## Mirrored from the player's points_changed signal; only used to ramp difficulty.
+## Mirrored from the player's points_changed signal; only used to ramp speed and difficulty.
 var score: float = 0.0
 ## Stage-change gates still ahead of the player, oldest first, as [block, stage] pairs.
 var _stage_gates: Array = []
@@ -35,9 +33,17 @@ var _stage_gates: Array = []
 @export var color_change_block: PackedScene = preload("res://src/terrain/terrains/special/terrain_color_change.tscn")
 @export var stage_change_block: PackedScene = preload("res://src/terrain/terrains/special/terrain_stage_change.tscn")
 @export var color_change_frequency: int = 7
-@export var stage_2_distance: float = 500.0  # Distance to reach stage 2
-@export var stage_3_distance: float = 1000.0  # Distance to reach stage 3
-@export var stage_4_distance: float = 1500.0  # Distance to reach stage 4
+## Metres each stage lasts, from stage 1 on. Every stage past the end of the list is as long as the
+## last one, so there is always a next stage.
+@export var stage_lengths: Array[float] = [250.0, 250.0, 500.0]
+@export_group("Difficulty")
+## How much harder the mix of terrains gets over one stage. It rises gradually, not at the gate.
+## See TerrainPool for what the number means.
+@export var difficulty_per_stage: float = 0.5
+@export var difficulty_per_point: float = 0.001
+## Keeps a few easy terrains in the mix, however far the run goes.
+@export var max_difficulty: float = 3.0
+@export_group("Pickups")
 ## How far ahead the color pickups reach, in metres.
 @export var color_match_range: float = 30.0
 @export var color_clear_range: float = 60.0
@@ -61,8 +67,7 @@ func _init_blocks(number_of_blocks: int) -> void:
 			block = start_block.instantiate()
 			_append_to_far_edge(terrain_belt[block_index-1], block)
 		else:
-			var current_blocks = _get_current_stage_blocks() 
-			block = current_blocks.pick_random().instantiate()
+			block = pool.pick(difficulty_at(-_far_edge(terrain_belt[block_index-1]))).instantiate()
 			_append_to_far_edge(terrain_belt[block_index-1], block)
 		add_child(block)
 		terrain_belt.append(block)
@@ -93,23 +98,21 @@ func _progress_terrain(delta: float) -> void:
 		# crossed at the first block boundary at or past the stage threshold.
 		var arrival_distance: float = distance - _far_edge(last_terrain)
 		var next_stage = _calculate_stage_from_distance(arrival_distance)
-		var is_stage_change = next_stage > current_stage and current_stage < 4
 
-		if is_stage_change:
+		if next_stage > current_stage:
 			block = stage_change_block.instantiate()
 			current_stage = next_stage
 			_stage_gates.append([block, next_stage])
 		elif terrains_count % color_change_frequency == 0:
 			block = color_change_block.instantiate()
 		else:
-			var current_blocks = _get_current_stage_blocks()
-			block = current_blocks.pick_random().instantiate()
+			block = pool.pick(difficulty_at(arrival_distance)).instantiate()
 
 		_append_to_far_edge(last_terrain, block)
 		add_child(block)
 		terrain_belt.append(block)
 		terrains_count += 1
-		# Difficulty ramps with the score. Kept here rather than inside _append_to_far_edge, which
+		# Speed ramps with the score. Kept here rather than inside _append_to_far_edge, which
 		# is a positioning helper and also runs while the starting belt is being built.
 		terrain_velocity += score * terrain_velocity_increase
 		_assign_random_materials(block)  # Assign materials after adding block
@@ -167,35 +170,28 @@ func _on_player_points_changed(total: float, _modifier: float) -> void:
 func _set_progressing(value: bool) -> void:
 	is_progressing = value
 
-# Helper function to get terrain blocks for the current stage
-func _get_current_stage_blocks() -> Array[PackedScene]:
-	match current_stage:
-		1:
-			return stage_1_blocks
-		2:
-			return stage_2_blocks
-		3, 4:
-			return stage_3_blocks
-		_:
-			return stage_1_blocks
+## How hard the terrain that starts at `dist` should be. Rises with the distance and with the score.
+func difficulty_at(dist: float) -> float:
+	var stage := _calculate_stage_from_distance(dist)
+	var stages_done := stage - 1 + inverse_lerp(stage_start(stage), stage_start(stage + 1), dist)
+	return clampf(stages_done * difficulty_per_stage + score * difficulty_per_point, 0.0, max_difficulty)
 
-# Helper function to calculate which stage a distance corresponds to
 func _calculate_stage_from_distance(dist: float) -> int:
-	if dist >= stage_4_distance:
-		return 4
-	elif dist >= stage_3_distance:
-		return 3
-	elif dist >= stage_2_distance:
-		return 2
-	else:
-		return 1
+	var stage := 1
+	while dist >= stage_start(stage + 1):
+		stage += 1
+	return stage
 
-## How far through its stage the player is, from 0 to 1. The last stage has no end, so it stays at 1.
+## Distance at which a stage begins.
+func stage_start(stage: int) -> float:
+	var start := 0.0
+	for i in stage - 1:
+		start += maxf(stage_lengths[mini(i, stage_lengths.size() - 1)], 1.0)
+	return start
+
+## How far through its stage the player is, from 0 to 1.
 func stage_progress() -> float:
-	var bounds := [0.0, stage_2_distance, stage_3_distance, stage_4_distance]
-	if player_stage >= bounds.size():
-		return 1.0
-	return clampf(inverse_lerp(bounds[player_stage - 1], bounds[player_stage], distance), 0.0, 1.0)
+	return clampf(inverse_lerp(stage_start(player_stage), stage_start(player_stage + 1), distance), 0.0, 1.0)
 
 ## Paints the obstacles just ahead in the player's color.
 func _on_match_color(color_name: String):

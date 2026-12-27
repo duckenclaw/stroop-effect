@@ -5,16 +5,10 @@ filters:
     - file.inFolder("docs/gdd/stages")
     - type == "stage"
 formulas:
-  starts_at: note.stats.starts_at
-  ends_at: note.stats.ends_at
-  pool_size: note.stats.pool_size
+  length: note.stats.length
 properties:
-  formula.starts_at:
-    displayName: Starts (m)
-  formula.ends_at:
-    displayName: Ends (m)
-  formula.pool_size:
-    displayName: Blocks in pool
+  formula.length:
+    displayName: Length (m)
 views:
   - type: table
     name: Stages
@@ -24,9 +18,7 @@ views:
     order:
       - file.name
       - category
-      - formula.starts_at
-      - formula.ends_at
-      - formula.pool_size
+      - formula.length
       - status
     sort:
       - property: stage
