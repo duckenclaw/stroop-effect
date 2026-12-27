@@ -82,7 +82,7 @@ See [Run flow](../mechanics/run-flow.md) for how they connect.
 ## Logo
 Bold warped letters that say one thing while waves of blue, green and red pull the eye elsewhere: the same argument between word and color as the game. In the menu the waves spread outward without end and the letters sway. It shrinks to fit above the buttons.
 
-The letters are drawn by `store/logo/make_logo.py`, which also makes the still versions for stores.
+The letters are drawn by `store/logo/make_logo.py`, which also makes the still versions for stores. The game's icon is the S in the same waves, drawn by `store/logo/make_icon.py`.
 
 ## Any screen
 Designed for 1600 × 900, or 900 × 1600 upright. It scales with the window and is larger on touchscreens. On an upright phone the word moves below the score. When space is tight, margins and chips shrink. On phones the interface also stays clear of notches and system bars.
