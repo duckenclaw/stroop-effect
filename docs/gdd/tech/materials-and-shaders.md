@@ -23,7 +23,7 @@ source:
   rim_strength: assets/resources/shaders/toon_cel.gdshaderinc#rim_strength
 code: [src/globals/color_util.gd]
 status: prototype
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Materials & Shaders
@@ -43,6 +43,8 @@ Every colored object is drawn twice: a black shell for the outline (`outline-mat
 | `logo` | The [menu logo](../feel/hud-and-menus.md#logo), from a texture with distances to the letters |
 | `skin_hologram`, `skin_magma` | [Skins](../feel/cosmetics.md); they replace `toon_cel` inside the outline |
 | `destruction/` | [Destruction effects](../feel/destruction.md); a pair for each, in place of `outline` and `toon_cel`. What differs between two blocks is set on their meshes, so the materials are shared |
+| `shield_pickup` | The [Shield](../pickups/shield.md) pickup: `toon_cel` with a glint |
+| `shield_bubble` | The [shield around the player](../feel/player-effects.md#shield). Moves each panel of the model by itself, from its middle stored in the UVs |
 | `world` | Sky |
 | `track` | Ground |
 | `electric_field` | Stage gate |

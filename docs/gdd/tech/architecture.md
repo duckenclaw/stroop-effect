@@ -6,7 +6,7 @@ tags: [gdd/tech]
 aliases: [Code structure, Folder layout]
 category: code
 status: prototype
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Architecture
@@ -70,7 +70,7 @@ Signals are connected in `src/world.tscn`.
 `Achievements` hears about scores, stages and purchases and unlocks what they earn. See [Achievements](../mechanics/achievements.md).
 
 ## Groups
-`color-change`, `color-match`, `color-clear`, `double-jump` and `flight` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.
+`color-change`, `color-match`, `color-clear`, `double-jump`, `flight` and `shield` mark pickups; the player looks up what to do by group. `ramp` marks ramps. Obstacles also carry an `obstacle` group, which no script uses.
 
 ## Warm-up
 A shader is built the first time it is drawn, which freezes web builds for a moment. `warmup.gd` draws every effect once, too small to see, while the menu loads. **Anything with a new shader or particles that first appears during a run belongs in its `scenes` list in `world.tscn`.** Skins and destruction effects are picked up from `Cosmetics`.

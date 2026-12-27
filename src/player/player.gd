@@ -15,6 +15,7 @@ const MOVE_SPEED := 7.5 # Rate of exponential smoothing between tracks
 const DOUBLE_JUMP_DURATION := 5.0
 const FLIGHT_DURATION := 10.0
 const FLIGHT_HEIGHT := 2.0
+const SHIELD_DURATION := 10.0
 const TRACK_REACHED := 0.1  # closer than this to the track, the player is no longer changing it
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -35,9 +36,11 @@ var _sliding_past: Obstacle  # a strafing obstacle with nowhere to push the play
 @onready var trail: PlayerTrail = $Trail
 @onready var burst: ColorBurst = $ColorBurst
 @onready var skin: PlayerSkin = $Skin
+@onready var bubble: ShieldBubble = $ShieldBubble
 
 var double_jump: TimedEffect
 var flight: TimedEffect
+var shield: TimedEffect  # survives one crash while it is active
 
 # Group -> handler for everything the player can pick up. Adding a collectible type means adding
 # an entry and a one-line handler rather than another branch in an if/elif chain.
@@ -80,10 +83,12 @@ func _ready():
 
 	double_jump = TimedEffect.attach(self, "Double Jump")
 	flight = TimedEffect.attach(self, "Flight")
-	for effect in [double_jump, flight]:
+	shield = TimedEffect.attach(self, "Shield")
+	for effect in [double_jump, flight, shield]:
 		effect.activated.connect(effect_started.emit)
 		effect.expired.connect(effect_ended.emit)
 	flight.expired.connect(_on_flight_expired)
+	shield.timeout.connect(bubble.fade_out)
 
 	_pickup_handlers = {
 		&"color-change": _pickup_color_change,
@@ -91,6 +96,7 @@ func _ready():
 		&"double-jump": _pickup_double_jump,
 		&"color-clear": _pickup_color_clear,
 		&"flight": _pickup_flight,
+		&"shield": _pickup_shield,
 	}
 
 ## The UI owns the start button, but the player owns the decision to start moving.
@@ -201,7 +207,7 @@ func _heading() -> int:
 func _touch_obstacles() -> bool:
 	var heading := _heading()
 	var blocking: Obstacle = null
-	var fatal: Obstacle = null
+	var fatal: Array[Obstacle] = []
 	for obstacle in sensor.nearby():
 		if obstacle == _sliding_past:
 			continue
@@ -211,8 +217,10 @@ func _touch_obstacles() -> bool:
 			ObstacleSensor.Contact.BLOCK:
 				blocking = obstacle
 			ObstacleSensor.Contact.CRASH:
-				fatal = obstacle
-	if fatal:
+				fatal.append(obstacle)
+	if fatal and shield.active:
+		_break_shield(fatal)
+	elif fatal:
 		collision_with_obstacle.emit()
 		lose.emit()
 		set_physics_process(false)
@@ -228,6 +236,15 @@ func _take(obstacle: Obstacle) -> void:
 	if slammed:
 		_end_slam()
 	_destroy_obstacle(obstacle, slammed)
+
+## The shield takes the crash, and with it everything the player crashed into at once.
+func _break_shield(obstacles: Array[Obstacle]) -> void:
+	collision_with_obstacle.emit()
+	bubble.shatter(obstacles[0].bounds().get_center().clamp(middle() - Vector3.ONE, middle() + Vector3.ONE))
+	shield.cancel()
+	sfx.play(&"slam")
+	for obstacle in obstacles:
+		_destroy_obstacle(obstacle, false)
 
 ## Sends the player back to the track beside an obstacle of the wrong color. With no track to go to,
 ## when a strafing obstacle reaches the edge of the road, it just slides past.
@@ -338,6 +355,10 @@ func _pickup_double_jump(_area: Area3D) -> void:
 
 func _pickup_flight(_area: Area3D) -> void:
 	flight.activate(FLIGHT_DURATION)
+
+func _pickup_shield(_area: Area3D) -> void:
+	shield.activate(SHIELD_DURATION)
+	bubble.raise(shield)
 
 ## Terrain effects such as color-clear score through the player so the streak multiplier applies.
 func add_points(amount: float) -> void:

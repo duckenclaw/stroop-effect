@@ -4,7 +4,7 @@ name: Decisions & Open Questions
 type: reference
 tags: [gdd/reference]
 aliases: [Decision log, Open questions]
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Decisions & Open Questions
@@ -18,7 +18,7 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 | Q1 | What is new in stage 4? | It has a gate but reuses stage 3's blocks and music. See [Stage 4](stages/stage-4.md). |
 | Q2 | Should Color Clear be this rare? | One spot in one block. See [Color Clear](pickups/color-clear.md). |
 | Q3 | Should speed have a limit? | It grows with score and never stops. See [Speed ramp](mechanics/speed-ramp.md). |
-| Q5 | How do players learn the power-ups? | How to play doesn't mention Match, Clear, Double Jump or Flight. |
+| Q5 | How do players learn the power-ups? | How to play doesn't mention Match, Clear, Double Jump, Flight or Shield. |
 | Q6 | Should random colors be checked for fairness? | Each obstacle rolls on its own. |
 | Q7 | Pounding obstacle: solid part and shape don't line up at the top | They are animated separately. See [Pounding obstacle](obstacles/vmoving-obstacle.md). |
 | Q8 | What should Double Jump do while hovering? | From the code: the extra jump's upward speed is kept while hovering, so the cube would float too high until Flight ends. Not tried in the game. |
@@ -27,6 +27,7 @@ Newest first. When a question is settled, move it to *Decisions* with the date a
 | Q13 | Are the shop prices right? | First guesses; no real runs were measured. See [Skins, shapes & trails](feel/cosmetics.md). |
 | Q14 | Is a round player fine, when round means pickup? | The Ball is always at the same spot, so it is unlikely to be mistaken for one. See [Shapes](feel/cosmetics.md#shapes). |
 | Q15 | Should achievements count with easier colors? | They do now. Best scores are kept apart, so these could be too. See [Achievements](mechanics/achievements.md). |
+| Q16 | How common should the Shield be? | First guess: one of several pickups in six blocks. See [Shield](pickups/shield.md#where-it-appears). |
 | Q12 | Audience, references and pillars | The pillars in the [hub](../GDD.md#1-pitch) were read from the design, not chosen by the author. |
 
 ## Decisions
@@ -35,6 +36,7 @@ Older entries come from the commit history; the reasons are as given there.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-27 | A Shield pickup survives one head-on crash with the wrong color within 10 seconds, and the obstacle scores | See [Shield](pickups/shield.md) |
 | 2026-12-26 | Destruction effects are sold in the shop, and Color Clear uses them too. The first ones are Burn, Pixels and Slice | A new way to make the game your own. The old dissolve was slower than a fast track, so blocks hid the player. See [Destruction effects](feel/destruction.md) |
 | 2026-12-26 | Steam work waits until the game is tested and there is footage and a scenario for the trailer | The page needs both |
 | 2026-12-26 | Steam comes first; phones wait | No phones to test on and little room on the development computer |

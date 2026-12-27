@@ -1,5 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://cfjx40l0hw0rv"]
+[gd_scene load_steps=12 format=3 uid="uid://cfjx40l0hw0rv"]
 
+[ext_resource type="PackedScene" path="res://src/terrain/collectible/shield.tscn" id="shield"]
 [ext_resource type="PackedScene" uid="uid://8txuom4mwvyj" path="res://src/terrain/obstacles/high_obstacle.tscn" id="1_i177p"]
 [ext_resource type="Material" uid="uid://c8886jm5uh5ny" path="res://assets/resources/materials/terrain.tres" id="1_r6siv"]
 [ext_resource type="PackedScene" uid="uid://bfqlqvjegibge" path="res://src/terrain/obstacles/ultrawide_obstacle.tscn" id="2_223ih"]
@@ -35,5 +36,5 @@ spawn_weights = Array[float]([3.0, 1.0])
 
 [node name="Collectible2" parent="." unique_id=307510306 instance=ExtResource("7_tiunc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 5)
-collectible_scenes = Array[PackedScene]([ExtResource("4_n82kv"), ExtResource("9_hkutg")])
-spawn_weights = Array[float]([5.0, 1.0])
+collectible_scenes = Array[PackedScene]([ExtResource("4_n82kv"), ExtResource("9_hkutg"), ExtResource("shield")])
+spawn_weights = Array[float]([5.0, 1.0, 0.7])

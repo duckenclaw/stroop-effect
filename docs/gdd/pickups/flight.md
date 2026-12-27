@@ -50,11 +50,12 @@ A white ball with feathered wings that flap.
 | Block | Spots | Chance per spot | In stage pools |
 |---|---|---|---|
 | [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 1 | 50% | 1, 2, 3 |
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 25% | 2, 3 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 22% | 2, 3 |
 | [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 33% | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 17% | 1, 2, 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 15% | 1, 2, 3 |
 | [terrain_11](../../../src/terrain/terrains/stage2/terrain_11.tscn) | 1 | 33% | 2, 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 3 | 25% | 1, 2, 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 22% | 1, 2, 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 25% | 1, 2, 3 |
 | [terrain_16](../../../src/terrain/terrains/stage2/terrain_16.tscn) | 1 | 67% | 2, 3 |
 | [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 60% | 3 |
 | [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 33% | 1 |
