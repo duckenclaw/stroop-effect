@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cv3bjjyap3cfl"]
+
+[ext_resource type="Script" path="res://src/terrain/obstacles/obstacle.gd" id="1_twh4b"]
+[ext_resource type="Material" path="res://assets/resources/materials/outline-materials/red.tres" id="2_8n1ch"]
+[ext_resource type="ArrayMesh" path="res://assets/models/smooth_wide_high_cube.res" id="3_8n1ch"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ge2yx"]
+size = Vector3(4, 0.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_07lmp"]
+size = Vector3(4, 1.8, 1)
+
+[node name="WideHighObstacle" type="StaticBody3D" groups=["obstacle"]]
+script = ExtResource("1_twh4b")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("2_8n1ch")
+mesh = ExtResource("3_8n1ch")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+shape = SubResource("BoxShape3D_ge2yx")
+
+[node name="Hitbox" type="Area3D" parent="." groups=["obstacle"]]
+
+[node name="Collider" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_07lmp")
