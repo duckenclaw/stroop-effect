@@ -25,6 +25,9 @@
 [ext_resource type="PackedScene" uid="uid://yyoy81uhm818" path="res://src/terrain/terrains/stage3/terrain_10.tscn" id="t10"]
 [ext_resource type="PackedScene" uid="uid://dvgd3yicbpyeu" path="res://src/terrain/terrains/stage3/terrain_17.tscn" id="t17"]
 [ext_resource type="PackedScene" uid="uid://ccv6hxbjfhb4k" path="res://src/terrain/terrains/stage3/terrain_23.tscn" id="t23"]
+[ext_resource type="PackedScene" uid="uid://b6t7nd54j6x8q" path="res://src/terrain/terrains/stage1/terrain_24.tscn" id="t24"]
+[ext_resource type="PackedScene" uid="uid://c3rgtluyrxh08" path="res://src/terrain/terrains/stage1/terrain_25.tscn" id="t25"]
+[ext_resource type="PackedScene" uid="uid://c2pjo7hjbv0jd" path="res://src/terrain/terrains/stage2/terrain_26.tscn" id="t26"]
 
 [resource]
 script = ExtResource("1_pool")
@@ -52,5 +55,8 @@ ExtResource("t7"): 1.0,
 ExtResource("t9"): 1.0,
 ExtResource("t10"): 1.0,
 ExtResource("t17"): 1.0,
-ExtResource("t23"): 1.0
+ExtResource("t23"): 1.0,
+ExtResource("t24"): 5.0,
+ExtResource("t25"): 5.0,
+ExtResource("t26"): 3.0
 })
