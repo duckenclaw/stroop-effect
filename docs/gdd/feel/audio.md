@@ -23,7 +23,7 @@ source:
   sfx_volume: src/player/player.tscn#Sfx:base_volume_db
 code: [src/controllers/music_controller.gd, src/player/sfx_player.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Audio
@@ -47,7 +47,7 @@ A restart starts the stage 1 track at once, without a fade.
 |---|---|
 | `change_lane` | Lane change, or being blocked. Slightly different pitch each time. |
 | `jump` | Jump, double jump, takeoff |
-| `slam` | Slam landing |
+| `slam` | Slam landing, a [shield](../pickups/shield.md) breaking |
 | `slam_jump` | Bounce off a slammed obstacle |
 | `score` | Obstacle smashed by the player |
 | `color_change` | Any pickup |

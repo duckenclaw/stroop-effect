@@ -44,10 +44,12 @@ Two yellow arrowheads, one above the other, that hop in turn.
 |---|---|---|---|
 | [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 1 | 50% | 1, 2, 3 |
 | [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 67% | 1, 2, 3 |
-| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 2 | 33% | 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 43% | 2, 3 |
-| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 67% | 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 3 | 25% | 1, 2, 3 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 29% | 3 |
+| [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 33% | 3 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 38% | 2, 3 |
+| [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 59% | 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 22% | 1, 2, 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 25% | 1, 2, 3 |
 
 <!-- /gdd -->
 

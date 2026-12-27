@@ -39,8 +39,8 @@ Learning the rules: single obstacles, ramps, one kind of moving obstacle.
 | [terrain_0](../../../src/terrain/terrains/stage1/terrain_0.tscn) | 15 | 2 × low, 1 × high | 1 × (double_jump 50% / flight 50%) | 1, 2, 3 |
 | [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 15 | 1 × high, 1 × low, 1 × long | 1 × (color_change 75% / color_match 8%) | 1, 2, 3 |
 | [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 15 | 1 × long_high, 1 × low, 1 × wide | 1 × (flight 33% / double_jump 67%); 1 × (color_change 50%) | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 15 | 1 × ultrawide, 1 × high, 1 × ramp, 1 × low | 1 × (color_change 75% / color_clear 25%); 1 × (color_change 83% / flight 17%) | 1, 2, 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 15 | 1 × ultrawide | 3 × (color_change 50% / double_jump 25% / flight 25%) | 1, 2, 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 15 | 1 × ultrawide, 1 × high, 1 × ramp, 1 × low | 1 × (color_change 75% / color_clear 25%); 1 × (color_change 75% / flight 15% / shield 10%) | 1, 2, 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 15 | 1 × ultrawide | 1 × (color_change 44% / double_jump 22% / flight 22% / shield 11%); 2 × (color_change 50% / double_jump 25% / flight 25%) | 1, 2, 3 |
 | [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 15 | 1 × long_high, 1 × ramp | 1 × (color_change 50% / color_match 15%) | 1, 2, 3 |
 | [terrain_15](../../../src/terrain/terrains/stage1/terrain_15.tscn) | 15 | 2 × hmoving | — | 1, 2, 3 |
 | [terrain_18](../../../src/terrain/terrains/stage1/terrain_18.tscn) | 15 | 2 × wide | — | 1 |

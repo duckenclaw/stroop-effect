@@ -103,6 +103,7 @@ Blue, green and red ship today. More, and stranger, "colors" such as iron or che
 | [Color Clear](gdd/pickups/color-clear.md) | Breaks the player's color ahead, for points |
 | [Double Jump](gdd/pickups/double-jump.md) | One extra jump in the air, for a while |
 | [Flight](gdd/pickups/flight.md) | Jumping hovers, for a while |
+| [Shield](gdd/pickups/shield.md) | Survives one crash, for a while |
 
 ---
 

@@ -2,7 +2,7 @@
 type: index
 tags: [gdd/index]
 category: pickups
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Pickups
@@ -14,6 +14,7 @@ updated: 2026-12-25
 | [Color Clear](color-clear.md) | Color | Breaks the player's color ahead, for points |
 | [Double Jump](double-jump.md) | Power-up | One extra jump in the air |
 | [Flight](flight.md) | Power-up | Jumping hovers |
+| [Shield](shield.md) | Power-up | Survives one crash |
 
 ## Shared rules
 - **Collecting:** touch it. It scores one point times the [multiplier](../mechanics/scoring-and-streak.md), plays the pickup sound and disappears.

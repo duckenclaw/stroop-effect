@@ -51,18 +51,18 @@ A small tumbling cube, like the player, that runs through the rainbow because th
 |---|---|---|---|
 | [terrain_1](../../../src/terrain/terrains/stage1/terrain_1.tscn) | 1 | 75% | 1, 2, 3 |
 | [terrain_2](../../../src/terrain/terrains/stage2/terrain_2.tscn) | 5 | 25% | 2, 3 |
-| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 75% | 2, 3 |
+| [terrain_3](../../../src/terrain/terrains/stage2/terrain_3.tscn) | 1 | 67% | 2, 3 |
 | [terrain_4](../../../src/terrain/terrains/stage1/terrain_4.tscn) | 1 | 50% | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 75% | 1, 2, 3 |
-| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 83% | 1, 2, 3 |
+| [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 2 | 75% | 1, 2, 3 |
 | [terrain_6](../../../src/terrain/terrains/stage2/terrain_6.tscn) | 3 | 25% | 2, 3 |
 | [terrain_7](../../../src/terrain/terrains/stage3/terrain_7.tscn) | 1 | 75% | 3 |
 | [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 2 | 75% | 2, 3 |
-| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 14% | 2, 3 |
+| [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 13% | 2, 3 |
 | [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 67% | 3 |
 | [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 2 | 100% | 3 |
 | [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 2 | 67% | 3 |
-| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 3 | 50% | 1, 2, 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 44% | 1, 2, 3 |
+| [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 2 | 50% | 1, 2, 3 |
 | [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 50% | 2, 3 |
 | [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 50% | 1, 2, 3 |
 | [terrain_19](../../../src/terrain/terrains/stage1/terrain_19.tscn) | 1 | 67% | 1 |

@@ -23,7 +23,7 @@ source:
   touch: src/player/obstacle_sensor.gd#TOUCH
 code: [src/player/obstacle_sensor.gd, src/player/player.gd]
 status: prototype
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Obstacle Contact
@@ -38,9 +38,9 @@ What happens when the cube touches an obstacle. The rules lean toward the player
 | Other color | From the side, moving in | **Block:** the player is sent back to the free lane beside it |
 | Other color | Clipped while moving out of its way | Ignored |
 | Other color | On top | Safe to stand on |
-| Other color | Head-on | **Crash:** the run ends |
+| Other color | Head-on | **Crash:** the run ends, unless a [Shield](../pickups/shield.md) takes it |
 
-There are no lives. One crash [ends the run](run-flow.md).
+There are no lives. One crash [ends the run](run-flow.md). With a [Shield](../pickups/shield.md) the shield and the obstacle break instead, and the obstacle scores.
 
 ## Details
 - While changing lane the player reaches further for the right color (`take_reach_*`).

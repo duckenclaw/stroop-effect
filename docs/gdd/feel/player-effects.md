@@ -19,6 +19,10 @@ params:
   edge_time: 0.6
   punch_scale: 1.35
   ghost_scale: 2.4
+  shield_appear: 0.45
+  shield_shatter: 0.75
+  shield_fade: 0.6
+  shield_warning: 2
 source:
   trail_points: src/player/trail.gd#POINT_COUNT
   trail_width: src/player/trail.gd#WIDTH
@@ -33,14 +37,18 @@ source:
   edge_time: src/player/color_burst.gd#EDGE_TIME
   punch_scale: src/player/color_burst.gd#PUNCH_SCALE
   ghost_scale: src/player/color_burst.gd#GHOST_SCALE
-code: [src/player/trail.gd, src/player/puff_emitter.gd, src/player/color_burst.gd]
+  shield_appear: src/player/shield_bubble.gd#APPEAR_TIME
+  shield_shatter: src/player/shield_bubble.gd#SHATTER_TIME
+  shield_fade: src/player/shield_bubble.gd#FADE_TIME
+  shield_warning: src/player/shield_bubble.gd#WARNING_TIME
+code: [src/player/trail.gd, src/player/puff_emitter.gd, src/player/color_burst.gd, src/player/shield_bubble.gd]
 status: prototype
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Player Effects
 
-All in the player's [false color](../mechanics/true-and-false-color.md).
+All in the player's [false color](../mechanics/true-and-false-color.md), except the shield.
 
 ## Trail
 A half-transparent ribbon behind the cube that narrows and fades. It moves with the ground, so a cube that stands still still looks fast. Other shapes are in the [shop](cosmetics.md#trails).
@@ -74,3 +82,18 @@ Marks a [Color Change](../pickups/color-change.md): a flash with rays, a ghost o
 | `ghost_scale` | 2.4 | Size the ghost grows to | [color_burst.gd](../../../src/player/color_burst.gd) `GHOST_SCALE` |
 
 It uses no lights: a light would make web builds freeze for a moment. See [warm-up](../tech/architecture.md#warm-up).
+
+## Shield
+A ball of golden six-sided panels around the player while a [Shield](../pickups/shield.md) lasts. The middle is almost clear, so the false color stays easy to see.
+
+- **Appears:** the panels close from the front to the back.
+- **About to run out:** it flickers.
+- **Breaks:** the panels burst away from the hit with a flash, while the obstacle plays its [destruction effect](destruction.md).
+- **Runs out:** the panels let go one by one, from the top down.
+
+| Number | Value | What it does | Where it lives |
+|---|---|---|---|
+| `shield_appear` | 0.45 | Closing (s) | [shield_bubble.gd](../../../src/player/shield_bubble.gd) `APPEAR_TIME` |
+| `shield_shatter` | 0.75 | Breaking (s) | [shield_bubble.gd](../../../src/player/shield_bubble.gd) `SHATTER_TIME` |
+| `shield_fade` | 0.6 | Fading (s) | [shield_bubble.gd](../../../src/player/shield_bubble.gd) `FADE_TIME` |
+| `shield_warning` | 2 | Flickers for this long before it runs out (s) | [shield_bubble.gd](../../../src/player/shield_bubble.gd) `WARNING_TIME` |
