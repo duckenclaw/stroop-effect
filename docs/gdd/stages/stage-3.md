@@ -38,6 +38,6 @@ They can appear at any time; the weight decides how often. See [Difficulty](../m
 | [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 15 | 2 × long_high, 2 × color_change, 1 × ultrawide, 1 × long | 2 × (color_change 67%); 1 × (double_jump 59% / shield 12%) |
 | [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 15 | 1 × low, 1 × long, 4 × vmoving | 2 × (color_change 67%) |
 | [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 15 | 4 × hmoving, 3 × vmoving | 1 × (flight 60% / color_match 6%) |
-| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 50 | 9 × wide, 2 × low, 1 × ultrawide, 4 × high, 1 × hmoving | 3 × (flight 100%); 1 × (color_change 50%) |
+| [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 50 | 4 × wide_high, 2 × low, 1 × ultrawide, 4 × high, 1 × hmoving, 1 × wide | 3 × (flight 100%); 1 × (color_change 50%) |
 
 <!-- /gdd -->

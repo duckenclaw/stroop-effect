@@ -25,7 +25,7 @@ updated: 2026-12-27
 | **Pool** | All blocks that can appear in a run, with their weights | [Difficulty](mechanics/difficulty.md) |
 | **Weight** | How easy a block is; easy ones are common early on | [Difficulty](mechanics/difficulty.md) |
 | **Gate** | The arch where a stage begins | [Special blocks](stages/special-blocks.md) |
-| **Brick wall** | Two stacked wide obstacles, too tall to jump | [Flight blocks](stages/flight-blocks.md) |
+| **Brick wall** | A wide high obstacle, too tall to jump | [Flight blocks](stages/flight-blocks.md) |
 | **Ceiling** | An obstacle at flight height | [Flight blocks](stages/flight-blocks.md) |
 | **Pickup** | Anything collected. `collectible` in code | [Pickups](pickups/README.md) |
 | **Trauma** | How shaken the camera is; fades | [Camera](feel/camera.md) |
