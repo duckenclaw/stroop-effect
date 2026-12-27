@@ -26,7 +26,7 @@ Wipes the player's color off the track ahead.
 - Each one scores a point times the [multiplier](../mechanics/scoring-and-streak.md).
 - Obstacles of other colors stay. It gives points, not safety.
 
-It can appear in only one block, so few players will ever see it ([Q2](../decisions.md)).
+Only a few blocks can hold it ([Q2](../decisions.md)).
 
 ## Look
 A ball in the player's false color inside a white ring. It bursts into droplets, the ring grows, and it forms again.
@@ -45,6 +45,8 @@ A ball in the player's false color inside a white ring. It bursts into droplets,
 | Block | Spots | Chance per spot | Weight |
 |---|---|---|---|
 | [terrain_5](../../../src/terrain/terrains/stage1/terrain_5.tscn) | 1 | 25% | 5 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 1 | 75% | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 67% | 3 |
 
 <!-- /gdd -->
 

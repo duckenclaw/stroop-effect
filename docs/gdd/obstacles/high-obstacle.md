@@ -57,5 +57,6 @@ One lane, too tall for a jump.
 | [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 1 | 5 |
 | [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 1 | 3 |
 | [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 4 | 1 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 3 |
 
 <!-- /gdd -->

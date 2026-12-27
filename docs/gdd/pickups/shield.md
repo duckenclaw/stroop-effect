@@ -52,6 +52,7 @@ The models come from Blender: `shield.glb` with its animation, and `shield_bubbl
 | [terrain_8](../../../src/terrain/terrains/stage2/terrain_8.tscn) | 1 | 10% | 3 |
 | [terrain_9](../../../src/terrain/terrains/stage3/terrain_9.tscn) | 1 | 12% | 1 |
 | [terrain_12](../../../src/terrain/terrains/stage1/terrain_12.tscn) | 1 | 11% | 5 |
+| [terrain_24](../../../src/terrain/terrains/stage1/terrain_24.tscn) | 3 | 67% | 5 |
 
 <!-- /gdd -->
 

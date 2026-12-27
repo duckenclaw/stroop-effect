@@ -60,5 +60,7 @@ The basic block: one lane, low enough to jump.
 | [terrain_10](../../../src/terrain/terrains/stage3/terrain_10.tscn) | 1 | 1 |
 | [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 3 |
 | [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 2 | 1 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 2 | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 2 | 3 |
 
 <!-- /gdd -->

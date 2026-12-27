@@ -69,6 +69,10 @@ A small tumbling cube, like the player, that runs through the rainbow because th
 | [terrain_20](../../../src/terrain/terrains/stage1/terrain_20.tscn) | 1 | 67% | 5 |
 | [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 1 | 50% | 3 |
 | [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 1 | 50% | 1 |
+| [terrain_24](../../../src/terrain/terrains/stage1/terrain_24.tscn) | 3 | 33% | 5 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 2 | 75% | 5 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 1 | 100% | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 5 | 100% | 3 |
 | [terrain_color_change](../../../src/terrain/terrains/special/terrain_color_change.tscn) | 3 | 100% | — |
 
 <!-- /gdd -->

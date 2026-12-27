@@ -63,6 +63,8 @@ A white ball with feathered wings that flap.
 | [terrain_21](../../../src/terrain/terrains/stage1/terrain_21.tscn) | 3 | 100% | 5 |
 | [terrain_22](../../../src/terrain/terrains/stage2/terrain_22.tscn) | 3 | 100% | 3 |
 | [terrain_23](../../../src/terrain/terrains/stage3/terrain_23.tscn) | 3 | 100% | 1 |
+| [terrain_24](../../../src/terrain/terrains/stage1/terrain_24.tscn) | 1 | 50% | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 71% | 3 |
 
 <!-- /gdd -->
 

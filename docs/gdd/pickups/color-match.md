@@ -25,7 +25,7 @@ Paints the way ahead in the player's color.
 - Every obstacle up to `range` ahead takes the player's true color. All of them can be smashed.
 - Obstacles further away keep their color.
 
-Strong, so it is rare.
+Strong, so it is rare in most blocks ([Q18](../decisions.md)).
 
 ## Look
 Blue, green and red balls in a triangle. One by one they turn into the player's false color.
@@ -49,6 +49,8 @@ Blue, green and red balls in a triangle. One by one they turn into the player's 
 | [terrain_13](../../../src/terrain/terrains/stage2/terrain_13.tscn) | 3 | 8% | 3 |
 | [terrain_14](../../../src/terrain/terrains/stage1/terrain_14.tscn) | 1 | 15% | 5 |
 | [terrain_17](../../../src/terrain/terrains/stage3/terrain_17.tscn) | 1 | 6% | 1 |
+| [terrain_25](../../../src/terrain/terrains/stage1/terrain_25.tscn) | 1 | 25% | 5 |
+| [terrain_26](../../../src/terrain/terrains/stage2/terrain_26.tscn) | 1 | 33% | 3 |
 
 <!-- /gdd -->
 
