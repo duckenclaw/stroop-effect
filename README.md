@@ -39,6 +39,8 @@ git clone https://github.com/duckenclaw/stroop-effect
 godot --path stroop-effect
 ```
 
+Run this way, F1 lists the keys of the [dev mode](docs/gdd/tech/dev-mode.md). Exported builds don't have it.
+
 ## Building
 
 Install the export templates that match your editor, then import once and export by preset name:
