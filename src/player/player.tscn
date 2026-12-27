@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://dt1kyc10njxne" path="res://assets/sound/slam_jump.wav" id="12_sjump"]
 [ext_resource type="AudioStream" uid="uid://cawrscq5qw756" path="res://assets/sound/change_lane.wav" id="13_lane"]
 [ext_resource type="PackedScene" path="res://src/player/color_burst.tscn" id="14_burst"]
+[ext_resource type="PackedScene" path="res://src/player/shield_bubble.tscn" id="17_shield"]
 [ext_resource type="Script" path="res://src/player/obstacle_sensor.gd" id="15_sensor"]
 [ext_resource type="Script" path="res://src/player/player_skin.gd" id="15_skin"]
 [ext_resource type="Script" path="res://src/player/ramp_rider.gd" id="16_rider"]
@@ -297,6 +298,9 @@ script = ExtResource("7_trail")
 script = ExtResource("15_skin")
 
 [node name="ColorBurst" parent="." instance=ExtResource("14_burst")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="ShieldBubble" parent="." instance=ExtResource("17_shield")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1415720531]
