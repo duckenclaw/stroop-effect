@@ -217,9 +217,11 @@ func _log_spawn(spawner: Node3D) -> void:
 		total += maxf(weight, 0.0)
 	var chances: Array[String] = []
 	for i in mini(spawner.collectible_scenes.size(), spawner.spawn_weights.size()):
-		var path: String = spawner.collectible_scenes[i].resource_path
-		chances.append(_chance(path.get_file().get_basename(), spawner.spawn_weights[i], total, path == spawned))
-	if spawner.nothing_weight > 0.0 or spawned.is_empty():
+		var scene: PackedScene = spawner.collectible_scenes[i]
+		# A slot left empty in the editor counts as a pickup, but nothing comes out of it.
+		var path := scene.resource_path if scene else ""
+		chances.append(_chance(path.get_file().get_basename() if scene else "EMPTY SLOT", spawner.spawn_weights[i], total, path == spawned))
+	if spawner.nothing_weight > 0.0 or chances.is_empty():
 		chances.append(_chance("nothing", spawner.nothing_weight, total, spawned.is_empty()))
 	var block := spawner.owner.scene_file_path.get_file().get_basename() if spawner.owner else "?"
 	var lane: String = ["left", "middle", "right"][clampi(roundi(spawner.position.x / 2.0) + 1, 0, 2)]
